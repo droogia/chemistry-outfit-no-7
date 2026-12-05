@@ -39,12 +39,13 @@ h1,h2,h3{font-family:'Alfa Slab One',Georgia,serif;font-weight:400;line-height:1
 <header class="top">
   <div>
     <h1>Chemistry Outfit No. 7</h1>
-    <p>A simulation of the A.&nbsp;C. Gilbert Company's 1954 home chemistry set, with all 32 chemicals, five test papers and a spirit lamp, plus a shelf of extras too dangerous or too costly for any toy box. Nothing here can burn, stain or poison anyone, but the operator still has to put on the right safety gear.</p>
+    <p data-it="Una simulazione della scatola del piccolo chimico del 1954 della A.&nbsp;C. Gilbert Company, con tutte le 32 sostanze, cinque cartine reattive e una lampada a spirito, più uno scaffale di extra troppo pericolosi o troppo costosi per qualsiasi scatola giocattolo. Qui niente può bruciare, macchiare o avvelenare nessuno, ma l'operatore deve comunque indossare le protezioni giuste.">A simulation of the A.&nbsp;C. Gilbert Company's 1954 home chemistry set, with all 32 chemicals, five test papers and a spirit lamp, plus a shelf of extras too dangerous or too costly for any toy box. Nothing here can burn, stain or poison anyone, but the operator still has to put on the right safety gear.</p>
   </div>
   <div class="ctl">
-    <span class="lbl">Each scoop:</span>
-    <div class="seg" id="amt"><button data-a="0.5" aria-pressed="false">Pinch</button><button data-a="1" aria-pressed="true">Spoon</button><button data-a="2" aria-pressed="false">Heap</button></div>
-    <button class="btn" id="undo" title="Undo (Ctrl+Z)">Undo</button>
+    <span class="lbl" data-it="Ogni dose:">Each scoop:</span>
+    <div class="seg" id="amt"><button data-a="0.5" aria-pressed="false" data-it="Pizzico">Pinch</button><button data-a="1" aria-pressed="true" data-it="Cucchiaio">Spoon</button><button data-a="2" aria-pressed="false" data-it="Mucchio">Heap</button></div>
+    <div class="seg" id="lang" aria-label="Language / Lingua"><button data-l="en" aria-pressed="true">English</button><button data-l="it" aria-pressed="false">Italiano</button></div>
+    <button class="btn" id="undo" title="Undo (Ctrl+Z)" data-it="Annulla">Undo</button>
     <button class="btn" id="cv" aria-pressed="true">Chemist's view: on</button>
   </div>
 </header>
@@ -81,19 +82,19 @@ h1,h2,h3{font-family:'Alfa Slab One',Georgia,serif;font-weight:400;line-height:1
 </style>
 <main class="lab">
 <section class="case" aria-label="The chemistry case">
-  <h2>Amber bottles</h2>
-  <p class="note">Click a chemical to add it to the selected tube. The round <b>i</b> opens its label, history and flame test.</p>
+  <h2 data-it="Flaconi ambrati">Amber bottles</h2>
+  <p class="note" data-it="Fai clic su una sostanza per aggiungerla alla provetta selezionata. La <b>i</b> rotonda apre l'etichetta, la storia e il saggio alla fiamma.">Click a chemical to add it to the selected tube. The round <b>i</b> opens its label, history and flame test.</p>
   <div class="shelf" id="sh-b"></div>
-  <h2>Test-tube rack</h2>
+  <h2 data-it="Portaprovette">Test-tube rack</h2>
   <div class="shelf" id="sh-t"></div>
-  <h2>Test papers</h2>
-  <p class="note">A paper tests the selected tube.</p>
+  <h2 data-it="Cartine reattive">Test papers</h2>
+  <p class="note" data-it="Una cartina prova la provetta selezionata.">A paper tests the selected tube.</p>
   <div class="shelf" id="sh-p"></div>
-  <h2>From the kitchen</h2>
-  <p class="note">Gilbert manuals expected these from home.</p>
+  <h2 data-it="Dalla cucina">From the kitchen</h2>
+  <p class="note" data-it="I manuali Gilbert li davano per presenti in casa.">Gilbert manuals expected these from home.</p>
   <div class="shelf" id="sh-h"></div>
-  <h2>Extras</h2>
-  <p class="note">Too dangerous or too costly for a 1954 box. In here they can't hurt anyone, but the operator still has to dress for them.</p>
+  <h2 data-it="Extra">Extras</h2>
+  <p class="note" data-it="Troppo pericolosi o troppo costosi per una scatola del 1954. Qui non possono fare male a nessuno, ma l'operatore deve comunque vestirsi in modo adeguato.">Too dangerous or too costly for a 1954 box. In here they can't hurt anyone, but the operator still has to dress for them.</p>
   <div class="shelf x" id="sh-x"></div>
 </section>
 
@@ -187,25 +188,25 @@ h1,h2,h3{font-family:'Alfa Slab One',Georgia,serif;font-weight:400;line-height:1
         <rect x="766" y="371" width="8" height="17" fill="#f0ead8"/>
         <path id="flame" d="M770,374 C748,352 758,322 770,292 C782,322 792,352 770,374 Z" fill="url(#flg)" opacity="0"/>
         <path id="ftest" d="M770,376 C736,348 752,300 770,252 C788,300 804,348 770,376 Z" fill="#fff" opacity="0"/>
-        <text x="770" y="520" text-anchor="middle" font-size="19" fill="var(--ink)" font-family="Archivo">spirit lamp</text>
+        <text x="770" y="520" text-anchor="middle" font-size="19" fill="var(--ink)" font-family="Archivo" data-it="lampada a spirito">spirit lamp</text>
       </g>
       <g id="dyn"></g>
     </svg>
     <canvas id="fx" aria-hidden="true"></canvas>
     <div id="toast" role="status"></div>
     <div id="flash"></div>
-    <div id="dark" title="Click to turn the lights back on"><div></div><p>Lights out: the paper glows, then fades. Click to turn the lights on.</p></div>
+    <div id="dark" title="Click to turn the lights back on"><div></div><p data-it="Luci spente: la carta brilla, poi si spegne. Fai clic per riaccendere le luci.">Lights out: the paper glows, then fades. Click to turn the lights on.</p></div>
   </div>
   <div class="hint" id="hint"></div>
   <div class="tools" id="tools">
-    <button data-act="heat" aria-pressed="false">Heat over lamp</button>
-    <button data-act="pour">Pour into…</button>
-    <button data-act="filter">Filter into…</button>
-    <button data-act="link">Delivery tube to…</button>
-    <button data-act="loop">Flame test (wire loop)</button>
-    <button data-act="dark" aria-pressed="false">Lights out (UV lamp)</button>
-    <button data-act="rinse">Rinse tube</button>
-    <button data-act="rinseall" class="warn">Rinse all</button>
+    <button data-act="heat" aria-pressed="false" data-it="Scalda sulla lampada">Heat over lamp</button>
+    <button data-act="pour" data-it="Versa in…">Pour into…</button>
+    <button data-act="filter" data-it="Filtra in…">Filter into…</button>
+    <button data-act="link" data-it="Tubo di raccordo verso…">Delivery tube to…</button>
+    <button data-act="loop" data-it="Saggio alla fiamma (filo)">Flame test (wire loop)</button>
+    <button data-act="dark" aria-pressed="false" data-it="Spegni le luci (lampada UV)">Lights out (UV lamp)</button>
+    <button data-act="rinse" data-it="Sciacqua provetta">Rinse tube</button>
+    <button data-act="rinseall" class="warn" data-it="Sciacqua tutto">Rinse all</button>
   </div>
   <div class="insp" id="insp"></div>
 </section>
@@ -234,16 +235,18 @@ h1,h2,h3{font-family:'Alfa Slab One',Georgia,serif;font-weight:400;line-height:1
 .hist p,.hist li{max-width:68ch}
 .hist h3{font-size:22px;margin:18px 0 6px}
 .hist a{color:var(--case)}
+html[lang=it] .l-en,html:not([lang=it]) .l-it{display:none}
 </style>
 <aside class="side">
   <div class="tabs" role="tablist">
-    <button role="tab" aria-selected="true" data-tab="log">Notebook</button>
-    <button role="tab" aria-selected="false" data-tab="man">Manual</button>
-    <button role="tab" aria-selected="false" data-tab="his">About the set</button>
+    <button role="tab" aria-selected="true" data-tab="log" data-it="Quaderno">Notebook</button>
+    <button role="tab" aria-selected="false" data-tab="man" data-it="Manuale">Manual</button>
+    <button role="tab" aria-selected="false" data-tab="his" data-it="La scatola">About the set</button>
   </div>
-  <div class="pane" id="p-log"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="sp">Every observation, newest first.</span><button class="btn" id="clrlog">Clear</button></div><ul class="log" id="log"></ul></div>
+  <div class="pane" id="p-log"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="sp" data-it="Tutte le osservazioni, dalla più recente.">Every observation, newest first.</span><button class="btn" id="clrlog" data-it="Cancella">Clear</button></div><ul class="log" id="log"></ul></div>
   <div class="pane" id="p-man" hidden></div>
   <div class="pane hist" id="p-his" hidden>
+  <div class="l-en">
     <h3>This box</h3>
     <p>The Science History Institute in Philadelphia keeps a complete <a href="https://digital.sciencehistory.org/works/db78tc833">Gilbert Chemistry Outfit No. 7</a> from 1954. It is a wooden case covered in blue, with three shelves of amber bottles with red metal caps: 21 chemicals, all reproduced here. Two yellow metal racks hold test tubes: eleven are filled with more chemicals and one is unidentified. There are also packets of litmus, Congo red and luminous calcium sulphide paper, and a card of sulphide test paper.</p>
     <p>The museum record lists "sodium bisulphide". Gilbert's own chemical list of the period has <i>sodium bisulphite</i>, and that is what is simulated here.</p>
@@ -263,7 +266,30 @@ h1,h2,h3{font-family:'Alfa Slab One',Georgia,serif;font-weight:400;line-height:1
     <h3>Safety gear</h3>
     <p>Every chemical has a minimum kit, chosen from goggles, gloves, lab coat, dust mask, face shield and fume cupboard. Each tube remembers what has gone into it, so pouring, filtering, heating or flame-testing it needs the kit for all of its contents. Heating needs goggles at least, and a fume cupboard for anything that gives off nasty fumes. Gilbert's 1954 box included no protective gear at all.</p>
     <h3>How the simulation works</h3>
-    <p>Each chemical dissolves into the ions it really contains. About eighty rules then decide what those ions do together. The rules cover acids and bases, precipitates, complexes, redox reactions, metal displacement, gas evolution, the effect of heat, and colours that depend on pH and temperature. Any mixture behaves plausibly, including ones the manual never mentions. Colours, products and smells are true to life, but amounts and speeds are simplified.</p>
+    <p>Each chemical dissolves into the ions it really contains. Well over a hundred rules then decide what those ions do together. The rules cover acids and bases, precipitates, complexes, redox reactions, metal displacement, gas evolution, the effect of heat, and colours that depend on pH and temperature. Any mixture behaves plausibly, including ones the manual never mentions. Colours, products and smells are true to life, but amounts and speeds are simplified.</p>
+  </div>
+  <div class="l-it">
+    <h3>Questa scatola</h3>
+    <p>Lo Science History Institute di Filadelfia conserva una <a href="https://digital.sciencehistory.org/works/db78tc833">Gilbert Chemistry Outfit No. 7</a> completa del 1954. È una cassetta di legno rivestita di blu, con tre ripiani di flaconi d'ambra con tappi di metallo rossi: 21 sostanze, tutte riprodotte qui. Due portaprovette di metallo giallo contengono provette: undici sono piene di altre sostanze e una non è identificata. Ci sono anche bustine di cartine al tornasole, al rosso Congo e di carta luminescente al solfuro di calcio, e un cartoncino di cartine per solfuri.</p>
+    <p>La scheda del museo riporta "sodium bisulphide" (bisolfuro di sodio). L'elenco delle sostanze Gilbert dell'epoca riporta invece il <i>bisolfito di sodio</i>, ed è questo che viene simulato.</p>
+    <h3>Perché non gli anni '70?</h3>
+    <p>La A.&nbsp;C. Gilbert Company chiuse nel 1967, e le scatole Chemcraft della rivale Porter finirono nel 1984. Secondo <a href="https://en.wikipedia.org/wiki/Chemistry_set">Wikipedia</a>, verso gli anni '60 i timori per la sicurezza cominciarono a ridurre il contenuto delle scatole. Poi arrivò una serie di norme: il Federal Hazardous Substances Labeling Act (1960), il Toy Safety Act (1969), la Consumer Product Safety Commission (1972) e il Toxic Substances Control Act (1976). Negli anni '70 e '80 le scatole divennero meno emozionanti e meno popolari. Una scatola del 1954 mostra proprio ciò che le scatole degli anni '70 stavano abbandonando.</p>
+    <h3>Cosa oggi non sarebbe ammesso</h3>
+    <ul>
+      <li>I sali di nichel e cobalto sono classificati come cancerogeni e sensibilizzanti cutanei.</li>
+      <li>Il solfuro di ferro con gli acidi produce acido solfidrico, un gas tossico.</li>
+      <li>La cartina per solfuri è acetato di piombo.</li>
+      <li>Ferrocianuro e tiocianato possono liberare gas tossici con acidi forti e calore.</li>
+      <li>Le polveri di magnesio e zinco sono solidi infiammabili.</li>
+      <li>Fenolftaleina e borace sono oggi soggetti a restrizioni nell'UE.</li>
+    </ul>
+    <h3>Gli extra</h3>
+    <p>Lo scaffale con la striscia nera e gialla contiene sostanze che non entrarono mai in una scatola del 1954. Quasi tutte erano troppo pericolose: sodio e potassio, gli acidi concentrati, la soda caustica, l'acqua ossigenata al 30%, il permanganato, i dicromati, i sali di piombo, mercurio, bario e uranio, e il carburo di calcio. Alcune erano semplicemente troppo costose: nitrato d'argento, iodio e luminol. Sei prodotti da cucina (zucchero, sciroppo di glucosio, amido di mais, detersivo per piatti, foglio di alluminio e filo di rame) rendono possibili le loro reazioni classiche. Le dimostrazioni davvero esplosive sono state escluse di proposito.</p>
+    <h3>Protezioni</h3>
+    <p>Ogni sostanza ha una dotazione minima, scelta tra occhiali protettivi, guanti, camice, mascherina antipolvere, visiera e cappa aspirante. Ogni provetta ricorda che cosa ci è stato messo dentro, quindi per versarla, filtrarla, scaldarla o farne il saggio alla fiamma serve la dotazione per tutto il suo contenuto. Per scaldare servono almeno gli occhiali, e la cappa per qualsiasi cosa emetta fumi nocivi. La scatola Gilbert del 1954 non conteneva alcuna protezione.</p>
+    <h3>Come funziona la simulazione</h3>
+    <p>Ogni sostanza si scioglie negli ioni che contiene davvero. Ben più di cento regole decidono poi che cosa fanno insieme questi ioni: acidi e basi, precipitati, complessi, reazioni redox, spostamento dei metalli, sviluppo di gas, effetti del calore, e colori che dipendono da pH e temperatura. Qualsiasi miscela si comporta in modo plausibile, anche quelle che il manuale non menziona. Colori, prodotti e odori sono fedeli alla realtà, mentre quantità e velocità sono semplificate.</p>
+  </div>
   </div>
 </aside>
 </main>
@@ -419,6 +445,145 @@ M:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"
 F:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 5h22v13a11 10 0 01-22 0z"/><path d="M8 9h16"/></svg>',
 H:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 13h24v16H4z"/><path d="M7 13l5-9h8l5 9"/><path d="M16 26V17m-3.5 3.5L16 17l3.5 3.5"/></svg>'};
 
+/* ---------- language ---------- */
+let LANG='en'; try{if(localStorage.getItem('chem7-lang')==='it') LANG='it'}catch(e){}
+const IT={" A few bubbles of carbon dioxide rise.": "Salgono alcune bolle di anidride carbonica.", " It fizzes as carbon dioxide escapes.": "Frizza mentre si libera anidride carbonica.", "2H₂O₂ → 2H₂O + O₂↑ (catalysed)": "2H₂O₂ → 2H₂O + O₂↑ (catalizzata)", "2[Ag(NH₃)₂]⁺ + RCHO + 3OH⁻ → 2Ag (mirror) + RCOO⁻ + 4NH₃ + 2H₂O": "2[Ag(NH₃)₂]⁺ + RCHO + 3OH⁻ → 2Ag (specchio) + RCOO⁻ + 4NH₃ + 2H₂O", "4Fe²⁺ + O₂ + tannic acid → iron(III) tannate": "4Fe²⁺ + O₂ + acido tannico → tannato di ferro(III)", "A black precipitate: copper sulphide.": "Un precipitato nero: solfuro di rame.", "A black precipitate: copper(II) thiocyanate.": "Un precipitato nero: tiocianato di rame(II).", "A black precipitate: silver sulphide, the tarnish on silverware.": "Un precipitato nero: solfuro d'argento, l'annerimento dell'argenteria.", "A blue precipitate that soon turns pink: cobalt hydroxide.": "Un precipitato blu che presto diventa rosa: idrossido di cobalto.", "A blue-green precipitate: basic copper carbonate, the same stuff as malachite and the green on old copper roofs.": "Un precipitato verde-azzurro: carbonato basico di rame, la stessa sostanza della malachite e del verde sui vecchi tetti di rame.", "A brick-red precipitate: silver chromate.": "Un precipitato rosso mattone: cromato d'argento.", "A bright yellow precipitate: a uranate, like the \"yellowcake\" of uranium mines.": "Un precipitato giallo vivo: un uranato, come lo \"yellowcake\" delle miniere di uranio.", "A brilliant golden-yellow precipitate: lead iodide.": "Un brillante precipitato giallo oro: ioduro di piombo.", "A brilliant silver mirror coats the inside of the tube! This is Tollens' test for sugars, and how mirrors were silvered in the 1800s.": "Uno splendido specchio d'argento riveste l'interno della provetta! È il saggio di Tollens per gli zuccheri, ed è così che si argentavano gli specchi nell'Ottocento.", "A brown mixture: iodine is set free and off-white copper(I) iodide precipitates.": "Una miscela bruna: si libera iodio e precipita ioduro di rame(I) biancastro.", "A brown precipitate of manganese dioxide forms and iodine colours the liquid.": "Si forma un precipitato bruno di biossido di manganese e lo iodio colora il liquido.", "A brown precipitate of manganese dioxide slowly forms.": "Si forma lentamente un precipitato bruno di biossido di manganese.", "A brown precipitate: silver oxide.": "Un precipitato bruno: ossido d'argento.", "A brown precipitate: uranyl ferrocyanide.": "Un precipitato bruno: ferrocianuro di uranile.", "A dense white precipitate that won't dissolve even in acid: barium sulphate. This is the test for sulphate, and the \"barium meal\" of X-rays.": "Un denso precipitato bianco che non si scioglie nemmeno in acido: solfato di bario. È il saggio dei solfati, e il \"pasto baritato\" delle radiografie.", "A dirty-green precipitate: iron(II) hydroxide. Where air reaches it, it slowly turns rusty brown.": "Un precipitato verde sporco: idrossido di ferro(II). Dove arriva l'aria, diventa lentamente bruno ruggine.", "A fine white precipitate: strontium sulphate.": "Un fine precipitato bianco: solfato di stronzio.", "A fleeting violet colour appears, then fades: thiosulphate reduces the iron(III).": "Compare un fugace colore viola, poi svanisce: il tiosolfato riduce il ferro(III).", "A fleeting, intense blue (chromium peroxide) that soon turns green with fizzing.": "Un blu intenso e fugace (perossido di cromo) che presto diventa verde con effervescenza.", "A ghostly blue glow: chemiluminescence. Switch the lights off to see it properly.": "Un bagliore blu spettrale: chemiluminescenza. Spegni le luci per vederlo bene.", "A grey-green precipitate: chromium(III) hydroxide.": "Un precipitato verde-grigio: idrossido di cromo(III).", "A grey-green precipitate: cobalt ferrocyanide.": "Un precipitato verde-grigio: ferrocianuro di cobalto.", "A jelly will not go through filter paper.": "Una gelatina non passa attraverso la carta da filtro.", "A milky white precipitate: calcium carbonate (chalk).": "Un precipitato bianco latte: carbonato di calcio (gesso).", "A pale blue, jelly-like precipitate: copper hydroxide.": "Un precipitato azzurro, gelatinoso: idrossido di rame.", "A pale bluish-white precipitate that slowly turns blue in the air.": "Un precipitato bianco-azzurrognolo che all'aria diventa lentamente blu.", "A pale green precipitate: nickel carbonate.": "Un precipitato verde pallido: carbonato di nichel.", "A pale green precipitate: nickel ferrocyanide.": "Un precipitato verde pallido: ferrocianuro di nichel.", "A pale greenish precipitate of iron(II) carbonate.": "Un precipitato verdognolo pallido di carbonato di ferro(II).", "A pale pinkish-buff precipitate: manganese carbonate.": "Un precipitato rosato-camoscio pallido: carbonato di manganese.", "A pale yellow precipitate: barium chromate.": "Un precipitato giallo pallido: cromato di bario.", "A pale yellow precipitate: silver carbonate.": "Un precipitato giallo pallido: carbonato d'argento.", "A pale yellow precipitate: silver iodide, used for seeding clouds.": "Un precipitato giallo pallido: ioduro d'argento, usato per inseminare le nuvole.", "A pink-violet precipitate: cobalt carbonate.": "Un precipitato rosa-viola: carbonato di cobalto.", "A red-brown precipitate: basic mercury carbonate.": "Un precipitato rosso-bruno: carbonato basico di mercurio.", "A red-brown precipitate: copper ferrocyanide (Hatchett's brown).": "Un precipitato rosso-bruno: ferrocianuro di rame (bruno di Hatchett).", "A rust-brown precipitate: iron(III) hydroxide.": "Un precipitato color ruggine: idrossido di ferro(III).", "A scarlet precipitate: mercury(II) iodide.": "Un precipitato scarlatto: ioduro di mercurio(II).", "A sharp smell of ammonia.": "Un odore pungente di ammoniaca.", "A sharp, choking smell: sulphur dioxide.": "Un odore pungente e soffocante: anidride solforosa.", "A thick, curdy white precipitate: silver chloride, the classic test for chloride. Left in the light it slowly turns violet-grey.": "Un denso precipitato bianco caseoso: cloruro d'argento, il classico saggio dei cloruri. Lasciato alla luce diventa lentamente grigio-violetto.", "A violet precipitate: the logwood \"lake\" dyers made on alum.": "Un precipitato viola: la \"lacca\" di campeggio che i tintori preparavano con l'allume.", "A vivid yellow precipitate: lead chromate, the \"chrome yellow\" of old paints and school buses.": "Un precipitato giallo vivo: cromato di piombo, il \"giallo cromo\" delle vecchie vernici e degli scuolabus americani.", "A white precipitate: barium carbonate.": "Un precipitato bianco: carbonato di bario.", "A white precipitate: lead carbonate, the old paint pigment \"white lead\".": "Un precipitato bianco: carbonato di piombo, l'antico pigmento \"biacca\".", "A white precipitate: lead hydroxide.": "Un precipitato bianco: idrossido di piombo.", "A white precipitate: lead sulphate.": "Un precipitato bianco: solfato di piombo.", "A white precipitate: magnesium carbonate.": "Un precipitato bianco: carbonato di magnesio.", "A white precipitate: magnesium hydroxide (milk of magnesia).": "Un precipitato bianco: idrossido di magnesio (latte di magnesia).", "A white precipitate: mercury amidochloride.": "Un precipitato bianco: amidocloruro di mercurio.", "A white precipitate: strontium carbonate.": "Un precipitato bianco: carbonato di stronzio.", "A white precipitate: zinc carbonate.": "Un precipitato bianco: carbonato di zinco.", "A white precipitate: zinc ferrocyanide.": "Un precipitato bianco: ferrocianuro di zinco.", "A white precipitate: zinc hydroxide.": "Un precipitato bianco: idrossido di zinco.", "A white, jelly-like precipitate: aluminum hydroxide.": "Un precipitato bianco e gelatinoso: idrossido di alluminio.", "A yellow precipitate of uranyl carbonate.": "Un precipitato giallo di carbonato di uranile.", "A yellow precipitate: mercury(II) oxide.": "Un precipitato giallo: ossido di mercurio(II).", "After a few silent seconds it starts to smoke… then bursts into a fierce lilac-pink flame! Permanganate oxidises glycerine so quickly that the mixture sets itself alight.": "Dopo qualche secondo di silenzio comincia a fumare… poi divampa in una violenta fiamma lilla-rosa! Il permanganato ossida la glicerina così in fretta che la miscela prende fuoco da sola.", "After a pause the aluminum starts fizzing hard, once the chloride breaks through its protective oxide skin.": "Dopo una pausa l'alluminio comincia a frizzare con forza: il cloruro ha sfondato la sua pellicola protettiva di ossido.", "Alcohol vapour catches fire at the mouth of the tube. A pale blue flame dances there until the alcohol is gone.": "I vapori di alcol prendono fuoco alla bocca della provetta. Una pallida fiamma blu danza lì finché l'alcol non finisce.", "All tubes rinsed.": "Tutte le provette sciacquate.", "Al³⁺ + haematein → violet lake↓": "Al³⁺ + emateina → lacca viola↓", "An apple-green precipitate: nickel hydroxide.": "Un precipitato verde mela: idrossido di nichel.", "An off-white precipitate that slowly darkens to brown: manganese hydroxide.": "Un precipitato biancastro che lentamente scurisce al bruno: idrossido di manganese.", "An off-white precipitate: manganese ferrocyanide.": "Un precipitato biancastro: ferrocianuro di manganese.", "As it cools, glittering golden flakes drift down through the liquid. This is \"golden rain\", one of the loveliest sights in chemistry.": "Raffreddandosi, scintillanti scagliette dorate scendono lentamente nel liquido. È la \"pioggia d'oro\", una delle cose più belle della chimica.", "Beautiful violet vapour fills the tube, and dark crystals grow again near the cool mouth: iodine sublimes.": "Uno splendido vapore viola riempie la provetta e cristalli scuri ricrescono vicino alla bocca fredda: lo iodio sublima.", "Blood red! The iron–thiocyanate complex.": "Rosso sangue! Il complesso ferro–tiocianato.", "Blue litmus goes slightly purple: barely acidic.": "Il tornasole blu diventa leggermente violaceo: appena acido.", "Blue litmus stays blue: not acidic.": "Il tornasole blu resta blu: non acido.", "Blue litmus turns red: acidic.": "Il tornasole blu diventa rosso: acido.", "Blue-black! This is iron gall ink, the ink of medieval manuscripts.": "Nero-bluastro! È l'inchiostro ferrogallico, l'inchiostro dei manoscritti medievali.", "Brisk fizzing: carbon dioxide.": "Vivace effervescenza: anidride carbonica.", "Bubbles of a gas that smells of rotten eggs: hydrogen sulphide.": "Bolle di un gas che sa di uova marce: acido solfidrico.", "CO₂ (dissolved)": "CO₂ (disciolta)", "CaO + H₂O → Ca(OH)₂ + heat": "CaO + H₂O → Ca(OH)₂ + calore", "Calcium sulphate (gypsum) separates as a white precipitate.": "Il solfato di calcio (gesso) si separa come precipitato bianco.", "Calcium sulphide paper, held in the light and then taken into the dark, glows blue-green and slowly fades: phosphorescence.": "La carta al solfuro di calcio, tenuta alla luce e poi portata al buio, si illumina di verde-azzurro e lentamente si spegne: fosforescenza.", "Chemical chameleon: the purple shifts to violet, then blue, then green.": "Camaleonte chimico: il porpora vira al viola, poi al blu, poi al verde.", "Congo red goes violet: moderately acidic.": "Il rosso Congo diventa viola: moderatamente acido.", "Congo red stays red.": "Il rosso Congo resta rosso.", "Congo red turns blue: a strong acid.": "Il rosso Congo diventa blu: un acido forte.", "Cr₂O₇²⁻ / CrO₄²⁻": "Cr₂O₇²⁻ / CrO₄²⁻", "CuSO₄ + 5H₂O → CuSO₄·5H₂O + heat": "CuSO₄ + 5H₂O → CuSO₄·5H₂O + calore", "C₁₂H₂₂O₁₁ → 12C + 11H₂O (the acid tears the water out)": "C₁₂H₂₂O₁₁ → 12C + 11H₂O (l'acido strappa via l'acqua)", "Dark blue-black: logwood with copper.": "Nero-blu scuro: campeggio con rame.", "Deep blue: the cobalt–thiocyanate complex (an old test for cobalt).": "Blu intenso: il complesso cobalto–tiocianato (un vecchio saggio per il cobalto).", "Delivery tube removed.": "Tubo di raccordo rimosso.", "Dense white fumes rise, and a white crust forms again higher up the tube: ammonium chloride sublimes.": "Si alzano densi fumi bianchi, e una crosta bianca si riforma più in alto nella provetta: il cloruro d'ammonio sublima.", "Drops of water form and carbon dioxide comes off, leaving washing soda.": "Si formano gocce d'acqua e si libera anidride carbonica, lasciando soda da bucato.", "Elephant's toothpaste! A thick, steaming column of oxygen-filled foam surges out of the tube.": "Dentifricio per elefanti! Una densa colonna fumante di schiuma piena di ossigeno erompe dalla provetta.", "Fe³⁺ + tannic acid → iron(III) tannate": "Fe³⁺ + acido tannico → tannato di ferro(III)", "Finally the green turns orange-brown as manganese dioxide forms.": "Infine il verde vira al bruno-arancio mentre si forma biossido di manganese.", "Fizzing oxygen, and the purple turns into a brown cloud of manganese dioxide.": "Effervescenza di ossigeno, e il porpora si trasforma in una nube bruna di biossido di manganese.", "Fizzing: carbon dioxide.": "Effervescenza: anidride carbonica.", "Flame test: no distinctive colour.": "Saggio alla fiamma: nessun colore caratteristico.", "Heat turns the clear liquid milky: chalk comes out of the bicarbonate. This is how kettles fur up.": "Il calore rende lattiginoso il liquido limpido: il gesso esce dal bicarbonato. È così che si incrostano i bollitori.", "Hissing and steaming: the quicklime gets very hot as it slakes, and milky lime water forms.": "Sibili e vapore: la calce viva si scalda moltissimo mentre si spegne, e si forma un'acqua di calce lattiginosa.", "H⁺ (strong acid)": "H⁺ (acido forte)", "H₂S (dissolved)": "H₂S (disciolto)", "In excess iodide the scarlet precipitate dissolves completely. Made alkaline, this solution is Nessler's reagent.": "In eccesso di ioduro il precipitato scarlatto si scioglie completamente. Reso alcalino, questo è il reattivo di Nessler.", "Inky black: logwood–iron black, once the standard black dye.": "Nero inchiostro: il nero ferro–campeggio, un tempo la tintura nera standard.", "Intense dark blue: Prussian blue, the pigment of blueprints and old army coats.": "Blu scuro intenso: blu di Prussia, il pigmento delle cianografie e delle vecchie uniformi.", "It blackens and chars, giving off smoke.": "Annerisce e carbonizza, facendo fumo.", "It crackles and spits, giving off oxygen (a glowing splint would relight) and leaving a dark residue.": "Crepita e sfrigola liberando ossigeno (una scheggia incandescente si riaccenderebbe) e lascia un residuo scuro.", "It crackles loudly (decrepitates), giving off brown nitrogen dioxide; yellow lead oxide remains.": "Crepita forte (decrepita) liberando biossido di azoto bruno; resta ossido di piombo giallo.", "It fizzes and the solid dissolves, giving carbon dioxide.": "Frizza e il solido si scioglie, liberando anidride carbonica.", "It flares and sparks like a miniature volcano, throwing up a fluffy heap of green chromium oxide many times its own volume.": "Divampa e sprizza scintille come un vulcano in miniatura, sollevando un soffice cumulo di ossido di cromo verde molte volte più voluminoso.", "It froths and swells into a light, white, puffy mass as its water of crystallisation boils off.": "Schiuma e si gonfia in una massa bianca, leggera e soffice mentre l'acqua di cristallizzazione bolle via.", "It gives off sulphur dioxide, with a sharp, choking smell.": "Libera anidride solforosa, con un odore pungente e soffocante.", "It loses its water and turns pale yellow-green.": "Perde l'acqua e diventa giallo-verde pallido.", "It loses its water of crystallisation and becomes a dull white powder.": "Perde l'acqua di cristallizzazione e diventa una polvere bianca opaca.", "It melts and gives off sharp acid fumes.": "Fonde e libera pungenti fumi acidi.", "It melts, browns and chars, smelling of burnt sugar.": "Fonde, imbrunisce e carbonizza, con odore di zucchero bruciato.", "It melts, then decomposes with brown fumes, leaving grey metallic silver.": "Fonde, poi si decompone con fumi bruni, lasciando argento metallico grigio.", "It sublimes into white, extremely poisonous fumes. In a real kitchen, this is where the story would end.": "Sublima in fumi bianchi estremamente velenosi. In una vera cucina, la storia finirebbe qui.", "It turns white, then rusty red-brown, with sharp, choking fumes.": "Diventa bianco, poi rosso-bruno ruggine, con fumi pungenti e soffocanti.", "I₂ (solid) → I₂ (in alcohol)": "I₂ (solido) → I₂ (in alcol)", "I₂ (solid) → I₂ (violet gas)": "I₂ (solido) → I₂ (gas viola)", "I₃⁻ + starch → blue-black complex": "I₃⁻ + amido → complesso nero-blu", "Lights on.": "Luci accese.", "Lights out. The spirit lamp is swapped for a UV lamp.": "Luci spente. La lampada a spirito è sostituita da una lampada UV.", "MnO₄²⁻ (green) → MnO₂ (brown)": "MnO₄²⁻ (verde) → MnO₂ (bruno)", "MnO₄⁻ (purple) + e⁻ → MnO₄²⁻ (green)": "MnO₄⁻ (porpora) + e⁻ → MnO₄²⁻ (verde)", "MnO₄⁻ + organic matter + H⁺ → Mn²⁺ + CO₂ + H₂O": "MnO₄⁻ + sostanza organica + H⁺ → Mn²⁺ + CO₂ + H₂O", "NH₃ + HCl → NH₄Cl (white smoke)": "NH₃ + HCl → NH₄Cl (fumo bianco)", "No change: chalk needs about 800 °C to turn into quicklime.": "Nessun cambiamento: il gesso ha bisogno di circa 800 °C per diventare calce viva.", "No visible change at spirit-lamp temperature.": "Nessun cambiamento visibile alla temperatura della lampada a spirito.", "Nothing happens: concentrated nitric acid makes iron \"passive\" by coating it with oxide.": "Non succede nulla: l'acido nitrico concentrato rende il ferro \"passivo\" ricoprendolo di ossido.", "Nothing to undo.": "Niente da annullare.", "Orange turns green.": "L'arancione diventa verde.", "Orange turns green: dichromate is reduced to chromium(III).": "L'arancione diventa verde: il dicromato si riduce a cromo(III).", "Pale green turns yellow-brown as the peroxide oxidises the iron(II).": "Il verde pallido diventa giallo-bruno: il perossido ossida il ferro(II).", "Pale lilac flame: potassium.": "Fiamma lilla pallida: potassio.", "Pb(CH₃COO)₂ + H₂S → PbS (black) + 2CH₃COOH": "Pb(CH₃COO)₂ + H₂S → PbS (nero) + 2CH₃COOH", "PbI₂ (dissolved, hot)": "PbI₂ (disciolto, a caldo)", "PbI₂ (solid) ⇌ Pb²⁺ + 2I⁻ (hot)": "PbI₂ (solido) ⇌ Pb²⁺ + 2I⁻ (a caldo)", "Pb²⁺ + 2I⁻ → PbI₂ (crystals)": "Pb²⁺ + 2I⁻ → PbI₂ (cristalli)", "Placed over the spirit lamp.": "Messa sopra la lampada a spirito.", "Pungent ammonia gas comes off the hot liquid.": "Dal liquido caldo esce ammoniaca gassosa, pungente.", "Pungent ammonia gas comes off the hot liquid. Moist red litmus held at the mouth would turn blue.": "Dal liquido caldo esce ammoniaca gassosa, pungente. Una cartina rossa di tornasole umida tenuta alla bocca diventerebbe blu.", "Rapid fizzing: oxygen. A glowing splint held at the mouth would burst into flame.": "Rapida effervescenza: ossigeno. Una scheggia incandescente tenuta alla bocca si accenderebbe di colpo.", "Red litmus stays red: not alkaline.": "Il tornasole rosso resta rosso: non alcalino.", "Red litmus turns blue: alkaline.": "Il tornasole rosso diventa blu: alcalino.", "Rinsed clean.": "Sciacquata e pulita.", "SiO₃²⁻ + 2HA → SiO₂·H₂O (gel) + 2A⁻": "SiO₃²⁻ + 2HA → SiO₂·H₂O (gel) + 2A⁻", "SiO₃²⁻ + 2H⁺ → SiO₂·H₂O (gel)": "SiO₃²⁻ + 2H⁺ → SiO₂·H₂O (gel)", "Slow bubbles of hydrogen from the hot water; the water turns alkaline.": "Lente bolle di idrogeno dall'acqua calda; l'acqua diventa alcalina.", "Slow bubbles of hydrogen from the iron; the liquid turns pale green.": "Lente bolle di idrogeno dal ferro; il liquido diventa verde pallido.", "Steady bubbles of hydrogen rise from the zinc.": "Bolle regolari di idrogeno salgono dallo zinco.", "Steamy, choking fumes of hydrogen chloride come off.": "Escono fumi umidi e soffocanti di acido cloridrico.", "Strong yellow flame: sodium.": "Fiamma gialla intensa: sodio.", "Strong yellow: sodium. It hides fainter colours.": "Giallo intenso: sodio. Copre i colori più deboli.", "S₈ (solid) → S₈ (liquid)": "S₈ (solido) → S₈ (liquido)", "Taken off the lamp to cool.": "Tolta dalla lampada a raffreddare.", "The acid neutralises the alkali and the tube warms up.": "L'acido neutralizza l'alcali e la provetta si scalda.", "The aluminum fizzes vigorously in the alkali and the tube gets hot: hydrogen.": "L'alluminio frizza vigorosamente nell'alcali e la provetta si scalda: idrogeno.", "The blue crystals crumble to a white powder, and drops of water condense near the mouth.": "I cristalli blu si sbriciolano in una polvere bianca, e gocce d'acqua si condensano vicino alla bocca.", "The blue crystals dissolve into a pink solution.": "I cristalli blu si sciolgono in una soluzione rosa.", "The blue fades to green with fizzing oxygen.": "Il blu sbiadisce al verde con effervescenza di ossigeno.", "The brown iodine colour vanishes at once.": "Il colore bruno dello iodio scompare all'istante.", "The brown precipitate dissolves again: the silver–ammonia complex (Tollens' reagent).": "Il precipitato bruno si ridiscioglie: il complesso argento–ammoniaca (reattivo di Tollens).", "The charcoal glows dull red.": "Il carbone diventa rosso cupo e incandescente.", "The chemical garden breaks up into a heap of coloured precipitate.": "Il giardino chimico si rompe in un mucchio di precipitato colorato.", "The copper dissolves in the hot concentrated acid, giving off choking sulphur dioxide.": "Il rame si scioglie nell'acido concentrato caldo, liberando soffocante anidride solforosa.", "The crystals melt in their own water of crystallisation.": "I cristalli fondono nella loro stessa acqua di cristallizzazione.", "The glycerine ties up the borate and the solution turns acidic.": "La glicerina lega il borato e la soluzione diventa acida.", "The green precipitate dissolves into a lavender-blue solution: the nickel–ammonia complex.": "Il precipitato verde si scioglie in una soluzione blu lavanda: il complesso nichel–ammoniaca.", "The iodine colour is bleached.": "Il colore dello iodio viene decolorato.", "The iodine dissolves in the alcohol, giving a dark brown \"tincture of iodine\".": "Lo iodio si scioglie nell'alcol, dando una \"tintura di iodio\" bruno scuro.", "The iodine dissolves in the iodide solution, giving a deep brown liquid.": "Lo iodio si scioglie nella soluzione di ioduro, dando un liquido bruno intenso.", "The iron(III) colour fades and the liquid turns milky with sulphur.": "Il colore del ferro(III) svanisce e il liquido diventa lattiginoso di zolfo.", "The last of the liquid boils away, leaving a dry crust.": "L'ultimo liquido evapora bollendo e lascia una crosta secca.", "The liquid boils and steam rises from the tube.": "Il liquido bolle e dalla provetta sale vapore.", "The liquid slowly darkens to blue-black as the air oxidises the iron: iron gall ink.": "Il liquido scurisce lentamente al nero-bluastro mentre l'aria ossida il ferro: inchiostro ferrogallico.", "The liquid slowly turns cloudy with yellow sulphur.": "Il liquido diventa lentamente torbido di zolfo giallo.", "The liquid slowly turns cloudy, then milky yellow: sulphur is forming. Warm it and it happens faster.": "Il liquido diventa lentamente torbido, poi giallo latte: si sta formando zolfo. Scaldandolo succede più in fretta.", "The liquid thickens and sets into a clear jelly: silica gel.": "Il liquido si addensa e rapprende in una gelatina trasparente: gel di silice.", "The liquid turns deep blue-black: starch and iodine. With thiosulphate present, this is the iodine clock, which waits and then snaps.": "Il liquido diventa nero-blu intenso: amido e iodio. Con il tiosolfato presente, questo è l'orologio allo iodio, che aspetta e poi scatta.", "The milkiness clears: extra carbon dioxide turns the chalk into soluble calcium bicarbonate.": "La torbidità scompare: l'anidride carbonica in eccesso trasforma il gesso in bicarbonato di calcio solubile.", "The mixture glows red-hot on its own, and the glow spreads through it: iron sulphide forms.": "La miscela diventa rovente da sola e il bagliore la attraversa tutta: si forma solfuro di ferro.", "The orange darkens to brown as iodine is set free.": "L'arancione scurisce al bruno mentre si libera iodio.", "The orange slowly turns green as the alcohol is oxidised: the principle of the old breathalyser tubes.": "L'arancione diventa lentamente verde mentre l'alcol si ossida: il principio delle vecchie fialette dell'etilometro.", "The orange slowly turns green.": "L'arancione diventa lentamente verde.", "The pink crystals turn deep blue as they lose water.": "I cristalli rosa diventano blu intenso perdendo acqua.", "The potassium bursts into a lilac flame as it races across the water, then finishes with a pop.": "Il potassio esplode in una fiamma lilla mentre corre sull'acqua, poi finisce con uno scoppio.", "The precipitate dissolves in the acid.": "Il precipitato si scioglie nell'acido.", "The precipitate dissolves into a deep royal-blue solution: the copper–ammonia complex.": "Il precipitato si scioglie in una soluzione blu reale intensa: il complesso rame–ammoniaca.", "The purple colour is bleached at once.": "Il colore porpora viene decolorato all'istante.", "The purple colour is bleached.": "Il colore porpora viene decolorato.", "The purple disappears and a brown precipitate of manganese dioxide forms.": "Il porpora scompare e si forma un precipitato bruno di biossido di manganese.", "The purple fades with brisk fizzing: oxygen.": "Il porpora sbiadisce con vivace effervescenza: ossigeno.", "The purple slowly fades as the permanganate oxidises the organic matter.": "Il porpora sbiadisce lentamente mentre il permanganato ossida la sostanza organica.", "The purple turns brown as permanganate frees iodine.": "Il porpora diventa bruno: il permanganato libera iodio.", "The purple vanishes the moment it goes in: permanganate oxidises iron(II). Chemists titrated with exactly this.": "Il porpora svanisce appena entra: il permanganato ossida il ferro(II). I chimici titolavano proprio così.", "The silver chloride dissolves in the \"hypo\", exactly as a photographic fixer clears a film.": "Il cloruro d'argento si scioglie nell'\"iposolfito\", esattamente come un fissatore fotografico schiarisce una pellicola.", "The silver chloride dissolves in the ammonia.": "Il cloruro d'argento si scioglie nell'ammoniaca.", "The sodium fizzes furiously, melts into a shiny silver ball and skates hissing over the surface: hydrogen and sodium hydroxide form.": "Il sodio frizza furiosamente, fonde in una lucente pallina d'argento e scivola sibilando sulla superficie: si formano idrogeno e idrossido di sodio.", "The solution turns brown: free iodine.": "La soluzione diventa bruna: iodio libero.", "The sugar blackens and swells, and a steaming black column of carbon climbs out of the tube, smelling of burnt caramel and sulphur dioxide.": "Lo zucchero annerisce e si gonfia, e una colonna nera e fumante di carbone sale fuori dalla provetta, con odore di caramello bruciato e di anidride solforosa.", "The sulphur catches fire at the mouth of the tube with a small blue flame and a choking smell.": "Lo zolfo prende fuoco alla bocca della provetta con una piccola fiamma blu e un odore soffocante.", "The sulphur melts into an amber liquid; hotter, it turns dark red and thick.": "Lo zolfo fonde in un liquido ambrato; più caldo, diventa rosso scuro e denso.", "The water hits the concentrated acid, boils instantly and spits out of the tube! Always add acid to water, never water to acid.": "L'acqua colpisce l'acido concentrato, bolle all'istante e schizza fuori dalla provetta! Versa sempre l'acido nell'acqua, mai l'acqua nell'acido.", "The weak acid neutralises the alkali.": "L'acido debole neutralizza l'alcali.", "The white powder turns blue again and the tube gets hot.": "La polvere bianca torna blu e la provetta si scalda.", "The white precipitate dissolves again: zinc forms a colourless ammonia complex.": "Il precipitato bianco si ridiscioglie: lo zinco forma un complesso incolore con l'ammoniaca.", "The yellow lead iodide dissolves in the hot water.": "Lo ioduro di piombo giallo si scioglie nell'acqua calda.", "The yellow-brown colour of iron(III) fades.": "Il colore giallo-bruno del ferro(III) svanisce.", "Vigorous bubbling of acetylene gas with a garlicky smell. Carbide lamps in mines and on old bicycles worked this way: lit, it burns with a bright, sooty flame.": "Vivace gorgogliare di acetilene, con odore di aglio dovuto alle impurezze. Le lampade a carburo delle miniere e delle vecchie biciclette funzionavano così: acceso, brucia con una fiamma brillante e fuligginosa.", "Vigorous fizzing: hydrogen. The magnesium dissolves and the tube gets warm.": "Vigorosa effervescenza: idrogeno. Il magnesio si scioglie e la provetta si scalda.", "White needles of lead chloride separate out.": "Si separano aghi bianchi di cloruro di piombo.", "Yellow sodium flame. Through cobalt-blue glass, a lilac tinge of potassium shows.": "Fiamma gialla del sodio. Attraverso un vetro blu cobalto si vede una sfumatura lilla di potassio.", "Yellow-green chlorine gas comes off, with a choking, swimming-pool smell.": "Esce cloro gassoso giallo-verde, con un odore soffocante da piscina.", "borate + glycerol → acidic borate–glycerol ester": "borato + glicerolo → estere acido borato–glicerolo", "borate–glycerine acid": "acido borato–glicerina", "boric acid": "acido borico", "colloidal sulphur": "zolfo colloidale", "conc. HCl": "HCl conc.", "conc. HNO₃": "HNO₃ conc.", "conc. H₂SO₄": "H₂SO₄ conc.", "copper + haematein → blue-black complex": "rame + emateina → complesso nero-blu", "dichromate + organic matter → Cr³⁺": "dicromato + sostanza organica → Cr³⁺", "dichromate + thiosulphate → Cr³⁺": "dicromato + tiosolfato → Cr³⁺", "dissolving takes in heat (endothermic)": "lo scioglimento assorbe calore (endotermico)", "iron + haematein → black complex": "ferro + emateina → complesso nero", "iron sulphate → Fe₂O₃ + SO₂ + SO₃": "solfato di ferro → Fe₂O₃ + SO₂ + SO₃", "iron tannate (ink)": "tannato di ferro (inchiostro)", "iron–logwood black": "nero ferro–campeggio", "logwood dye": "colorante di campeggio", "luminol + H₂O₂ + OH⁻ (catalyst) → excited 3-aminophthalate → light": "luminol + H₂O₂ + OH⁻ (catalizzatore) → 3-amminoftalato eccitato → luce", "permanganate + thiosulphate → MnO₂↓": "permanganato + tiosolfato → MnO₂↓", "tannic acid": "acido tannico", "weak acid": "acido debole", "borate": "borato", "glycerine": "glicerina", "alcohol": "alcol", "sucrose": "saccarosio", "glucose": "glucosio", "starch": "amido", "soap": "sapone", "zincate": "zincato", "aluminate": "alluminato", "plumbite": "piombito", "chromite": "cromito", "copper–logwood": "rame–campeggio", "Undone.": "Annullato.", "on the lamp": "sulla lampada"};
+const CI={
+alsul:[`Solfato di alluminio`,`Un mordente che fissa coloranti come il campeggio sulla stoffa. Schiarisce anche l'acqua torbida.`,``,`Provoca gravi lesioni oculari.`],
+nh4cl:[`Cloruro d'ammonio`,`"Sale ammoniaco", un disossidante per saldature. L'acqua diventa sensibilmente più fredda mentre si scioglie.`,``,`Nocivo se ingerito; irritante per gli occhi.`],
+borax:[`Borace`,`Una polvere detergente. Forma "perle di borace" vetrose e fiamme verdi.`,``,`Classificato nell'UE come tossico per la riproduzione; non ammesso nei giocattoli.`,`Giallo (sodio). Inumidito con acido e alcol, il bordo tremola di verde: borato.`],
+caco3:[`Carbonato di calcio`,`Gesso e marmo. Frizza con gli acidi liberando anidride carbonica.`,``,`Innocuo.`,`Arancio mattone: calcio.`],
+cuso4:[`Solfato di rame`,`"Vetriolo azzurro", per ramature, giardini chimici e crescita di cristalli.`,``,`Nocivo se ingerito, danneggia gli occhi, molto tossico per la vita acquatica.`,`Verde-azzurro: rame.`],
+feamm2:[`Solfato ferroso ammonico`,`"Sale di Mohr", per i saggi del ferro. Con il campeggio dà un inchiostro nero.`,``,`Nocivo se ingerito in quantità.`],
+feamm3:[`Solfato ferrico ammonico`,`"Allume di ferro", per il blu di Prussia, "l'acqua che diventa sangue" e l'inchiostro.`,``,`Irritante per pelle e occhi.`],
+logw:[`Campeggio`,`Legno dell'albero Haematoxylum campechianum. Il suo colorante cambia colore con acidi e alcali e dà il nero con il ferro.`,``,`Poco pericoloso.`],
+mnso4:[`Solfato di manganese`,`Un sale rosa pallido per precipitati e giardini chimici.`,``,`L'esposizione prolungata può danneggiare il sistema nervoso.`],
+niamm:[`Solfato di nichel e ammonio`,`Per la nichelatura e i precipitati verdi.`,``,`I sali di nichel provocano cancro e allergie cutanee: oggi non entrerebbe mai in un giocattolo.`],
+charc:[`Carbone in polvere`,`Combustibile, polvere decolorante e agente riducente.`,``,`Innocuo, ma polveroso.`,`Diventa incandescente arancio e brucia lentamente.`],
+fes:[`Solfuro di ferro in polvere`,`Con un acido dà acido solfidrico, il gas delle uova marce.`,``,`L'acido solfidrico è un gas tossico: oggi non sarebbe mai venduto ai ragazzi.`,`Una piccola fiamma blu e un odore soffocante: anidride solforosa.`],
+fe:[`Ferro in polvere`,`Toglie il rame dai sali di rame e con lo zolfo forma solfuro di ferro.`,``,`La polvere fine è infiammabile.`,`Sparso nella fiamma dà brillanti scintille dorate.`],
+nahco3:[`Bicarbonato di sodio`,`Il bicarbonato da cucina. Frizza con gli acidi e libera anidride carbonica se scaldato.`,``,`Innocuo.`],
+na2co3:[`Carbonato di sodio`,`Soda da bucato, un alcali che fa precipitare i carbonati metallici.`,``,`Provoca grave irritazione oculare.`],
+na4fecn:[`Ferrocianuro di sodio`,`"Prussiato giallo di soda". Con l'allume di ferro forma il blu di Prussia.`,``,`Di per sé abbastanza innocuo (è l'additivo alimentare E535), ma acidi forti e calore possono liberare acido cianidrico.`],
+thio:[`Tiosolfato di sodio`,`"Iposolfito", il fissatore dei fotografi. Decolora lo iodio, e gli acidi lo intorbidano con zolfo.`,``,`Poco pericoloso.`],
+sulf:[`Zolfo`,`Zolfo. Scaldato con il ferro forma solfuro di ferro.`,``,`Lo zolfo che brucia produce anidride solforosa, un gas tossico.`,`Fonde e brucia con una piccola fiamma blu e un odore pungente e soffocante: anidride solforosa.`],
+tannic:[`Acido tannico`,`Si ricava dalle galle di quercia. Con i sali di ferro dà l'inchiostro ferrogallico nero-bluastro.`,``,`Nocivo se ingerito in quantità.`],
+tart:[`Acido tartarico`,`Si ricava dall'uva. Mescolato al bicarbonato è il lievito chimico.`,``,`Provoca gravi lesioni oculari.`],
+mg:[`Magnesio in polvere`,`Per lampi brillanti e per ottenere idrogeno dagli acidi.`,``,`Solido infiammabile. Il magnesio che brucia non si spegne con l'acqua.`,`Divampa con una luce bianca abbagliante e lascia ossido di magnesio bianco.`],
+cao:[`Ossido di calcio`,`Calce viva. Con l'acqua si scalda moltissimo e forma acqua di calce.`,``,`Provoca gravi lesioni oculari e ustioni.`,`Brilla di un bianco intenso (la "luce di calcio" originale) con un bordo arancio di calcio.`],
+cocl2:[`Cloruro di cobalto`,`Rosa da umido e blu da secco: usato per inchiostri simpatici e indicatori del tempo.`,``,`Può provocare il cancro; soggetto a restrizioni nell'UE.`],
+glyc:[`Glicerina`,`Un liquido dolce e sciropposo. Con il borace rende acida la soluzione.`,``,`Innocua.`],
+nahso4:[`Bisolfato di sodio`,`L'"acido solido" della scatola, fornito perché più sicuro dell'acido solforico.`,``,`Provoca gravi lesioni oculari.`],
+nahso3:[`Bisolfito di sodio`,`Un riducente che decolora lo iodio. Con un acido sa di anidride solforosa.`,``,`Nocivo se ingerito. Con gli acidi libera un gas tossico.`],
+nascn:[`Solfocianuro di sodio`,`Tiocianato. Un solo cristallo rende rosso sangue una soluzione di allume di ferro.`,``,`Nocivo. A contatto con gli acidi libera un gas molto tossico.`],
+srno3:[`Nitrato di stronzio`,`Dà fiamme cremisi, come nei fuochi d'artificio e nei segnali ferroviari.`,``,`Un ossidante che fa bruciare violentemente altre sostanze.`,`Cremisi brillante (stronzio), il rosso dei razzi di segnalazione.`],
+phph:[`Fenolftaleina`,`Un indicatore: incolore negli acidi, da rosa a magenta negli alcali.`,``,`Sospettata di provocare il cancro. Fino agli anni '90 era venduta anche come lassativo.`],
+nai:[`Soluzione di ioduro di sodio`,`Ioduro. Gli ossidanti la rendono bruna liberando iodio.`,``,`Poco pericoloso.`],
+zn:[`Zinco in polvere`,`Dà idrogeno con gli acidi e sposta il rame.`,``,`Polvere infiammabile; molto tossico per la vita acquatica.`,`Brucia con un bordo verde-azzurro e lascia ossido di zinco bianco e lanoso ("lana filosofica").`],
+nasil:[`Silicato di sodio`,`"Vetro solubile", per i giardini chimici e, con gli acidi, il gel di silice.`,``,`Alcalino; irrita occhi e pelle.`],
+litr:[`Cartina al tornasole rossa`,`Diventa blu negli alcali.`],
+litb:[`Cartina al tornasole blu`,`Diventa rossa negli acidi.`],
+congo:[`Cartina al rosso Congo`,`Rossa; diventa blu negli acidi forti (sotto pH 3 circa).`],
+sulp:[`Cartina per solfuri`,`Carta all'acetato di piombo, che annerisce con l'acido solfidrico.`,``,`I composti del piombo sono tossici e vietati nei giocattoli.`],
+lum:[`Carta al solfuro di calcio`,`Carta luminescente: dopo essere stata alla luce, brilla al buio.`],
+water:[`Acqua`,`Aggiunge 5 ml.`],
+vin:[`Aceto`,`Un acido debole di cucina.`],
+amm:[`Ammoniaca per uso domestico`,`Un alcali. Con il rame dà un blu intenso.`,``,`Fumi irritanti.`],
+salt:[`Sale da cucina`,`Il sale comune, che dà la classica fiamma gialla.`],
+alc:[`Alcol denaturato`,`Combustibile per la lampada e solvente. Infiammabile!`,``,`Facilmente infiammabile.`],
+sugar:[`Zucchero`,`Saccarosio. L'acido solforico concentrato lo trasforma in una colonna nera di carbone.`],
+glu:[`Sciroppo di glucosio`,`Uno zucchero riducente, per gli specchi d'argento e il camaleonte chimico.`],
+starch:[`Amido di mais`,`Diventa nero-blu con la più piccola traccia di iodio.`],
+soap:[`Detersivo per piatti`,`Intrappola le bolle di gas in schiuma.`],
+alfoil:[`Foglio di alluminio`,`Si scioglie nella soda caustica. In una soluzione di cloruro reagisce violentemente quando la pellicola di ossido si rompe.`],
+cuwire:[`Filo di rame`,`Per alberi d'argento, amalgame di mercurio e acido nitrico.`,``,``,`Il filo diventa incandescente e colora la fiamma di verde.`],
+na:[`Sodio metallico`,`Un metallo così tenero da tagliarsi con un coltello, conservato sotto olio. Reagisce violentemente con l'acqua.`,`Prende fuoco sull'acqua e ustiona la pelle. Nessun fabbricante di giocattoli lo avrebbe venduto.`,`Gli insegnanti lo mostrano con pezzetti grandi come un chicco, dietro uno schermo protettivo.`,`Brucia con una fiamma gialla intensa e nuvole di fumo bianco.`],
+k:[`Potassio metallico`,`Ancora più reattivo del sodio.`,`Si incendia sull'acqua e può esplodere. I pezzi vecchi formano croste esplosive.`,`Solo dimostrazioni, da parte di personale esperto.`,`Brucia con una fiamma lilla, schizzando violentemente.`],
+agno3:[`Nitrato d'argento`,`Il saggio dei chimici per i cloruri, la base della fotografia e il modo in cui si argentavano gli specchi.`,`L'argento era costoso, e macchia di nero la pelle per giorni. Il suo vecchio nome era "pietra infernale".`,`Corrosivo; macchia la pelle; molto tossico per la vita acquatica.`],
+pbno3:[`Nitrato di piombo`,`Dà lo ioduro di piombo dorato ("pioggia d'oro") e il giallo cromo.`,`Il piombo è un veleno cumulativo.`,`Tossico per la riproduzione; soggetto a restrizioni.`,`Una debole fiamma bianco-azzurra.`],
+hgcl2:[`Cloruro di mercurio(II)`,`"Sublimato corrosivo". Dà lo ioduro di mercurio scarlatto e amalgame sul rame.`,`Un veleno mortale: una frazione di grammo può uccidere.`,`Letale se ingerito; vietato nelle scuole.`],
+bacl2:[`Cloruro di bario`,`Il saggio dei solfati, e fiamme verdi.`,`I sali di bario solubili sono velenosi.`,`Tossico se ingerito.`,`Verde mela: bario, il verde dei fuochi d'artificio.`],
+kmno4:[`Permanganato di potassio`,`Un ossidante porpora intenso, per le prove di decolorazione, il camaleonte chimico e il famoso fuoco con la glicerina.`,`Un ossidante forte che incendia la glicerina e altre sostanze organiche.`,`Ossidante; nocivo; macchia di bruno.`,`Crepita e sprizza scintille con una fiamma lilla di potassio.`],
+k2cr2o7:[`Dicromato di potassio`,`Un ossidante arancione che diventa verde mentre agisce. Usato nel vecchio etilometro e per il giallo cromo.`,`Tossico, corrosivo e sensibilizzante per la pelle.`,`Cancerogeno; vietato nella maggior parte delle scuole.`,`Fiamma lilla di potassio.`],
+nh4cr:[`Dicromato d'ammonio`,`Il "vulcano chimico".`,`Cromo(VI) tossico, e una volta acceso brucia da solo.`,`Cancerogeno; può esplodere se confinato.`],
+naoh:[`Idrossido di sodio`,`Soda caustica, l'alcali forte. Scioglie l'alluminio e gli idrossidi anfoteri.`,`Le scatole fornivano alcali deboli, perché la soda caustica ustiona la pelle e può accecare.`,`Provoca gravi ustioni cutanee e lesioni oculari.`],
+h2so4:[`Acido solforico conc.`,`Olio di vetriolo. Carbonizza lo zucchero, scaccia gli acidi gassosi dai sali e si scalda molto con l'acqua.`,`È il motivo per cui le scatole usavano il bisolfato di sodio: distrugge pelle e vestiti.`,`Provoca gravi ustioni.`],
+hcl:[`Acido cloridrico conc.`,`Spirito di sale, un acido fumante che con l'ammoniaca forma fumo bianco.`,`Fumante e corrosivo.`,`Provoca gravi ustioni; fumi irritanti.`],
+hno3:[`Acido nitrico conc.`,`Acqua forte. Scioglie il rame con fumi bruni e rende passivo il ferro.`,`Corrosivo, ossidante forte, e i suoi fumi sono tossici.`,`Provoca gravi ustioni; ossidante.`],
+h2o2:[`Acqua ossigenata 30%`,`Libera ossigeno con i catalizzatori, per il dentifricio per elefanti, l'orologio allo iodio e il bagliore del luminol.`,`Al 30% sbianca e ustiona la pelle e fa bruciare le cose con violenza. In farmacia si vendeva al 3%.`,`Ossidante corrosivo.`],
+cac2:[`Carburo di calcio`,`Con l'acqua dà acetilene, come nelle lampade dei minatori e delle biciclette.`,`Produce un gas infiammabile ed esplosivo.`,`Libera un gas infiammabile a contatto con l'acqua.`],
+i2:[`Iodio in cristalli`,`Vapore viola, il saggio dell'amido e la tintura di iodio.`,`Costoso, e il suo vapore macchia e irrita.`,`Nocivo; vapore irritante.`,`Dai cristalli sale un vapore viola.`],
+lumin:[`Luminol`,`Brilla di blu quando viene ossidato. È il test forense per il sangue.`,`Negli anni '50 era una sostanza da laboratorio rara e costosa.`,`Irritante.`],
+uo2:[`Nitrato di uranile`,`Un sale di uranio giallo che diventa verde fluorescente sotto i raggi UV. Gilbert vendette davvero un kit con minerale di uranio, l'U-238 Atomic Energy Lab, all'inizio degli anni '50.`,`Radioattivo e velenoso per i reni.`,`Radioattivo; serve una licenza.`]
+};
+const FI={logw:`estratto di ematossilina`,nai:`NaI (aq)`};
+const EXP_IT=[
+[`L'acqua che diventa vino`,[`Provetta 1: Acqua, poi Carbonato di sodio.`,`Aggiungi Fenolftaleina.`,`Poi aggiungi Bisolfato di sodio, un cucchiaio alla volta.`],`Diventa subito rosa. Il primo cucchiaio di bisolfato la fa impallidire, il successivo la rende incolore e frizzante.`,`La fenolftaleina è rosa sopra pH 8,6 circa. La soda da bucato è alcalina (pH 11 circa), e l'acido solido la riporta giù.`],
+[`L'acqua che diventa sangue`,[`Provetta 1: Acqua e Solfato ferrico ammonico.`,`Aggiungi un pizzico di Solfocianuro di sodio.`],`Un liquido giallo pallido diventa rosso sangue.`,`Ferro(III) e tiocianato formano lo ione rosso [Fe(SCN)]²⁺, così intenso da rivelare tracce di ferro.`],
+[`Il blu da due liquidi pallidi`,[`Provetta 1: Acqua e Solfato ferrico ammonico.`,`Provetta 2: Acqua e Ferrocianuro di sodio.`,`Versa la provetta 2 nella provetta 1.`],`Un blu scuro si diffonde ovunque: blu di Prussia.`,`È il pigmento delle cianografie. Fu scoperto per caso a Berlino intorno al 1706.`],
+[`Inchiostro ferrogallico`,[`Provetta 1: Acqua e Acido tannico.`,`Aggiungi Solfato ferrico ammonico. Prova il Solfato ferroso ammonico in un'altra provetta: scurisce lentamente.`],`Inchiostro nero-bluastro istantaneo con il ferrico; scurimento lento con il ferroso.`,`Il tannato di ferro è stato l'inchiostro principale in Europa per oltre mille anni.`],
+[`I colori del campeggio`,[`Provetta 1: Acqua e Campeggio.`,`Se vuoi versane metà nella provetta 2, oppure prova i colori uno dopo l'altro:`,`aggiungi Carbonato di sodio (viola), poi Bisolfato di sodio (giallo-arancio).`,`Nella provetta 3, il campeggio con Solfato ferroso ammonico dà il nero.`],`Rosso, poi viola, poi giallo-arancio; nero con il ferro.`,`L'emateina, il colorante del campeggio, cambia colore con il pH e forma complessi scuri con i metalli.`],
+[`Giardino chimico`,[`Provetta 1: Silicato di sodio (non serve acqua).`,`Aggiungi cristalli uno alla volta: Solfato di rame, Solfato di nichel e ammonio, Cloruro di cobalto, Solfato ferrico ammonico, Solfato di manganese.`,`Non versarlo: limitati a guardare.`],`Steli colorati crescono verso l'alto da ogni cristallo.`,`Intorno al cristallo si forma una pellicola di silicato metallico. L'acqua entra, rompe la pellicola e schizza in alto, costruendo un tubicino.`],
+[`Ramare il ferro`,[`Provetta 1: Acqua e Solfato di rame.`,`Aggiungi Ferro in polvere.`],`Il rame bruno ricopre il ferro e il blu sbiadisce verso il verde pallido.`,`Il ferro è più reattivo del rame, quindi cede elettroni agli ioni rame.`],
+[`Il gas delle uova marce`,[`Provetta 1: Acqua, Bisolfato di sodio, poi Solfuro di ferro in polvere.`,`Prova con la Cartina per solfuri.`,`Provetta 2: Acqua e Solfato di rame. Seleziona la provetta 1, scegli Tubo di raccordo verso…, poi fai clic sulla provetta 2. Aggiungi altro solfuro di ferro alla provetta 1.`],`Bolle e puzza. La cartina annerisce e nella provetta 2 si forma un precipitato nero.`,`L'acido solfidrico forma solfuro di piombo e solfuro di rame neri. È tossico, ed è per questo che questo esperimento è sparito dalle scatole.`],
+[`La prova dell'acqua di calce`,[`Provetta 2: Acqua e Ossido di calcio (senti il calore) per fare l'acqua di calce.`,`Provetta 1: Acqua e Bicarbonato di sodio. Collega un Tubo di raccordo dalla provetta 1 alla provetta 2.`,`Aggiungi Acido tartarico alla provetta 1. Ripeti con altro acido e bicarbonato.`],`L'acqua di calce diventa lattiginosa, poi torna limpida con altro gas.`,`L'anidride carbonica fa precipitare il carbonato di calcio. La CO₂ in eccesso lo trasforma in bicarbonato di calcio solubile.`],
+[`Produrre idrogeno`,[`Provetta 1: Acqua e Bisolfato di sodio.`,`Aggiungi Magnesio in polvere (oppure Zinco in polvere per un flusso più tranquillo).`],`Vigorosa effervescenza, e la provetta si scalda.`,`I metalli che stanno sopra l'idrogeno nella serie di attività lo scacciano dagli acidi.`],
+[`La nube di zolfo`,[`Provetta 1: Acqua e Tiosolfato di sodio (diventa fredda).`,`Aggiungi Bisolfato di sodio e aspetta. Ripeti in un'altra provetta, poi scaldala.`],`Lentamente torbida e giallo pallido; più in fretta a caldo.`,`L'acido scinde il tiosolfato in zolfo e anidride solforosa. È un classico esperimento per misurare la velocità di reazione.`],
+[`Iodio bruno, poi sparito`,[`Provetta 1: Soluzione di ioduro di sodio, poi Solfato ferrico ammonico.`,`Aggiungi Tiosolfato di sodio.`],`Diventa bruna, poi incolore all'istante.`,`Il ferro(III) ossida lo ioduro a iodio, e il tiosolfato lo riduce di nuovo. Fotografi e chimici usavano questa reazione ogni giorno.`],
+[`Rame blu intenso`,[`Provetta 1: Acqua e Solfato di rame.`,`Aggiungi Ammoniaca per uso domestico una volta (precipitato azzurro), poi altre due volte.`],`Il precipitato azzurro si scioglie in un blu reale intenso.`,`L'ammoniaca forma prima idrossido di rame. Poi, in eccesso, avvolge ogni ione rame con quattro molecole di NH₃.`],
+[`Inchiostro simpatico e barometro`,[`Provetta 1: Acqua e Cloruro di cobalto.`,`Scaldala sulla lampada e osserva il colore, poi toglila a raffreddare.`,`Oppure scalda cristalli secchi di cloruro di cobalto in una provetta vuota.`],`Il rosa diventa blu a caldo o da secco, e torna rosa da freddo o umido.`,`Il colore dipende da cosa circonda ogni ione cobalto: acqua o cloruro.`],
+[`Il solfato di rame bianco`,[`Provetta vuota: Solfato di rame (secco).`,`Scaldalo finché diventa bianco, poi toglilo dalla lampada e aggiungi Acqua.`],`Il blu diventa bianco; l'acqua riporta il blu, con calore.`,`Il colore blu viene dall'acqua legata dentro il cristallo.`],
+[`Caldo e freddo`,[`Provetta 1: Acqua, poi Ossido di calcio: guarda la temperatura.`,`Provetta 2: Acqua, poi due mucchi di Cloruro d'ammonio.`,`Provetta 3: Acqua, poi Tiosolfato di sodio.`],`La provetta 1 si scalda; le provette 2 e 3 si raffreddano.`,`Alcune trasformazioni cedono calore, altre lo prendono dall'ambiente.`],
+[`I colori della fiamma`,[`Metti Nitrato di stronzio, Solfato di rame o Sale da cucina in una provetta con un po' d'acqua, poi usa Saggio alla fiamma (filo).`,`Usa il pulsante i su Magnesio in polvere o Ferro in polvere, poi Tieni nella fiamma.`],`Cremisi, verde-azzurro e giallo; un lampo bianco abbagliante; scintille dorate.`,`Gli atomi riscaldati emettono luce di colori precisi. I fuochi d'artificio usano la stessa chimica.`],
+[`Ferro e zolfo`,[`Provetta vuota: Ferro in polvere e Zolfo (secchi).`,`Scaldala sulla lampada.`],`La miscela diventa rovente da sola e si trasforma in solfuro di ferro nero.`,`Una volta innescata, la reazione produce abbastanza calore da mantenersi da sola.`],
+[`Il trucco di borace e glicerina`,[`Provetta 1: Acqua, Borace e Fenolftaleina (rosa pallido).`,`Aggiungi Glicerina.`],`Il rosa scompare.`,`La glicerina lega il borato in un acido molto più forte, che neutralizza la soluzione.`],
+[`Carta luminescente`,[`Fai clic su Carta al solfuro di calcio nella scatola.`],`Brilla al buio e lentamente si spegne.`,`Il solfuro di calcio immagazzina l'energia della luce e la rilascia lentamente. Si chiama fosforescenza.`],
+[`Sodio sull'acqua`,[`Provetta 1: Acqua e Fenolftaleina.`,`Scegli Pizzico, poi aggiungi Sodio metallico.`,`Nella provetta 2, prova Potassio metallico sull'Acqua.`],`Il sodio frizza e corre qua e là come una pallina fusa, e l'acqua diventa rosa. Il potassio brucia con una fiamma lilla.`,`I metalli alcalini scacciano l'idrogeno dall'acqua e lasciano un alcali forte.`],
+[`L'albero d'argento`,[`Provetta 1: Acqua e Nitrato d'argento.`,`Aggiungi Filo di rame e aspetta.`],`Crescono scintillanti aghi d'argento, e il liquido diventa blu.`,`Il rame è più reattivo dell'argento, quindi cede i suoi elettroni agli ioni argento.`],
+[`Cloruro d'argento e il fissatore fotografico`,[`Provetta 1: Acqua e Nitrato d'argento.`,`Aggiungi Sale da cucina, aspetta un po', poi aggiungi Tiosolfato di sodio.`],`Un precipitato bianco caseoso diventa grigio-violetto, poi si scioglie.`,`Il tiosolfato ("iposolfito") scioglie gli alogenuri d'argento. È così che si fissavano le pellicole.`],
+[`Specchio d'argento`,[`Provetta 1: Acqua e Nitrato d'argento.`,`Aggiungi Ammoniaca per uso domestico (il precipitato bruno si scioglie).`,`Aggiungi Sciroppo di glucosio, poi scalda sulla lampada.`],`L'interno della provetta diventa uno specchio.`,`Il glucosio riduce il complesso argento–ammoniaca ad argento metallico, che riveste il vetro.`],
+[`Pioggia d'oro`,[`Provetta 1: Acqua e Nitrato di piombo.`,`Aggiungi Soluzione di ioduro di sodio: si forma un precipitato giallo.`,`Scaldala finché si scioglie, poi toglila dalla lampada e guardala raffreddare.`],`Scaglie dorate scintillanti si depositano raffreddandosi.`,`Lo ioduro di piombo è molto più solubile a caldo che a freddo, quindi ricristallizza in sottili lamelle.`],
+[`Camaleonte chimico`,[`Provetta 1: Acqua, Idrossido di sodio e Sciroppo di glucosio.`,`Scegli Pizzico, poi aggiungi Permanganato di potassio.`],`In circa un minuto passa da porpora a viola, blu, verde e infine bruno-arancio.`,`Il manganese attraversa diversi stati di ossidazione, ognuno con il suo colore.`],
+[`Dentifricio per elefanti`,[`Provetta 1: Acqua ossigenata 30% e Detersivo per piatti.`,`Aggiungi Soluzione di ioduro di sodio.`],`La schiuma erompe dalla provetta.`,`Lo ioduro accelera la decomposizione del perossido, e il sapone intrappola l'ossigeno come schiuma.`],
+[`Orologio allo iodio`,[`Provetta 1: Acqua, Soluzione di ioduro di sodio, Amido di mais e Aceto.`,`Scegli Pizzico, poi aggiungi Tiosolfato di sodio.`,`Aggiungi Acqua ossigenata 30% e aspetta.`],`Non succede nulla… nulla… poi di colpo diventa nero-blu.`,`Lo iodio si forma lentamente, ma il tiosolfato lo distrugge finché ce n'è. Poi l'amido lo rivela all'istante.`],
+[`Il bagliore del luminol`,[`Provetta 1: Acqua, poi Idrossido di sodio (scegli Mucchio), poi Luminol.`,`Scegli Pizzico, aggiungi Solfato di rame come catalizzatore, poi aggiungi Acqua ossigenata 30%.`,`Premi Spegni le luci (lampada UV).`],`Un bagliore blu.`,`Il luminol ossidato libera la sua energia sotto forma di luce. La polizia scientifica usa la stessa chimica per trovare il sangue.`],
+[`Etilometro`,[`Provetta 1: Acqua, Dicromato di potassio e Bisolfato di sodio.`,`Aggiungi Alcol denaturato.`],`L'arancione diventa lentamente verde.`,`L'alcol riduce il cromo(VI) a cromo(III) verde. Le vecchie fialette della polizia funzionavano così.`],
+[`Il serpente nero dallo zucchero`,[`Provetta vuota: Zucchero (scegli Mucchio).`,`Aggiungi Acido solforico conc.`],`Una colonna nera e fumante di carbone sale fuori dalla provetta.`,`L'acido strappa l'acqua dallo zucchero, lasciando carbone gonfiato dal vapore.`],
+[`Rame e acido nitrico`,[`Provetta 1: Filo di rame, poi Acido nitrico conc.`,`Nella provetta 2, prova Ferro in polvere con Acido nitrico conc.`],`Fumi bruni e una soluzione verde-azzurra. Il ferro non fa proprio niente.`,`L'acido nitrico ossida il rame anche se il rame non può spostare l'idrogeno. L'acido nitrico concentrato rende passivo il ferro.`],
+[`Fuoco alla glicerina`,[`Provetta vuota: Permanganato di potassio (scegli Mucchio, secco).`,`Aggiungi Glicerina e aspetta.`],`Silenzio, poi fumo, poi una fiamma lilla-rosa.`,`La reazione parte lentamente, si scalda da sola e accelera fino a prendere fuoco.`],
+[`Vulcano chimico`,[`Provetta vuota: Dicromato d'ammonio (secco).`,`Scaldala sulla lampada.`],`Scintille, e un soffice cumulo verde molto più grande di quello di partenza.`,`Il sale contiene sia il proprio combustibile (l'ammonio) sia il proprio ossidante (il dicromato).`],
+[`Il saggio dei solfati`,[`Provetta 1: Acqua e Solfato di rame.`,`Aggiungi Cloruro di bario, poi Bisolfato di sodio.`],`Un precipitato bianco che resta anche in acido.`,`Il solfato di bario è uno dei sali meno solubili che esistano.`],
+[`Ioduro di mercurio scarlatto`,[`Provetta 1: Acqua e Cloruro di mercurio(II).`,`Aggiungi Soluzione di ioduro di sodio una volta, poi altre due volte.`],`Un precipitato scarlatto, che poi si scioglie in un liquido incolore.`,`Lo ioduro in eccesso forma lo ione solubile [HgI₄]²⁻.`],
+[`Fumo da due vapori`,[`Provetta 1: Ammoniaca per uso domestico.`,`Provetta 2: Acido cloridrico conc.`],`Alla bocca delle provette compare fumo bianco.`,`Due gas si combinano direttamente in un solido: il cloruro d'ammonio.`],
+[`Ora lo vedi…`,[`Provetta 1: Acqua, Bisolfato di sodio e Zinco in polvere. Aspetta che finisca l'effervescenza.`,`Scegli Pizzico, poi aggiungi Idrossido di sodio; poi aggiungine un Cucchiaio.`],`Compare un precipitato bianco, che poi si ridiscioglie.`,`L'idrossido di zinco è anfotero: si scioglie in eccesso di alcali oltre che negli acidi.`],
+[`Alluminio nella soda caustica`,[`Provetta 1: Acqua e Idrossido di sodio.`,`Aggiungi Foglio di alluminio.`],`Vigorosa effervescenza, e la provetta si scalda.`,`L'alcali toglie all'alluminio la sua pellicola di ossido, e si libera idrogeno.`],
+[`Acetilene`,[`Provetta 1: Acqua, poi Carburo di calcio.`,`Riprova in una provetta sulla lampada.`],`Gas che gorgoglia; sulla lampada brucia con una fiamma fuligginosa.`,`Carburo più acqua dà acetilene, il gas delle vecchie lampade dei minatori.`],
+[`Vapore viola`,[`Provetta vuota: Iodio in cristalli.`,`Scaldala sulla lampada.`],`Vapore viola, e cristalli che crescono vicino alla bocca.`,`Lo iodio passa direttamente da solido a gas.`],
+[`Il bagliore dell'uranio`,[`Provetta 1: Acqua e Nitrato di uranile.`,`Premi Spegni le luci (lampada UV).`],`La soluzione gialla brilla di verde.`,`Gli ioni uranile sono fluorescenti alla luce UV, come il vecchio vetro all'uranio.`]
+];
+
+const T=s=>LANG==='it'&&IT[s]!==undefined?IT[s]:s, Ti=s=>IT[s]!==undefined?IT[s]:s;
+const Lx=(en,it)=>({en,it}), S=x=>x&&typeof x==='object'?x[LANG]:T(x), SL=(x,l)=>x&&typeof x==='object'?x[l]:(l==='it'?Ti(x):x);
+const NIi=c=>CI[c.id]?CI[c.id][0]:c.n, NM=c=>LANG==='it'?NIi(c):c.n, FM=c=>LANG==='it'&&FI[c.id]?FI[c.id]:c.f;
+const cap=x=>x[0].toUpperCase()+x.slice(1);
+const MNi={Fe3:'ferro(III)',Fe2:'ferro(II)',Cu:'rame',Ni:'nichel',Co:'cobalto',Mn:'manganese',Zn:'zinco',Mg:'magnesio',Al:'alluminio',Ca:'calcio',Sr:'stronzio',Cr3:'cromo(III)',Ag:'argento',Pb:'piombo',Hg:'mercurio(II)',Ba:'bario',UO2:'uranile'};
+const METNi={Fe:'ferro',Zn:'zinco',Mg:'magnesio',Cu:'rame',Ni:'nichel',Ag:'argento',Hg:'mercurio',Na:'sodio',K:'potassio',Al:'alluminio',Pb:'piombo'};
+const ARTi={Fe:'il ferro',Zn:'lo zinco',Mg:'il magnesio',Cu:'il rame',Ni:'il nichel',Ag:"l'argento",Hg:'il mercurio',Na:'il sodio',K:'il potassio',Al:"l'alluminio",Pb:'il piombo'};
+const SULi={Fe:'sul ferro',Zn:'sullo zinco',Mg:'sul magnesio',Al:"sull'alluminio",Cu:'sul rame',Ni:'sul nichel',Pb:'sul piombo',Na:'sul sodio',K:'sul potassio',Ag:"sull'argento",Hg:'sul mercurio'};
+const DAi={Fe:'dal ferro',Zn:'dallo zinco',Mg:'dal magnesio',Al:"dall'alluminio",Cu:'dal rame',Ni:'dal nichel',Pb:'dal piombo',Na:'dal sodio',K:'dal potassio'};
+const GDi={Cu:'blu',Ni:'verde',Co:'blu-viola intenso',Fe2:'verde scuro',Fe3:'bruno-arancio',Mn:'bianco-rosato',Al:'bianco',Ca:'bianco',Mg:'bianco',Zn:'bianco',Sr:'bianco',Cr3:'verde-grigio',Ag:'giallo pallido',Pb:'bianco',Hg:'giallo',Ba:'bianco',UO2:'giallo'};
+const GDp={Cu:'blu',Ni:'verdi',Co:'blu-viola intenso',Fe2:'verde scuro',Fe3:'bruno-arancio',Mn:'bianco-rosati',Al:'bianchi',Ca:'bianchi',Mg:'bianchi',Zn:'bianchi',Sr:'bianchi',Cr3:'verde-grigi',Ag:'giallo pallido',Pb:'bianchi',Hg:'gialli',Ba:'bianchi',UO2:'gialli'};
+const WORDI={'colourless':'incolore','blue':'blu','green-blue':'verde-azzurro','deep royal blue':'blu reale intenso','green':'verde','lavender blue':'blu lavanda','pale green':'verde pallido','yellow-brown':'giallo-bruno','pink':'rosa','very pale pink':'rosa pallidissimo','pale yellow':'giallo pallido','brown':'bruno','blood red':'rosso sangue','deep blue':'blu intenso','blue-black':'nero-bluastro','inky black':'nero inchiostro','dark blue-black':'nero-blu scuro','pale straw':'paglierino','red':'rosso','orange-yellow':'giallo-arancio','violet':'viola','magenta':'magenta','purple':'porpora','orange':'arancione','yellow':'giallo'};
+const XNi={CaCO3:'carbonato di calcio (gesso)',FeS:'solfuro di ferro',S:'zolfo',Smelt:'zolfo fuso',C:'carbone',gel:'gel di silice',CuI:'ioduro di rame(I)',LogAl:'lacca campeggio–allume (viola)',CuSCN2:'tiocianato di rame',CuSO4anh:'solfato di rame anidro (bianco)',CoAnh:'cloruro di cobalto anidro (blu)',MgO:'ossido di magnesio',puff:'sale disidratato rigonfio',anhW:'sale disidratato (polvere bianca)',Fe2O3:'ossido di ferro (rosso-bruno)',NiAnh:'sale di nichel disidratato',MnOOH:'ossido-idrossido di manganese bruno',AgCl:"cloruro d'argento",AgI:"ioduro d'argento",Ag2CrO4:"cromato d'argento (rosso mattone)",PbI2:'ioduro di piombo (dorato)',PbCl2:'cloruro di piombo',PbCrO4:'cromato di piombo (giallo cromo)',BaCrO4:'cromato di bario',HgI2:'ioduro di mercurio(II) (scarlatto)',HgNH2Cl:'amidocloruro di mercurio',MnO2:'biossido di manganese',Csnake:'carbone (dallo zucchero)',Cr2O3:'ossido di cromo(III) (verde)',I2s:'cristalli di iodio',CaC2:'carburo di calcio',PbO:'ossido di piombo (giallo)'};
+const PPEI={G:'Occhiali protettivi',L:'Guanti',A:'Camice',M:'Mascherina antipolvere',F:'Visiera',H:'Cappa aspirante'};
+const fz1=x=>Lx(x+' It fizzes as carbon dioxide escapes.',Ti(x)+' '+IT['It fizzes as carbon dioxide escapes.']);
+const fz2=x=>Lx(x+' A few bubbles of carbon dioxide rise.',Ti(x)+' '+IT['A few bubbles of carbon dioxide rise.']);
+function depMsg(N,m){
+  const en=DEPM[N]?DEPM[N](m):N==='Cu'?`A reddish-brown coat of copper forms on the ${METN[m]} and the blue colour fades.`:`${cap(METN[N])} is deposited as a dark film on the ${METN[m]}.`;
+  const it=N==='Ag'?`Scintillanti aghi d'argento crescono ${SULi[m]} come un minuscolo albero, e il liquido diventa lentamente ${m==='Cu'?'blu':'torbido'}.`:N==='Hg'?`${cap(ARTi[m])} diventa argenteo: il mercurio forma un'amalgama sulla sua superficie.`:N==='Pb'?`Cristalli grigi e piumosi di piombo spuntano ${DAi[m]}: un "albero di piombo".`:N==='Cu'?`Uno strato di rame rosso-bruno si forma ${SULi[m]} e il colore blu sbiadisce.`:`${cap(METNi[N])} si deposita come una pellicola scura ${SULi[m]}.`;
+  return Lx(en,it);
+}
+function histName(n){if(n.startsWith('@pour')) return LANG==='it'?'Versata la provetta '+n.slice(5):'Tube '+n.slice(5)+' poured in'; if(n.startsWith('@filt')) return LANG==='it'?'Filtrato dalla provetta '+n.slice(5):'Filtrate from tube '+n.slice(5); const c=CH[n]; return c?NM(c):n}
 const newTube=()=>({v:0,T:20,d:{},s:[],ind:0,gel:0,hist:[],lf:{},gas:{},link:-1,fz:0,bub:0,fume:null,flameU:0,flameC:'#7fb2ff',glowU:0,ring:0,ringC:'#fff',mirror:0,foam:0,lum:0,ballU:0,ballK:false,sparkU:0,kfire:0,bigU:0,ppe:[]});
 let tubes=[...Array(NT)].map(newTube), parts=[...Array(NT)].map(()=>[]);
 let DARK=false, worn=new Set(); try{JSON.parse(localStorage.getItem('chem7-ppe')||'[]').forEach(k=>worn.add(k))}catch(e){}
@@ -486,14 +651,14 @@ function wet(t){
         for(const s of t.s) if(s.k==='OH'&&s.m===m){const x=Math.min(s.a,gi(t,'NH3')/n); if(x>E){s.a-=x;add(t,'NH3',-n*x);add(t,sp,x);fire(t,'cx'+m,msg,eq)}}
       for(const m of MS.concat(['Ca','Sr','Ba'])){
         if(Z[m]===3){
-          rx(t,{[m]:1,CO3:1.5},Infinity,null,'co3'+m,OHM[m]+' It fizzes as carbon dioxide escapes.',`2${ION[m]} + 3CO₃²⁻ + 3H₂O → 2${MF[m]}(OH)₃↓ + 3CO₂↑`,x=>{ppt(t,'OH',m,x);emit(t,'CO2',1.5*x)});
-          rx(t,{[m]:1,HCO3:3},Infinity,null,'co3'+m,OHM[m]+' It fizzes as carbon dioxide escapes.',`${ION[m]} + 3HCO₃⁻ → ${MF[m]}(OH)₃↓ + 3CO₂↑`,x=>{ppt(t,'OH',m,x);emit(t,'CO2',3*x)});
+          rx(t,{[m]:1,CO3:1.5},Infinity,null,'co3'+m,fz1(OHM[m]),`2${ION[m]} + 3CO₃²⁻ + 3H₂O → 2${MF[m]}(OH)₃↓ + 3CO₂↑`,x=>{ppt(t,'OH',m,x);emit(t,'CO2',1.5*x)});
+          rx(t,{[m]:1,HCO3:3},Infinity,null,'co3'+m,fz1(OHM[m]),`${ION[m]} + 3HCO₃⁻ → ${MF[m]}(OH)₃↓ + 3CO₂↑`,x=>{ppt(t,'OH',m,x);emit(t,'CO2',3*x)});
         }else{
           rx(t,{[m]:1,CO3:1},Infinity,null,'co3'+m,CO3M[m],`${ION[m]} + CO₃²⁻ → ${MF[m]}CO₃↓`,x=>ppt(t,'CO3',m,x));
           const hard=['Ca','Sr','Mg'].includes(m);
-          if(!hard||T>60) rx(t,{[m]:1,HCO3:2},Infinity,null,'hc'+m,hard?'Heat turns the clear liquid milky: chalk comes out of the bicarbonate. This is how kettles fur up.':CO3M[m]+' A few bubbles of carbon dioxide rise.',`${ION[m]} + 2HCO₃⁻ → ${MF[m]}CO₃↓ + CO₂↑ + H₂O`,x=>{ppt(t,'CO3',m,x);emit(t,'CO2',x)});
+          if(!hard||T>60) rx(t,{[m]:1,HCO3:2},Infinity,null,'hc'+m,hard?'Heat turns the clear liquid milky: chalk comes out of the bicarbonate. This is how kettles fur up.':fz2(CO3M[m]),`${ION[m]} + 2HCO₃⁻ → ${MF[m]}CO₃↓ + CO₂↑ + H₂O`,x=>{ppt(t,'CO3',m,x);emit(t,'CO2',x)});
         }
-        rx(t,{[m]:1,SiO3:Z[m]===3?1.5:1},Infinity,null,'si'+m,`A ${GDESC[m]} jelly-like precipitate: ${MN[m]} silicate.`,`${ION[m]} + SiO₃²⁻ → ${MF[m]}SiO₃↓`,x=>ppt(t,'SI',m,x));
+        rx(t,{[m]:1,SiO3:Z[m]===3?1.5:1},Infinity,null,'si'+m,Lx(`A ${GDESC[m]} jelly-like precipitate: ${MN[m]} silicate.`,`Un precipitato gelatinoso ${GDi[m]}: silicato di ${MNi[m]}.`),`${ION[m]} + SiO₃²⁻ → ${MF[m]}SiO₃↓`,x=>ppt(t,'SI',m,x));
       }
     }
     rx(t,{Fe3:1,FeCN:.75},Infinity,null,'pb','Intense dark blue: Prussian blue, the pigment of blueprints and old army coats.','4Fe³⁺ + 3[Fe(CN)₆]⁴⁻ → Fe₄[Fe(CN)₆]₃↓',x=>ppt(t,'FC','Fe3',x,.05));
@@ -514,12 +679,12 @@ function wet(t){
     {const v5=t.v/5, x=Math.min(gi(t,'Ca'),gi(t,'SO4'))-.6*v5; if(x>E){add(t,'Ca',-x);add(t,'SO4',-x);ppt(t,'SO4','Ca',x);fire(t,'caso4','Calcium sulphate (gypsum) separates as a white precipitate.','Ca²⁺ + SO₄²⁻ → CaSO₄↓')}}
     rx(t,{Cu:1,H2Saq:1},Infinity,null,'cus','A black precipitate: copper sulphide.','Cu²⁺ + H₂S → CuS↓ + 2H⁺',x=>{ppt(t,'S2-','Cu',x);add(t,'H',2*x)});
     rx(t,{Fe3:2,H2Saq:1},Infinity,{Fe2:2,Scol:1},'fe3h2s','The iron(III) colour fades and the liquid turns milky with sulphur.','2Fe³⁺ + H₂S → 2Fe²⁺ + S + 2H⁺');
-    if(!acidic(t)) for(const m of ['Zn','Fe2','Ni','Co','Mn']) rx(t,{[m]:1,H2Saq:1},Infinity,null,'s'+m,`A ${m==='Zn'?'white':m==='Mn'?'flesh-pink':'black'} precipitate: ${MN[m]} sulphide.`,`${ION[m]} + H₂S → ${MF[m]}S↓ + 2H⁺`,x=>ppt(t,'S2-',m,x));
+    if(!acidic(t)) for(const m of ['Zn','Fe2','Ni','Co','Mn']) rx(t,{[m]:1,H2Saq:1},Infinity,null,'s'+m,Lx(`A ${m==='Zn'?'white':m==='Mn'?'flesh-pink':'black'} precipitate: ${MN[m]} sulphide.`,`Un precipitato ${m==='Zn'?'bianco':m==='Mn'?'rosa carne':'nero'}: solfuro di ${MNi[m]}.`),`${ION[m]} + H₂S → ${MF[m]}S↓ + 2H⁺`,x=>ppt(t,'S2-',m,x));
     rx(t,{Hg:1,NH3:2},Infinity,{NH4:1},'hgnh3','A white precipitate: mercury amidochloride.','HgCl₂ + 2NH₃ → HgNH₂Cl↓ + NH₄Cl',x=>ppt(t,'X','HgNH2Cl',x));
     rx(t,{Ag:1,Cl:1},Infinity,null,'agcl','A thick, curdy white precipitate: silver chloride, the classic test for chloride. Left in the light it slowly turns violet-grey.','Ag⁺ + Cl⁻ → AgCl↓',x=>ppt(t,'X','AgCl',x,.15));
     rx(t,{Ag:1,I:1},Infinity,null,'agi','A pale yellow precipitate: silver iodide, used for seeding clouds.','Ag⁺ + I⁻ → AgI↓',x=>ppt(t,'X','AgI',x));
     rx(t,{Ag:2,H2Saq:1},Infinity,null,'ag2s','A black precipitate: silver sulphide, the tarnish on silverware.','2Ag⁺ + H₂S → Ag₂S↓ + 2H⁺',x=>{ppt(t,'S2-','Ag',x);add(t,'H',2*x)});
-    for(const m of ['Pb','Hg']) rx(t,{[m]:1,H2Saq:1},Infinity,null,'s'+m,`A black precipitate: ${MN[m]} sulphide.`,`${ION[m]} + H₂S → ${MF[m]}S↓ + 2H⁺`,x=>{ppt(t,'S2-',m,x);add(t,'H',2*x)});
+    for(const m of ['Pb','Hg']) rx(t,{[m]:1,H2Saq:1},Infinity,null,'s'+m,Lx(`A black precipitate: ${MN[m]} sulphide.`,`Un precipitato nero: solfuro di ${MNi[m]}.`),`${ION[m]} + H₂S → ${MF[m]}S↓ + 2H⁺`,x=>{ppt(t,'S2-',m,x);add(t,'H',2*x)});
     rx(t,{Pb:1,I:2},Infinity,null,'pbi2','A brilliant golden-yellow precipitate: lead iodide.','Pb²⁺ + 2I⁻ → PbI₂↓',x=>ppt(t,'X','PbI2',x));
     {const v5=t.v/5, x=Math.min(gi(t,'Pb'),gi(t,'Cl')/2)-.3*v5; if(x>E&&gi(t,'Cl')/v5>1){add(t,'Pb',-x);add(t,'Cl',-2*x);ppt(t,'X','PbCl2',x);fire(t,'pbcl2','White needles of lead chloride separate out.','Pb²⁺ + 2Cl⁻ → PbCl₂↓')}}
     rx(t,{Pb:1,SO4:1},Infinity,null,'pbso4','A white precipitate: lead sulphate.','Pb²⁺ + SO₄²⁻ → PbSO₄↓',x=>ppt(t,'SO4','Pb',x));
@@ -535,7 +700,7 @@ function wet(t){
         x=Math.min(s.a,gi(t,'S2O3')/2); if(x>E){s.a-=x;add(t,'S2O3',-2*x);add(t,'AgS2O3',x);add(t,'Cl',x);fire(t,'fixer','The silver chloride dissolves in the "hypo", exactly as a photographic fixer clears a film.','AgCl + 2S₂O₃²⁻ → [Ag(S₂O₃)₂]³⁻ + Cl⁻')}}
       if(s.k==='X'&&s.x==='HgI2'){const x=Math.min(s.a,gi(t,'I')/2); if(x>E){s.a-=x;add(t,'I',-2*x);add(t,'HgI4',x);fire(t,'hgi4','In excess iodide the scarlet precipitate dissolves completely. Made alkaline, this solution is Nessler\'s reagent.','HgI₂ + 2I⁻ → [HgI₄]²⁻')}}
       if(s.k==='X'&&s.x==='I2s'){const x=Math.min(s.a,gi(t,'I')); if(x>E){s.a-=x;add(t,'I2',x);fire(t,'i2i','The iodine dissolves in the iodide solution, giving a deep brown liquid.','I₂ + I⁻ → I₃⁻')}}
-      if(s.k==='OH'&&['Zn','Al','Pb','Cr3'].includes(s.m)){const x=Math.min(s.a,gi(t,'OH')/2); if(x>E){s.a-=x;add(t,'OH',-2*x);add(t,s.m+'O2',x);fire(t,'amph'+s.m,`In excess alkali the precipitate dissolves again: ${MN[s.m]} hydroxide is amphoteric.`,`${MF[s.m]}(OH)${SUB[Z[s.m]]} + OH⁻ → soluble ${s.m==='Al'?'aluminate':s.m==='Zn'?'zincate':s.m==='Pb'?'plumbite':'chromite'}`)}}
+      if(s.k==='OH'&&['Zn','Al','Pb','Cr3'].includes(s.m)){const x=Math.min(s.a,gi(t,'OH')/2); if(x>E){s.a-=x;add(t,'OH',-2*x);add(t,s.m+'O2',x);fire(t,'amph'+s.m,Lx(`In excess alkali the precipitate dissolves again: ${MN[s.m]} hydroxide is amphoteric.`,`In eccesso di alcali il precipitato si ridiscioglie: l'idrossido di ${MNi[s.m]} è anfotero.`),Lx(`${MF[s.m]}(OH)${SUB[Z[s.m]]} + OH⁻ → soluble ${s.m==='Al'?'aluminate':s.m==='Zn'?'zincate':s.m==='Pb'?'plumbite':'chromite'}`,`${MF[s.m]}(OH)${SUB[Z[s.m]]} + OH⁻ → ${s.m==='Al'?'alluminato':s.m==='Zn'?'zincato':s.m==='Pb'?'piombito':'cromito'} solubile`))}}
     }
     for(const m of ['Zn','Al','Pb','Cr3']) rx(t,{[m+'O2']:1,H:2},Infinity,{[m]:1});
     if(gi(t,'H')>E){
@@ -622,7 +787,7 @@ function wet(t){
     }
     if(s.k==='MET'&&s.m==='Fe'&&gi(t,'cN')>E) fire(t,'passive','Nothing happens: concentrated nitric acid makes iron "passive" by coating it with oxide.','');
     if(s.k==='MET'&&(s.m==='Cu'||s.m==='Ag')&&gi(t,'NO3')>E&&gi(t,'H')>E){const conc=gi(t,'cN')>E, x=Math.min(s.a,gi(t,'H')/4,lim(conc?.3:.03)); if(x>E){s.a-=x;add(t,'H',-4*x);add(t,'NO3',-.67*x);add(t,MI[s.m],x);emit(t,'NO2',x*.5,true);t.fume={c:conc?'#a5501f':'#c89070',u:NOW+2.5};
-      fire(t,'nitric'+s.m,conc?`Choking brown fumes of nitrogen dioxide pour out and the ${METN[s.m]} dissolves${s.m==='Cu'?'; the liquid turns green, then blue':''}.`:`Slow bubbles of colourless nitric oxide turn brown at the mouth as they meet the air; the ${METN[s.m]} slowly dissolves.`,s.m==='Cu'?(conc?'Cu + 4HNO₃ → Cu(NO₃)₂ + 2NO₂↑ + 2H₂O':'3Cu + 8HNO₃ → 3Cu(NO₃)₂ + 2NO↑ + 4H₂O'):'Ag + 2HNO₃ → AgNO₃ + NO₂↑ + H₂O')}}
+      fire(t,'nitric'+s.m,Lx(conc?`Choking brown fumes of nitrogen dioxide pour out and the ${METN[s.m]} dissolves${s.m==='Cu'?'; the liquid turns green, then blue':''}.`:`Slow bubbles of colourless nitric oxide turn brown at the mouth as they meet the air; the ${METN[s.m]} slowly dissolves.`,conc?`Escono soffocanti fumi bruni di biossido di azoto e ${ARTi[s.m]} si scioglie${s.m==='Cu'?'; il liquido diventa verde, poi blu':''}.`:`Lente bolle di monossido di azoto incolore diventano brune alla bocca a contatto con l'aria; ${ARTi[s.m]} si scioglie lentamente.`),s.m==='Cu'?(conc?'Cu + 4HNO₃ → Cu(NO₃)₂ + 2NO₂↑ + 2H₂O':'3Cu + 8HNO₃ → 3Cu(NO₃)₂ + 2NO↑ + 4H₂O'):'Ag + 2HNO₃ → AgNO₃ + NO₂↑ + H₂O')}}
     if(s.k==='MET'&&s.m==='Cu'&&gi(t,'cS')>E&&T>100){const x=Math.min(s.a,lim(.1)); if(x>E){s.a-=x;add(t,'Cu',x);emit(t,'SO2',x,true);t.fume={c:'#eee',u:NOW+2};fire(t,'cuh2so4','The copper dissolves in the hot concentrated acid, giving off choking sulphur dioxide.','Cu + 2H₂SO₄ → CuSO₄ + SO₂↑ + 2H₂O')}}
     if(ac){
       if(s.k==='CO3'||(s.k==='X'&&s.x==='CaCO3')){const m=s.k==='CO3'?s.m:'Ca'; const x=Math.min(s.a,gi(t,ac)/2,lim(strong?.8:.3)); if(x>E){s.a-=x;add(t,ac,-2*x);add(t,m,x);emit(t,'CO2',x);fire(t,'dco3','It fizzes and the solid dissolves, giving carbon dioxide.',`${MF[m]}CO₃ + 2H⁺ → ${ION[m]} + H₂O + CO₂↑`)}}
@@ -633,8 +798,8 @@ function wet(t){
     }
     if(s.k==='MET'){
       for(const ion of ['Ag','Hg','Cu','Pb','Ni','Fe2','Zn']){const N={Ag:'Ag',Hg:'Hg',Cu:'Cu',Pb:'Pb',Ni:'Ni',Fe2:'Fe',Zn:'Zn'}[ion]; if(ACT[s.m]>ACT[N]&&s.m!=='Na'&&s.m!=='K'&&(s.m!=='Al'||gi(t,'Cl')>E)){const x=Math.min(s.a,gi(t,ion),lim(.05*Math.min(1,s.a+.2))); if(x>E){s.a-=x;add(t,ion,-x);add(t,MI[s.m],x);addSol(t,{k:'MET',m:N,a:x,dep:1});
-        fire(t,'dep'+ion,DEPM[N]?DEPM[N](s.m):N==='Cu'?`A reddish-brown coat of copper forms on the ${METN[s.m]} and the blue colour fades.`:`${METN[N][0].toUpperCase()+METN[N].slice(1)} is deposited as a dark film on the ${METN[s.m]}.`,`${s.m} + ${ION[ion]} → ${ION[MI[s.m]]} + ${N}`)}}}
-      if(ACT[s.m]>=0&&s.m!=='Na'&&s.m!=='K'){const x=Math.min(s.a,gi(t,'Fe3')/2,lim(.06)); if(x>E){s.a-=x;add(t,'Fe3',-2*x);add(t,'Fe2',2*x);add(t,MI[s.m],x);fire(t,'fe3red',`The yellow-brown iron(III) colour fades to pale green as the ${METN[s.m]} reduces it.`,`${s.m} + 2Fe³⁺ → ${ION[MI[s.m]]} + 2Fe²⁺`)}}
+        fire(t,'dep'+ion,depMsg(N,s.m),`${s.m} + ${ION[ion]} → ${ION[MI[s.m]]} + ${N}`)}}}
+      if(ACT[s.m]>=0&&s.m!=='Na'&&s.m!=='K'){const x=Math.min(s.a,gi(t,'Fe3')/2,lim(.06)); if(x>E){s.a-=x;add(t,'Fe3',-2*x);add(t,'Fe2',2*x);add(t,MI[s.m],x);fire(t,'fe3red',Lx(`The yellow-brown iron(III) colour fades to pale green as the ${METN[s.m]} reduces it.`,`Il colore giallo-bruno del ferro(III) vira al verde pallido: ${ARTi[s.m]} lo riduce.`),`${s.m} + 2Fe³⁺ → ${ION[MI[s.m]]} + 2Fe²⁺`)}}
       if(s.m==='Mg'&&T>60&&!ac){const x=Math.min(s.a,lim(.012)); if(x>E){s.a-=x;add(t,'Mg',x);add(t,'OH',2*x);emit(t,'H2',x);fire(t,'mgw','Slow bubbles of hydrogen from the hot water; the water turns alkaline.','Mg + 2H₂O → Mg(OH)₂ + H₂↑')}}
     }
     if(((s.k==='CO3'&&['Ca','Mg','Sr'].includes(s.m))||(s.k==='X'&&s.x==='CaCO3'))&&gi(t,'CO2aq')>E){const m=s.m||'Ca'; const x=Math.min(s.a,gi(t,'CO2aq'),lim(.15)); if(x>E){s.a-=x;add(t,'CO2aq',-x);add(t,m,x);add(t,'HCO3',2*x);fire(t,'clear','The milkiness clears: extra carbon dioxide turns the chalk into soluble calcium bicarbonate.','CaCO₃ + CO₂ + H₂O → Ca²⁺ + 2HCO₃⁻')}}
@@ -673,7 +838,7 @@ function dry(t){
   if(t.T<45) return;
   for(const s of t.s.slice()){
     if(s.k==='R'){const c=CH[s.c], d=DRY[c.dry||'none']; if(t.T>=d.at&&!s.done){
-      fire(t,'dry'+c.id,`${c.n}: ${d.msg}`,d.eq||'');
+      fire(t,'dry'+c.id,Lx(`${c.n}: ${d.msg}`,`${NIi(c)}: ${Ti(d.msg)}`),d.eq||'');
       if(d.fume) t.fume={c:d.fume,u:NOW+4}; if(d.ring) t.ring=1; if(d.gas) emit(t,d.gas,s.a); if(d.spark) t.sparkU=NOW+5;
       if(d.keep) s.done=1; else {t.s.splice(t.s.indexOf(s),1); if(d.to) addSol(t,Object.assign(d.to(s),{a:s.a*(d.grow||1)}));}
     }}
@@ -687,7 +852,7 @@ function dry(t){
     const S=t.s.find(o=>o.k==='X'&&(o.x==='S'||o.x==='Smelt')&&o.a>E);
     for(const m of ['Fe','Zn','Mg']){const M=t.s.find(o=>o.k==='MET'&&o.m===m&&o.a>E); if(S&&M&&S.a>E){const x=Math.min(S.a,M.a); S.a-=x; M.a-=x;
       if(m==='Fe'){addSol(t,{k:'X',x:'FeS',a:x}); t.glowU=NOW+4; fire(t,'fes','The mixture glows red-hot on its own, and the glow spreads through it: iron sulphide forms.','Fe + S → FeS')}
-      else {addSol(t,{k:'S2-',m:m==='Zn'?'Zn':'Mg',a:x}); t.flameU=NOW+1.2; t.flameC='#fff6c8'; t.fume={c:'#f4f0d8',u:NOW+4}; FL={c:'#fff6c8',u:NOW+1}; fire(t,'zns',`It flares up in a puff of flame and smoke: ${METN[m]} sulphide forms.`,`${m} + S → ${m}S`)}}}
+      else {addSol(t,{k:'S2-',m:m==='Zn'?'Zn':'Mg',a:x}); t.flameU=NOW+1.2; t.flameC='#fff6c8'; t.fume={c:'#f4f0d8',u:NOW+4}; FL={c:'#fff6c8',u:NOW+1}; fire(t,'zns',Lx(`It flares up in a puff of flame and smoke: ${METN[m]} sulphide forms.`,`Divampa con uno sbuffo di fiamma e fumo: si forma solfuro di ${METNi[m]}.`),`${m} + S → ${m}S`)}}}
   }
 }
 function toResidue(t){
@@ -717,13 +882,13 @@ function dissolve(t,c,a){
     add(t,'SiO3',-Math.min(gi(t,'SiO3'),.3*a));
     for(const k in c.ions) if(k!==m) add(t,k,c.ions[k]*a);
     t.s.push({k:'GARD',m,a:c.ions[m]*a,h:0,mx:60+Math.random()*110,sd:Math.random()*1000,fresh:0,st:0,age:0});
-    fire(t,'gard'+m,`Chemical garden: ${GDESC[m]} stalks begin to grow upward from the crystal. Don't shake the tube!`,`${ION[m]} + SiO₃²⁻ → ${MF[m]}SiO₃ (a membrane that bursts and grows upward)`);
+    fire(t,'gard'+m,Lx(`Chemical garden: ${GDESC[m]} stalks begin to grow upward from the crystal. Don't shake the tube!`,`Giardino chimico: steli ${GDp[m]} cominciano a crescere verso l'alto dal cristallo. Non scuotere la provetta!`),Lx(`${ION[m]} + SiO₃²⁻ → ${MF[m]}SiO₃ (a membrane that bursts and grows upward)`,`${ION[m]} + SiO₃²⁻ → ${MF[m]}SiO₃ (una membrana che si rompe e cresce verso l'alto)`));
     return;
   }
   for(const k in c.ions) add(t,k,c.ions[k]*a);
   const dh=(c.dh||0)*a; warm(t,dh);
   if(c.id==='cao') fire(t,'cao','Hissing and steaming: the quicklime gets very hot as it slakes, and milky lime water forms.','CaO + H₂O → Ca(OH)₂ + heat');
-  else if(dh<0) fire(t,'cold'+c.id,`The ${c.n.toLowerCase()} dissolves and the tube feels cold.`,'dissolving takes in heat (endothermic)');
+  else if(dh<0) fire(t,'cold'+c.id,Lx(`The ${c.n.toLowerCase()} dissolves and the tube feels cold.`,`${NIi(c)}: si scioglie e la provetta diventa fredda.`),'dissolving takes in heat (endothermic)');
 }
 
 function phOf(t){
@@ -760,7 +925,10 @@ function solCol(s){
   return '#ddd';
 }
 function resCol(s){let A=0,r=0,g=0,b=0; for(const k in s.ions){const sp=SPC[k]; if(!sp)continue; const w=sp[1]*s.ions[k]; const [R,G,B]=hx(sp[0]); r+=R*w;g+=G*w;b+=B*w;A+=w} return A>.05?`rgb(${r/A|0},${g/A|0},${b/A|0})`:'#f1efe8'}
-function solName(s){
+function solName(s,l=LANG){ if(l!=='it') return solNameEn(s);
+  switch(s.k){case 'R':return NIi(CH[s.c]).toLowerCase()+' (secco)'; case 'OH':return 'idrossido di '+MNi[s.m]; case 'CO3':return 'carbonato di '+MNi[s.m]; case 'SI':return 'silicato di '+MNi[s.m]; case 'FC':return s.m==='Fe3'?'blu di Prussia':'ferrocianuro di '+MNi[s.m]; case 'S2-':return 'solfuro di '+MNi[s.m]; case 'SO4':return 'solfato di '+MNi[s.m]; case 'MET':return METNi[s.m]+(s.dep?' depositato':''); case 'GARD':return 'giardino chimico (silicato di '+MNi[s.m]+')'; case 'X':return XNi[s.x]||XN[s.x]; case 'RES':return 'crosta cristallina secca'}
+  return 'solido'}
+function solNameEn(s){
   switch(s.k){case 'R':return CH[s.c].n.toLowerCase()+' (dry)'; case 'OH':return MN[s.m]+' hydroxide'; case 'CO3':return MN[s.m]+' carbonate'; case 'SI':return MN[s.m]+' silicate'; case 'FC':return s.m==='Fe3'?'Prussian blue':MN[s.m]+' ferrocyanide'; case 'S2-':return MN[s.m]+' sulphide'; case 'SO4':return MN[s.m]+' sulphate'; case 'MET':return (s.dep?'deposited ':'')+METN[s.m]; case 'GARD':return 'chemical garden ('+MN[s.m]+' silicate)'; case 'X':return XN[s.x]; case 'RES':return 'dry crystalline crust';}
   return 'solid';
 }
@@ -785,7 +953,7 @@ function step(t,i){
   t.fz*=Math.exp(-1.2*DT); t.bub*=Math.exp(-1.5*DT);
   if(t.v>.05&&(gi(t,'cS')||gi(t,'cN')||gi(t,'cCl'))&&gi(t,'H')/(t.v/5)<8){delete t.d.cS;delete t.d.cN;delete t.d.cCl}
   if(gi(t,'cCl')>E){t.fume={c:'#f4f4f4',u:NOW+.8}; t.gas.HCl=NOW; if(t.link>=0) emit(t,'HCl',.03*DT,true);
-    const j=tubes.findIndex(u=>u!==t&&gi(u,'NH3')>E); if(j>=0){t.fume={c:'#ffffff',u:NOW+2}; tubes[j].fume={c:'#ffffff',u:NOW+2}; fire(t,'smoke',`Dense white smoke appears where the hydrogen chloride fumes meet ammonia from tube ${j+1}: solid ammonium chloride forms in mid-air.`,'NH₃ + HCl → NH₄Cl (white smoke)')}}
+    const j=tubes.findIndex(u=>u!==t&&gi(u,'NH3')>E); if(j>=0){t.fume={c:'#ffffff',u:NOW+2}; tubes[j].fume={c:'#ffffff',u:NOW+2}; fire(t,'smoke',Lx(`Dense white smoke appears where the hydrogen chloride fumes meet ammonia from tube ${j+1}: solid ammonium chloride forms in mid-air.`,`Un denso fumo bianco compare dove i fumi di acido cloridrico incontrano l'ammoniaca della provetta ${j+1}: si forma cloruro d'ammonio solido a mezz'aria.`),'NH₃ + HCl → NH₄Cl (white smoke)')}}
   if(t.kfire&&NOW>=t.kfire){t.kfire=0; const k=t.s.find(q=>q.k==='R'&&q.c==='kmno4'); if(k){t.s.splice(t.s.indexOf(k),1); addSol(t,{k:'X',x:'MnO2',a:k.a})} delete t.d.Gly; t.v=0; t.flameU=NOW+4; t.bigU=NOW+4; t.flameC='#e070ff'; t.fume={c:'#888',u:NOW+6}; t.sparkU=NOW+3; warm(t,60);
     fire(t,'kfire','After a few silent seconds it starts to smoke… then bursts into a fierce lilac-pink flame! Permanganate oxidises glycerine so quickly that the mixture sets itself alight.','14KMnO₄ + 4C₃H₅(OH)₃ → 7K₂CO₃ + 7Mn₂O₃ + 5CO₂ + 16H₂O')}
   else if(t.kfire&&NOW>=t.kfire-1.5) t.fume={c:'#bbbbbb',u:NOW+.5};
@@ -795,15 +963,15 @@ function stepNow(t){const d=DT; DT=0; step(t,tubes.indexOf(t)); DT=d; dirtyInsp=
 
 /* ---------- safety gear ---------- */
 function need(...l){return [...new Set(l.flat())]}
-function ppeNames(l){return l.length?PPE.filter(([k])=>l.includes(k)).map(p=>p[1]).join(', '):'nothing special'}
+function ppeNames(l,lg=LANG){return l.length?PPE.filter(([k])=>l.includes(k)).map(p=>lg==='it'?PPEI[p[0]]:p[1]).join(', '):(lg==='it'?'niente di particolare':'nothing special')}
 function heatNeed(t){return need(['G'],t.ppe,t.s.some(q=>(q.k==='R'&&HEATH.includes(q.c))||q.x==='S'||q.x==='Smelt'||q.x==='I2s')?['H']:[])}
 function ppeOK(req,what){const miss=req.filter(k=>!worn.has(k)); if(!miss.length) return true;
-  toast(`Safety first: put on ${ppeNames(miss).toLowerCase()} to ${what}.`);
+  toast(Lx(`Safety first: put on ${ppeNames(miss,'en').toLowerCase()} to ${SL(what,'en')}.`,`Prima la sicurezza: indossa ${ppeNames(miss,'it').toLowerCase()} per ${SL(what,'it')}.`));
   for(const b of document.querySelectorAll('#ppe button')) if(miss.includes(b.dataset.p)){b.classList.remove('need'); void b.offsetWidth; b.classList.add('need')}
   return false}
 function savePPE(){try{localStorage.setItem('chem7-ppe',JSON.stringify([...worn]))}catch(e){}}
 function avatar(){
-  const W=k=>worn.has(k); let o='<svg class="op" viewBox="0 0 100 100" role="img" aria-label="The operator, wearing '+ppeNames([...worn]).toLowerCase()+'">';
+  const W=k=>worn.has(k); let o='<svg class="op" viewBox="0 0 100 100" role="img" aria-label="'+(LANG==='it'?'L\'operatore, con ':'The operator, wearing ')+ppeNames([...worn]).toLowerCase()+'">';
   if(W('H')) o+='<rect x="4" y="4" width="92" height="92" rx="8" fill="#cfe6f2" opacity=".35" stroke="#8a98a4" stroke-width="3"/><rect x="4" y="4" width="92" height="12" fill="#9aa4ac"/>';
   o+=W('A')?'<path d="M18,100 Q20,70 36,66 L50,80 L64,66 Q80,70 82,100Z" fill="#f8f8f4" stroke="#c8c8c0" stroke-width="1.5"/><path d="M36,66 L44,88 M64,66 L56,88" stroke="#c8c8c0" stroke-width="2"/><circle cx="50" cy="90" r="1.6" fill="#aaa"/>'
             :'<path d="M18,100 Q20,70 36,66 L64,66 Q80,70 82,100Z" fill="#3d6fb0"/><path d="M26,76 H74 M22,86 H78 M20,96 H80" stroke="#f2c400" stroke-width="2.5" opacity=".8"/>';
@@ -818,18 +986,18 @@ function avatar(){
   o+=`<rect x="70" y="64" width="9" height="30" rx="2" fill="#fff" fill-opacity=".6" stroke="#8aa3b0" stroke-width="1.5"/><rect x="71" y="80" width="7" height="13" fill="#3d9be0"/><circle cx="74.5" cy="88" r="6" fill="${hand}"/><circle cx="25" cy="88" r="6" fill="${hand}"/>`;
   return o+'</svg>';
 }
-function renderPPE(){$('#ppe').innerHTML=avatar()+'<b>The operator is wearing:</b>'+PPE.map(([k,n])=>`<button data-p="${k}" aria-pressed="${worn.has(k)}">${PIC[k]}${n}</button>`).join('')+'<button data-p="all" class="off">Take everything off</button>'}
+function renderPPE(){const it=LANG==='it'; $('#ppe').innerHTML=avatar()+`<b>${it?"L'operatore indossa:":'The operator is wearing:'}</b>`+PPE.map(([k,n])=>`<button data-p="${k}" aria-pressed="${worn.has(k)}">${PIC[k]}${it?PPEI[k]:n}</button>`).join('')+`<button data-p="all" class="off">${it?'Togli tutto':'Take everything off'}</button>`}
 /* ---------- actions ---------- */
 function snap(){undoS.push(JSON.stringify({tubes,HOT})); if(undoS.length>40) undoS.shift()}
-function toast(msg,sw){const el=$('#toast'); el.innerHTML=(sw?`<i style="background:${sw}"></i>`:'')+'<span></span>'; el.lastChild.textContent=msg; el.classList.add('on'); clearTimeout(toast.h); toast.h=setTimeout(()=>el.classList.remove('on'),4200)}
-const tn=i=>'Tube '+(i+1);
+function toast(msg,sw){const el=$('#toast'); el.innerHTML=(sw?`<i style="background:${sw}"></i>`:'')+'<span></span>'; el.lastChild.textContent=S(msg); el.classList.add('on'); clearTimeout(toast.h); toast.h=setTimeout(()=>el.classList.remove('on'),4200)}
+const tn=i=>(LANG==='it'?'Provetta ':'Tube ')+(i+1);
 function addChem(c){
   if(c.k==='paper') return paper(c);
   const t=tubes[sel];
-  if(!ppeOK(need(c.ppe,t.ppe),'handle '+c.n.toLowerCase())) return;
+  if(!ppeOK(need(c.ppe,t.ppe),Lx('handle '+c.n.toLowerCase(),'maneggiare: '+NIi(c).toLowerCase()))) return;
   if(c.k==='liq'){
     const vol=c.liq.v*amt;
-    if(t.v+vol>20.01) return toast(`${tn(sel)} is full. Pour some out or rinse it.`);
+    if(t.v+vol>20.01) return toast(Lx(`Tube ${sel+1} is full. Pour some out or rinse it.`,`La provetta ${sel+1} è piena. Versane un po' o sciacquala.`));
     snap();
     const wasDry=t.v<.05, hadCS=gi(t,'cS')>E;
     t.v+=vol; for(const k in c.liq.ions) add(t,k,c.liq.ions[k]*amt);
@@ -845,23 +1013,24 @@ function addChem(c){
     else addSol(t,{k:'R',c:c.id,a:amt});
   }
   t.ppe=need(t.ppe,c.ppe);
-  const h=t.hist; const lab=c.n; if(h.length&&h[h.length-1][0]===lab) h[h.length-1][1]++; else h.push([lab,1]);
+  const h=t.hist; const lab=c.id; if(h.length&&h[h.length-1][0]===lab) h[h.length-1][1]++; else h.push([lab,1]);
   stepNow(t);
 }
 function setMode(m){mode=mode===m?null:m; hint(); for(const b of document.querySelectorAll('#tools button')) b.setAttribute('aria-pressed',b.dataset.act===mode||(b.dataset.act==='heat'&&HOT===sel)||(b.dataset.act==='dark'&&DARK)?'true':'false')}
-function hint(){const h=$('#hint'); const M={pour:'pour tube '+(sel+1)+' into',filter:'filter tube '+(sel+1)+' into',link:'run a delivery tube from tube '+(sel+1)+' to'};
-  h.innerHTML=mode?`<b>Click the tube to ${M[mode]}</b>, or click the button again to cancel.`:`Selected: <b>${tn(sel)}</b>. Keys 1–6 choose a tube; W adds water; H heats.`}
+function hint(){const h=$('#hint'), it=LANG==='it', n=sel+1;
+  const M=it?{pour:'versarci la provetta '+n,filter:'filtrarci la provetta '+n,link:'collegarla alla provetta '+n+' con un tubo di raccordo'}:{pour:'pour tube '+n+' into',filter:'filter tube '+n+' into',link:'run a delivery tube from tube '+n+' to'};
+  h.innerHTML=mode?(it?`<b>Fai clic sulla provetta di destinazione per ${M[mode]}</b>, oppure premi di nuovo il pulsante per annullare.`:`<b>Click the tube to ${M[mode]}</b>, or click the button again to cancel.`):(it?`Selezionata: <b>${tn(sel)}</b>. I tasti 1–6 scelgono una provetta; W aggiunge acqua; H scalda.`:`Selected: <b>${tn(sel)}</b>. Keys 1–6 choose a tube; W adds water; H heats.`)}
 function act(a){
   const t=tubes[sel];
   if(a==='dark'){DARK=!DARK; setMode(null); toast(DARK?'Lights out. The spirit lamp is swapped for a UV lamp.':'Lights on.'); return}
-  if(a==='heat'){if(HOT!==sel&&!ppeOK(heatNeed(t),'heat this tube')) return; snap(); if(HOT===sel){HOT=-1; log(sel+1,'Taken off the lamp to cool.','')} else {HOT=sel; log(sel+1,'Placed over the spirit lamp.','')} setMode(null); return}
+  if(a==='heat'){if(HOT!==sel&&!ppeOK(heatNeed(t),Lx('heat this tube','scaldare questa provetta'))) return; snap(); if(HOT===sel){HOT=-1; log(sel+1,'Taken off the lamp to cool.','')} else {HOT=sel; log(sel+1,'Placed over the spirit lamp.','')} setMode(null); return}
   if(['pour','filter','link'].includes(a)){
-    if(mode!==a&&!ppeOK(need(t.ppe),'handle tube '+(sel+1))) return;
-    if(a!=='link'&&t.v<=.05&&!t.s.length) return toast(`${tn(sel)} is empty.`);
+    if(mode!==a&&!ppeOK(need(t.ppe),Lx('handle tube '+(sel+1),'maneggiare la provetta '+(sel+1)))) return;
+    if(a!=='link'&&t.v<=.05&&!t.s.length) return toast(Lx(`Tube ${sel+1} is empty.`,`La provetta ${sel+1} è vuota.`));
     if(a==='link'&&t.link>=0&&mode!=='link'){snap(); log(sel+1,'Delivery tube removed.',''); t.link=-1; return}
     return setMode(a);
   }
-  if(a==='loop'){if(!ppeOK(need(['G'],t.ppe),'do a flame test')) return; return flameTube(t)}
+  if(a==='loop'){if(!ppeOK(need(['G'],t.ppe),Lx('do a flame test','fare un saggio alla fiamma'))) return; return flameTube(t)}
   if(a==='rinse'){snap(); rinse(sel); log(sel+1,'Rinsed clean.',''); return}
   if(a==='rinseall'){snap(); for(let i=0;i<NT;i++) rinse(i); HOT=-1; log(0,'All tubes rinsed.',''); return}
 }
@@ -869,24 +1038,24 @@ function rinse(i){tubes[i]=newTube(); parts[i]=[]; if(HOT===i)HOT=-1; for(const 
 function target(j){
   const t=tubes[sel], u=tubes[j]; const m=mode; setMode(null);
   if(j===sel) return;
-  if(m==='link'){snap(); t.link=j; log(sel+1,`Delivery tube fitted: any gas from tube ${sel+1} now bubbles through tube ${j+1}.`,''); return}
+  if(m==='link'){snap(); t.link=j; log(sel+1,Lx(`Delivery tube fitted: any gas from tube ${sel+1} now bubbles through tube ${j+1}.`,`Tubo di raccordo collegato: il gas della provetta ${sel+1} ora gorgoglia nella provetta ${j+1}.`),''); return}
   if(m==='pour'){
-    if(u.v+t.v>20.01) return toast(`Tube ${j+1} can't hold that much.`);
+    if(u.v+t.v>20.01) return toast(Lx(`Tube ${j+1} can't hold that much.`,`La provetta ${j+1} non può contenerne così tanto.`));
     snap(); u.v+=t.v; for(const k in t.d) add(u,k,t.d[k]); u.ind|=t.ind; u.gel+=t.gel; u.ppe=need(u.ppe,t.ppe); u.mirror=Math.max(u.mirror,0);
     for(const s of t.s){ if(s.k==='GARD') addSol(u,{k:'SI',m:s.m,a:s.a,fresh:.6}); else {const o=JSON.parse(JSON.stringify(s)); if(u.v>.05&&o.k!=='MET') o.fresh=Math.max(o.fresh||0,.5); u.s.push(o)} }
-    u.hist.push(['Tube '+(sel+1)+' poured in',1]);
+    u.hist.push(['@pour'+(sel+1),1]);
     if(t.s.some(s=>s.k==='GARD')) log(j+1,'The chemical garden breaks up into a heap of coloured precipitate.','');
-    rinse(sel); if(u.v>.05) wetUp(u); stepNow(u); log(j+1,`Tube ${sel+1} poured in.`,''); return;
+    rinse(sel); if(u.v>.05) wetUp(u); stepNow(u); log(j+1,Lx(`Tube ${sel+1} poured in.`,`Versata la provetta ${sel+1}.`),''); return;
   }
   if(m==='filter'){
-    if(t.v<=.05) return toast(`There is no liquid in tube ${sel+1} to filter.`);
+    if(t.v<=.05) return toast(Lx(`There is no liquid in tube ${sel+1} to filter.`,`Nella provetta ${sel+1} non c'è liquido da filtrare.`));
     if(t.gel>.3) return toast('A jelly will not go through filter paper.');
-    if(u.v+t.v>20.01) return toast(`Tube ${j+1} can't hold that much.`);
+    if(u.v+t.v>20.01) return toast(Lx(`Tube ${j+1} can't hold that much.`,`La provetta ${j+1} non può contenerne così tanto.`));
     snap(); u.v+=t.v; for(const k in t.d) if(k!=='Scol') add(u,k,t.d[k]); u.ind|=t.ind; u.ppe=need(u.ppe,t.ppe);
-    const kept=t.s.map(solName); t.v=0; t.d={}; t.fz=0; parts[sel]=[];
+    const kE=[...new Set(t.s.map(q=>solName(q,'en')))], kI=[...new Set(t.s.map(q=>solName(q,'it')))]; t.v=0; t.d={}; t.fz=0; parts[sel]=[];
     for(const s of t.s) s.fresh=0;
-    u.hist.push(['Filtrate from tube '+(sel+1),1]); wetUp(u); stepNow(u);
-    log(j+1,`Filtered from tube ${sel+1}: a clear filtrate runs through.${kept.length?' Kept back on the paper (left in tube '+(sel+1)+'): '+[...new Set(kept)].join(', ')+'.':''}`,''); return;
+    u.hist.push(['@filt'+(sel+1),1]); wetUp(u); stepNow(u);
+    log(j+1,Lx(`Filtered from tube ${sel+1}: a clear filtrate runs through.${kE.length?' Kept back on the paper (left in tube '+(sel+1)+'): '+kE.join(', ')+'.':''}`,`Filtrato dalla provetta ${sel+1}: passa un filtrato limpido.${kI.length?' Trattenuto sulla carta (rimasto nella provetta '+(sel+1)+'): '+kI.join(', ')+'.':''}`),''); return;
   }
 }
 function presence(t){
@@ -896,46 +1065,52 @@ function presence(t){
 }
 function showFlame(c,txt,n,flash){FL={c,u:NOW+2.6}; toast(txt,c); log(n,txt,''); if(flash){const f=$('#flash'); f.style.transition='none'; f.style.opacity=.95; requestAnimationFrame(()=>{f.style.transition='opacity 1.2s'; f.style.opacity=0})}}
 function flameTube(t){
-  if(t.v<=.05&&!t.s.length) return toast(`${tn(sel)} is empty: there is nothing on the loop.`);
-  const P=presence(t), na=P.Na?' (seen through the sodium yellow)':'';
+  if(t.v<=.05&&!t.s.length) return toast(Lx(`Tube ${sel+1} is empty: there is nothing on the loop.`,`La provetta ${sel+1} è vuota: sul filo non c'è niente.`));
+  const P=presence(t), na=P.Na?' (seen through the sodium yellow)':'', naI=P.Na?' (attraverso il giallo del sodio)':'';
   let r;
-  if(P.Sr) r=['#ff1f3a','Brilliant crimson flame: strontium'+na+'.'];
-  else if(P.Ba) r=['#9cff5a','Apple-green flame: barium'+na+'.'];
-  else if(P.Cu) r=['#22d4a0','Blue-green flame: copper'+na+'.'];
-  else if((P.B||P.Bor||P.BGly)&&(P.H||P.HA||P.EtOH||P.Bor||P.BGly)) r=['#5cff5a','A green flash at the edge: borate'+na+'.'];
-  else if(P.Ca) r=['#ff6a2a','Brick-orange flame: calcium'+na+'.'];
-  else if(P.K&&!P.Na) r=['#c58bff','Pale lilac flame: potassium.'];
-  else if(P.K) r=['#ffc21a','Yellow sodium flame. Through cobalt-blue glass, a lilac tinge of potassium shows.'];
-  else if(P.Na) r=['#ffc21a','Strong yellow flame: sodium.'];
-  else return toast('Flame test: no distinctive colour.'), log(sel+1,'Flame test: no distinctive colour.','');
-  showFlame(r[0],'Flame test: '+r[1],sel+1);
+  if(P.Sr) r=['#ff1f3a','Brilliant crimson flame: strontium'+na+'.','Fiamma cremisi brillante: stronzio'+naI+'.'];
+  else if(P.Ba) r=['#9cff5a','Apple-green flame: barium'+na+'.','Fiamma verde mela: bario'+naI+'.'];
+  else if(P.Cu) r=['#22d4a0','Blue-green flame: copper'+na+'.','Fiamma verde-azzurra: rame'+naI+'.'];
+  else if((P.B||P.Bor||P.BGly)&&(P.H||P.HA||P.EtOH||P.Bor||P.BGly)) r=['#5cff5a','A green flash at the edge: borate'+na+'.','Un lampo verde sul bordo: borato'+naI+'.'];
+  else if(P.Ca) r=['#ff6a2a','Brick-orange flame: calcium'+na+'.','Fiamma arancio mattone: calcio'+naI+'.'];
+  else if(P.K&&!P.Na) r=['#c58bff','Pale lilac flame: potassium.','Fiamma lilla pallida: potassio.'];
+  else if(P.K) r=['#ffc21a','Yellow sodium flame. Through cobalt-blue glass, a lilac tinge of potassium shows.',Ti('Yellow sodium flame. Through cobalt-blue glass, a lilac tinge of potassium shows.')];
+  else if(P.Na) r=['#ffc21a','Strong yellow flame: sodium.','Fiamma gialla intensa: sodio.'];
+  else {toast('Flame test: no distinctive colour.'); log(sel+1,'Flame test: no distinctive colour.',''); return}
+  showFlame(r[0],Lx('Flame test: '+r[1],'Saggio alla fiamma: '+r[2]),sel+1);
 }
 function flameChem(c){
   const f=c.fl||(c.ions&&c.ions.Na?SODIUM:null);
   closeModal();
-  if(!ppeOK(need(['G'],c.ppe),'hold '+c.n.toLowerCase()+' in the flame')) return;
-  if(!f){const txt=`${c.n} in the flame: it melts, chars or crackles, but gives no special colour.`; toast(txt); log(0,txt,''); return}
-  showFlame(f.c,`${c.n} in the flame: ${f.t}`,0,f.flash);
+  if(!ppeOK(need(['G'],c.ppe),Lx('hold '+c.n.toLowerCase()+' in the flame','tenere nella fiamma: '+NIi(c).toLowerCase()))) return;
+  if(!f){const txt=Lx(`${c.n} in the flame: it melts, chars or crackles, but gives no special colour.`,`${NIi(c)} nella fiamma: fonde, carbonizza o crepita, ma non dà un colore particolare.`); toast(txt); log(0,txt,''); return}
+  const fi=(CI[c.id]&&CI[c.id][4])||Ti(f.t);
+  showFlame(f.c,Lx(`${c.n} in the flame: ${f.t}`,`${NIi(c)} nella fiamma: ${fi}`),0,f.flash);
 }
 function paper(c){
-  const t=tubes[sel], w=t.v>.05, pH=w?phOf(t):7;
+  const t=tubes[sel], w=t.v>.05, pH=w?phOf(t):7, n=sel+1;
   if(c.id==='lum'){$('#dark').classList.add('on'); const d=$('#dark div'); d.style.animation='none'; d.offsetWidth; d.style.animation=''; log(0,'Calcium sulphide paper, held in the light and then taken into the dark, glows blue-green and slowly fades: phosphorescence.',''); return}
-  if(c.id==='sulp'){const yes=NOW-(t.gas.H2S||-99)<8||gi(t,'H2Saq')>E; const txt=yes?`Sulphide paper at the mouth of tube ${sel+1} turns black: hydrogen sulphide!`:`Sulphide paper at the mouth of tube ${sel+1}: no change.`; toast(txt,yes?'#1d1d1d':c.pc); log(sel+1,txt,yes?'Pb(CH₃COO)₂ + H₂S → PbS (black) + 2CH₃COOH':''); return}
-  if(!w) return toast(`The paper stays dry: there is no liquid in tube ${sel+1}.`);
+  if(c.id==='sulp'){const yes=NOW-(t.gas.H2S||-99)<8||gi(t,'H2Saq')>E; const txt=yes?Lx(`Sulphide paper at the mouth of tube ${n} turns black: hydrogen sulphide!`,`La cartina per solfuri alla bocca della provetta ${n} annerisce: acido solfidrico!`):Lx(`Sulphide paper at the mouth of tube ${n}: no change.`,`Cartina per solfuri alla bocca della provetta ${n}: nessun cambiamento.`); toast(txt,yes?'#1d1d1d':c.pc); log(n,txt,yes?'Pb(CH₃COO)₂ + H₂S → PbS (black) + 2CH₃COOH':''); return}
+  if(!w) return toast(Lx(`The paper stays dry: there is no liquid in tube ${n}.`,`La cartina resta asciutta: nella provetta ${n} non c'è liquido.`));
   let col,txt;
   if(c.id==='litr'){if(pH>8){col='#3d5fcf';txt='Red litmus turns blue: alkaline.'}else{col=c.pc;txt='Red litmus stays red: not alkaline.'}}
   else if(c.id==='litb'){if(pH<5){col='#d2413a';txt='Blue litmus turns red: acidic.'}else{col=c.pc;txt=pH<6.5?'Blue litmus goes slightly purple: barely acidic.':'Blue litmus stays blue: not acidic.'}}
   else {if(pH<3){col='#2a3f9a';txt='Congo red turns blue: a strong acid.'}else if(pH<5){col='#7a3a8a';txt='Congo red goes violet: moderately acidic.'}else{col=c.pc;txt='Congo red stays red.'}}
-  const full=`${tn(sel)}: ${txt}`+(chemView?` (pH ≈ ${pH.toFixed(1)})`:'');
-  toast(full,col); log(sel+1,full,'');
+  const ph=chemView?` (pH ≈ ${pH.toFixed(1)})`:'';
+  const full=Lx(`Tube ${n}: ${txt}`+ph,`Provetta ${n}: ${Ti(txt)}`+ph.replace('.',','));
+  toast(full,col); log(n,full,'');
 }
 
 /* ---------- case UI ---------- */
 const icon=c=>c.loc==='x'?`<span class="ico xb" style="--pc:${c.pc}"></span>`:c.loc==='b'?`<span class="ico bot" style="--pc:${c.pc}"></span>`:c.loc==='t'?`<span class="ico tt" style="--pc:${c.pc}"></span>`:c.loc==='p'?`<span class="ico pp" style="--pc:${c.pc}"></span>`:`<span class="ico jar" style="--pc:${c.pc}"></span>`;
-for(const loc of ['b','t','p','h','x']) $('#sh-'+loc).innerHTML=C.filter(c=>c.loc===loc).map(c=>`<div class="it"><button class="add" data-c="${c.id}" title="${c.k==='paper'?'Test the selected tube':'Add to the selected tube'}">${icon(c)}<span class="nm">${c.n}${c.f?`<small>${c.f}</small>`:''}${c.x?`<em class="tag">${c.x==='danger'?'too dangerous':'too costly'}</em>`:''}</span></button><button class="inf" data-i="${c.id}" aria-label="About ${c.n}">i</button></div>`).join('');
+function buildCase(){const it=LANG==='it'; for(const loc of ['b','t','p','h','x']) $('#sh-'+loc).innerHTML=C.filter(c=>c.loc===loc).map(c=>`<div class="it"><button class="add" data-c="${c.id}" title="${c.k==='paper'?(it?'Prova la provetta selezionata':'Test the selected tube'):(it?'Aggiungi alla provetta selezionata':'Add to the selected tube')}">${icon(c)}<span class="nm">${NM(c)}${FM(c)?`<small>${FM(c)}</small>`:''}${c.x?`<em class="tag">${c.x==='danger'?(it?'troppo pericoloso':'too dangerous'):(it?'troppo costoso':'too costly')}</em>`:''}</span></button><button class="inf" data-i="${c.id}" aria-label="${it?'Informazioni su':'About'} ${NM(c)}">i</button></div>`).join('')}
+buildCase();
 $('.case').addEventListener('click',e=>{const a=e.target.closest('.add'), i=e.target.closest('.inf'); if(i) return info(CH[i.dataset.i]); if(a) addChem(CH[a.dataset.c])});
 function info(c){
-  $('#card').innerHTML=`<h3>${c.n}</h3><div class="f">${c.f||''}</div><p><span class="sw" style="background:${c.pc}"></span>${c.use||''}</p>${c.why?`<p><b>Why it wasn't in the box:</b> ${c.why}</p>`:''}${c.today?`<p><b>Today:</b> ${c.today}</p>`:''}<p><b>Safety gear:</b> ${ppeNames(c.ppe)}</p><div class="row"><button id="m-add">${c.k==='paper'?'Test tube '+(sel+1):'Add to tube '+(sel+1)}</button>${['paper','liq'].includes(c.k)&&c.id!=='nai'&&c.id!=='nasil'?'':'<button id="m-fl">Hold in the flame (tongs)</button>'}<button class="alt" id="m-x">Close</button></div>`;
+  const it=LANG==='it', ci=CI[c.id]||[];
+  const use=it&&ci[1]?ci[1]:c.use, why=it&&ci[2]?ci[2]:c.why, today=it&&ci[3]?ci[3]:c.today;
+  const noFl=['paper','liq'].includes(c.k)&&c.id!=='nai'&&c.id!=='nasil';
+  $('#card').innerHTML=`<h3>${NM(c)}</h3><div class="f">${FM(c)||''}</div><p><span class="sw" style="background:${c.pc}"></span>${use||''}</p>${why?`<p><b>${it?'Perché non era nella scatola:':"Why it wasn't in the box:"}</b> ${why}</p>`:''}${today?`<p><b>${it?'Oggi:':'Today:'}</b> ${today}</p>`:''}<p><b>${it?'Protezioni:':'Safety gear:'}</b> ${ppeNames(c.ppe)}</p><div class="row"><button id="m-add">${c.k==='paper'?(it?'Prova la provetta ':'Test tube ')+(sel+1):(it?'Aggiungi alla provetta ':'Add to tube ')+(sel+1)}</button>${noFl?'':`<button id="m-fl">${it?'Tieni nella fiamma (pinza)':'Hold in the flame (tongs)'}</button>`}<button class="alt" id="m-x">${it?'Chiudi':'Close'}</button></div>`;
   $('#modal').classList.add('on'); $('#m-x').focus();
   $('#m-add').onclick=()=>{closeModal(); addChem(c)}; $('#m-x').onclick=closeModal; const f=$('#m-fl'); if(f) f.onclick=()=>flameChem(c);
 }
@@ -948,7 +1123,7 @@ $('#amt').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b
 $('#tools').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) act(b.dataset.act)});
 $('#undo').addEventListener('click',undo);
 function undo(){if(!undoS.length) return toast('Nothing to undo.'); const o=JSON.parse(undoS.pop()); tubes=o.tubes; HOT=o.HOT; parts=parts.map(()=>[]); mode=null; setMode(null); dirtyInsp=true; toast('Undone.')}
-function setCv(){$('#cv').textContent="Chemist's view: "+(chemView?'on':'off'); $('#cv').setAttribute('aria-pressed',chemView); dirtyLog=dirtyInsp=true; try{localStorage.setItem('chem7-view',chemView?'1':'0')}catch(e){}}
+function setCv(){const it=LANG==='it'; $('#cv').textContent=(it?'Vista del chimico: ':"Chemist's view: ")+(chemView?(it?'sì':'on'):(it?'no':'off')); $('#cv').setAttribute('aria-pressed',chemView); dirtyLog=dirtyInsp=true; try{localStorage.setItem('chem7-view',chemView?'1':'0')}catch(e){}}
 $('#cv').addEventListener('click',()=>{chemView=!chemView; setCv()});
 $('#clrlog').addEventListener('click',()=>{logs=[]; dirtyLog=true});
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return; for(const x of document.querySelectorAll('.tabs button')){const on=x===b; x.setAttribute('aria-selected',on); $('#p-'+x.dataset.tab).hidden=!on}});
@@ -1102,16 +1277,16 @@ function render(now){
   if(HOT>=0) o+=tubeSVG(tubes[HOT],HOT,744,58,now);
   for(let i=0;i<NT;i++){const t=tubes[i]; if(t.link<0) continue; const [sx,sy]=pos(i), [tx,ty]=pos(t.link); const top=Math.min(sy,ty)-34;
     const d=`M${sx+26},${sy-10} V${top} H${tx+26} V${ty+175}`; o+=`<path d="${d}" fill="none" stroke="var(--glass)" stroke-width="8" stroke-linejoin="round" opacity=".9" pointer-events="none"/><path d="${d}" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" opacity=".6" pointer-events="none"/>`}
-  if(worn.has('H')) o+=`<g pointer-events="none"><rect x="22" y="6" width="656" height="34" rx="4" fill="#9aa4ac" opacity=".9"/><rect x="22" y="40" width="656" height="104" fill="#d8ecf8" opacity=".14" stroke="#9aa4ac" stroke-width="3"/><text x="40" y="29" font-size="18" fill="#fff" font-family="Archivo">fume cupboard: extraction on</text></g>`;
+  if(worn.has('H')) o+=`<g pointer-events="none"><rect x="22" y="6" width="656" height="34" rx="4" fill="#9aa4ac" opacity=".9"/><rect x="22" y="40" width="656" height="104" fill="#d8ecf8" opacity=".14" stroke="#9aa4ac" stroke-width="3"/><text x="40" y="29" font-size="18" fill="#fff" font-family="Archivo">${LANG==='it'?'cappa aspirante: aspirazione accesa':'fume cupboard: extraction on'}</text></g>`;
   if(DARK){
-    o+=`<rect width="900" height="560" fill="#03040a" opacity=".88" pointer-events="none"/><ellipse cx="770" cy="330" rx="60" ry="60" fill="#7a3cff" opacity=".45" filter="url(#blur)" pointer-events="none"/><text x="770" y="548" text-anchor="middle" font-size="19" fill="#b9a0ff" font-family="Archivo" pointer-events="none">UV lamp</text>`;
+    o+=`<rect width="900" height="560" fill="#03040a" opacity=".88" pointer-events="none"/><ellipse cx="770" cy="330" rx="60" ry="60" fill="#7a3cff" opacity=".45" filter="url(#blur)" pointer-events="none"/><text x="770" y="548" text-anchor="middle" font-size="19" fill="#b9a0ff" font-family="Archivo" pointer-events="none">${LANG==='it'?'lampada UV':'UV lamp'}</text>`;
     for(let i=0;i<NT;i++){const t=tubes[i],[x,y]=pos(i); const u=gi(t,'UO2')+t.s.filter(q=>q.m==='UO2'||(q.k==='R'&&q.c==='uo2')).reduce((a,q)=>a+q.a,0);
       const surf=t.v>.05?BOT-t.v*PX:BOT-30, mid=y+(surf+BOT)/2;
       for(const [col,f] of [['#59b8ff',t.lum],['#a6ff3a',Math.min(1,u*.7)]]) if(f>.02) o+=`<ellipse cx="${x+26}" cy="${mid}" rx="40" ry="${Math.max(26,(BOT-surf)/2+14)}" fill="${col}" opacity="${(f*.8).toFixed(2)}" filter="url(#blur)" pointer-events="none"/><g transform="translate(${x},${y})" pointer-events="none"><rect clip-path="url(#tc)" x="0" y="${surf}" width="52" height="${300-surf}" fill="${col}" opacity="${Math.min(.9,f).toFixed(2)}"/></g>`;
     }
   }
   for(let i=0;i<NT;i++){const x=slotX(i)+26, on=i===sel; o+=`<g class="hit" data-i="${i}"><circle cx="${x}" cy="520" r="22" fill="${on?'var(--acc)':'var(--panel)'}" stroke="${on?'var(--acc)':'var(--line)'}" stroke-width="3"/><text x="${x}" y="528" text-anchor="middle" font-size="22" font-weight="700" font-family="Archivo" fill="${on?'#fff':'var(--ink)'}">${i+1}</text></g>`;
-    if(HOT===i) o+=`<text x="${x}" y="300" text-anchor="middle" font-size="17" fill="var(--mute)" font-family="Archivo">on the lamp</text>`}
+    if(HOT===i) o+=`<text x="${x}" y="300" text-anchor="middle" font-size="17" fill="var(--mute)" font-family="Archivo">${T('on the lamp')}</text>`}
   if(HOT===sel){const [x,y]=pos(sel); o+=`<rect x="${x-9}" y="${y-18}" width="70" height="328" rx="12" fill="none" stroke="var(--acc)" stroke-width="3" stroke-dasharray="8 6" pointer-events="none"/>`}
   else {const x=slotX(sel); o+=`<rect x="${x-9}" y="152" width="70" height="328" rx="12" fill="none" stroke="var(--acc)" stroke-width="3" stroke-dasharray="8 6" pointer-events="none"/>`}
   $('#dyn').innerHTML=o;
@@ -1131,28 +1306,28 @@ function moveParts(dt){
 /* ---------- inspector & notebook ---------- */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function insp(){
-  const t=tubes[sel], w=t.v>.05;
-  const chips=[`${t.v.toFixed(1)} ml`,`${Math.round(t.T)} °C`,HOT===sel?'on the lamp':'in the rack'];
-  if(t.link>=0) chips.push('delivery tube → '+(t.link+1));
-  tubes.forEach((u,i)=>{if(u.link===sel) chips.push('gas from tube '+(i+1))});
+  const t=tubes[sel], w=t.v>.05, it=LANG==='it';
+  const chips=[`${it?t.v.toFixed(1).replace('.',','):t.v.toFixed(1)} ml`,`${Math.round(t.T)} °C`,HOT===sel?(it?'sulla lampada':'on the lamp'):(it?'nel portaprovette':'in the rack')];
+  if(t.link>=0) chips.push((it?'tubo di raccordo → ':'delivery tube → ')+(t.link+1));
+  tubes.forEach((u,i)=>{if(u.link===sel) chips.push((it?'gas dalla provetta ':'gas from tube ')+(i+1))});
   let see;
-  if(!w&&!t.s.length) see='Empty and clean.';
+  if(!w&&!t.s.length) see=it?'Vuota e pulita.':'Empty and clean.';
   else {
-    const parts2=[];
-    if(w){const L=liquid(t); parts2.push(`${L.word==='colourless'?'A colourless':'A '+L.word} liquid${t.gel>.3?', set to a jelly':''}`); const cl=cloud(t); if(cl&&cl.al>.15) parts2.push(gi(t,'Scol')>.05?'cloudy with yellow sulphur':'cloudy');}
-    else parts2.push('No liquid');
-    const sols=[...new Set(t.s.map(solName))]; if(sols.length) parts2.push((w?'with ':'containing ')+sols.join(', '));
-    if(t.fz>.15) parts2.push('fizzing');
-    if(t.mirror>E) parts2.push('the glass is coated with a silver mirror'); if(t.foam>.5) parts2.push('foaming'); if(t.lum>.05) parts2.push('glowing faint blue');
-    see=parts2.join('; ')+'.';
+    const P=[];
+    if(w){const L=liquid(t); P.push(it?`Liquido ${WORDI[L.word]||L.word}${t.gel>.3?', rappreso in gelatina':''}`:`${L.word==='colourless'?'A colourless':'A '+L.word} liquid${t.gel>.3?', set to a jelly':''}`); const cl=cloud(t); if(cl&&cl.al>.15) P.push(gi(t,'Scol')>.05?(it?'torbido di zolfo giallo':'cloudy with yellow sulphur'):(it?'torbido':'cloudy'));}
+    else P.push(it?'Nessun liquido':'No liquid');
+    const sols=[...new Set(t.s.map(q=>solName(q)))]; if(sols.length) P.push((w?(it?'con ':'with '):(it?'contiene ':'containing '))+sols.join(', '));
+    if(t.fz>.15) P.push(it?'frizzante':'fizzing');
+    if(t.mirror>E) P.push(it?"il vetro è ricoperto da uno specchio d'argento":'the glass is coated with a silver mirror'); if(t.foam>.5) P.push(it?'schiuma':'foaming'); if(t.lum>.05) P.push(it?'emette un debole bagliore blu':'glowing faint blue');
+    see=P.join('; ')+'.';
   }
-  const hist=t.hist.length?t.hist.map(([n,c])=>esc(n)+(c>1?' ×'+c:'')).join(', '):'Nothing yet.';
+  const hist=t.hist.length?t.hist.map(([n,c])=>esc(histName(n))+(c>1?' ×'+c:'')).join(', '):(it?'Ancora niente.':'Nothing yet.');
   let chem='';
-  if(chemView){const sp=Object.entries(t.d).filter(([k,v])=>ION[k]&&v>=.005).map(([k,v])=>`${ION[k]} ${v.toFixed(2)}`).join(' · '); chem=`<dt>Chemist's view</dt><dd class="sp">${w?`pH ≈ ${phOf(t).toFixed(1)}`:'dry'}${sp?' · '+sp:''}${t.ind?' · phenolphthalein':''}</dd>`}
-  $('#insp').innerHTML=`<h3>${tn(sel)} <span class="sp" style="font-family:Archivo">${HOT===sel?'heating':''}</span></h3><div class="chips">${chips.map(c=>`<span class="chip">${c}</span>`).join('')}</div><dl><dt>You see</dt><dd>${esc(see)}</dd><dt>Added</dt><dd>${hist}</dd>${chem}</dl>`;
+  if(chemView){const sp=Object.entries(t.d).filter(([k,v])=>ION[k]&&v>=.005).map(([k,v])=>`${T(ION[k])} ${it?v.toFixed(2).replace('.',','):v.toFixed(2)}`).join(' · '); chem=`<dt>${it?'Vista del chimico':"Chemist's view"}</dt><dd class="sp">${w?`pH ≈ ${it?phOf(t).toFixed(1).replace('.',','):phOf(t).toFixed(1)}`:(it?'secca':'dry')}${sp?' · '+sp:''}${t.ind?(it?' · fenolftaleina':' · phenolphthalein'):''}</dd>`}
+  $('#insp').innerHTML=`<h3>${tn(sel)} <span class="sp" style="font-family:Archivo">${HOT===sel?(it?'in riscaldamento':'heating'):''}</span></h3><div class="chips">${chips.map(c=>`<span class="chip">${c}</span>`).join('')}</div><dl><dt>${it?'Si vede':'You see'}</dt><dd>${esc(see)}</dd><dt>${it?'Aggiunto':'Added'}</dt><dd>${hist}</dd>${chem}</dl>`;
 }
 function renderLog(){
-  $('#log').innerHTML=logs.length?logs.map(l=>`<li><div class="meta">${l.n?`<span class="n">${l.n}</span>`:''}${l.tm}</div>${esc(l.m)}${chemView&&l.e?`<span class="eq">${esc(l.e)}</span>`:''}</li>`).join(''):'<li class="empty">Nothing observed yet. Choose a tube, add Water, then add a chemical from the case.</li>';
+  $('#log').innerHTML=logs.length?logs.map(l=>`<li><div class="meta">${l.n?`<span class="n">${l.n}</span>`:''}${l.tm}</div>${esc(S(l.m))}${chemView&&l.e?`<span class="eq">${esc(S(l.e))}</span>`:''}</li>`).join(''):`<li class="empty">${LANG==='it'?'Ancora nessuna osservazione. Scegli una provetta, aggiungi Acqua, poi una sostanza dalla scatola.':'Nothing observed yet. Choose a tube, add Water, then add a chemical from the case.'}</li>`;
 }
 
 /* ---------- manual ---------- */
@@ -1201,15 +1376,27 @@ const EXP=[
 ['Uranium glow',['Tube 1: Water and Uranyl nitrate.','Press Lights out (UV lamp).'],'The yellow solution glows green.','Uranyl ions fluoresce under UV light, like the uranium glass of old.',1]
 ];
 function expPPE(st){const txt=st.join(' ').toLowerCase(); const hit=C.filter(c=>c.k!=='paper'&&txt.includes(c.n.toLowerCase())); let req=hit.flatMap(c=>c.ppe); if(/heat|lamp|flame/.test(txt)){req.push('G'); if(hit.some(c=>HEATH.includes(c.id))) req.push('H')} return need(req)}
-const manHTML=(list,off)=>list.map(([t,st,x,w],i)=>{const req=expPPE(st); return `<div class="exp"><details${i+off===0?' open':''}><summary>${i+off+1}. ${t}</summary><div class="wear"><span>Wear: <b>${ppeNames(req)}</b></span>${req.length?`<button class="btn" data-set="${req.join(',')}">Put on this set</button>`:''}</div><ol>${st.map(z=>`<li>${z}</li>`).join('')}</ol><details><summary>What should happen?</summary><p>${x}</p><p class="why">${w}</p></details></details></div>`}).join('');
-{const base=EXP.filter(e=>!e[4]), ext=EXP.filter(e=>e[4]);
-$('#p-man').innerHTML='<p class="sp">Experiments in the spirit of "Fun with Gilbert Chemistry". Tube numbers are only suggestions. Each one lists the minimum safety gear; the simulator won\'t start an operation until the operator is wearing it.</p>'+manHTML(base,0)+'<h3 class="mh">Extras</h3><p class="sp">These use the striped shelf. Never try them outside a simulator.</p>'+manHTML(ext,base.length);}
-$('#p-man').addEventListener('click',e=>{const b=e.target.closest('[data-set]'); if(!b) return; worn=new Set(b.dataset.set.split(',')); savePPE(); renderPPE(); toast('Safety gear on: '+ppeNames([...worn]).toLowerCase()+'.')});
+function buildManual(){const it=LANG==='it';
+  const one=(e,i,off)=>{const k=EXP.indexOf(e), [tt,st,x,w]=it&&EXP_IT[k]?EXP_IT[k]:e, req=expPPE(e[1]); return `<div class="exp"><details${i+off===0?' open':''}><summary>${i+off+1}. ${tt}</summary><div class="wear"><span>${it?'Indossa':'Wear'}: <b>${ppeNames(req)}</b></span>${req.length?`<button class="btn" data-set="${req.join(',')}">${it?'Indossa questa dotazione':'Put on this set'}</button>`:''}</div><ol>${st.map(z=>`<li>${z}</li>`).join('')}</ol><details><summary>${it?'Che cosa dovrebbe succedere?':'What should happen?'}</summary><p>${x}</p><p class="why">${w}</p></details></details></div>`};
+  const base=EXP.filter(e=>!e[4]), ext=EXP.filter(e=>e[4]);
+  $('#p-man').innerHTML=`<p class="sp">${it?"Esperimenti nello spirito di \"Fun with Gilbert Chemistry\". I numeri delle provette sono solo suggerimenti. Per ognuno è indicata la dotazione minima di sicurezza: il simulatore non avvia un'operazione finché l'operatore non la indossa.":"Experiments in the spirit of \"Fun with Gilbert Chemistry\". Tube numbers are only suggestions. Each one lists the minimum safety gear; the simulator won't start an operation until the operator is wearing it."}</p>`+base.map((e,i)=>one(e,i,0)).join('')+`<h3 class="mh">${it?'Extra':'Extras'}</h3><p class="sp">${it?'Usano lo scaffale a strisce. Non provarli mai fuori da un simulatore.':'These use the striped shelf. Never try them outside a simulator.'}</p>`+ext.map((e,i)=>one(e,i,base.length)).join('');
+}
+buildManual();
+$('#p-man').addEventListener('click',e=>{const b=e.target.closest('[data-set]'); if(!b) return; worn=new Set(b.dataset.set.split(',')); savePPE(); renderPPE(); toast(Lx('Safety gear on: '+ppeNames([...worn],'en').toLowerCase()+'.','Protezioni indossate: '+ppeNames([...worn],'it').toLowerCase()+'.'))});
 $('#ppe').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; const k=b.dataset.p; if(k==='all') worn.clear(); else if(worn.has(k)) worn.delete(k); else worn.add(k); savePPE(); renderPPE()});
 renderPPE();
 
 /* ---------- loop ---------- */
-setCv(); hint();
+function applyLang(){
+  document.documentElement.lang=LANG;
+  for(const e of document.querySelectorAll('[data-it]')){if(e.dataset.en===undefined) e.dataset.en=e.innerHTML; e.innerHTML=LANG==='it'?e.dataset.it:e.dataset.en}
+  for(const b of document.querySelectorAll('#lang button')) b.setAttribute('aria-pressed',b.dataset.l===LANG);
+  document.title=LANG==='it'?'Chemistry Outfit No. 7 — il piccolo chimico':'Chemistry Outfit No. 7';
+  buildCase(); buildManual(); renderPPE(); setCv(); hint(); dirtyLog=dirtyInsp=true;
+  try{localStorage.setItem('chem7-lang',LANG)}catch(e){}
+}
+$('#lang').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; LANG=b.dataset.l; applyLang()});
+applyLang();
 let last=performance.now(), acc=0, lastDraw=0;
 function frame(ts){
   const dt=Math.min(.1,(ts-last)/1000); last=ts; acc+=dt;

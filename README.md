@@ -4,7 +4,7 @@
 
 A browser simulation of the **A. C. Gilbert Chemistry Outfit No. 7 (1954)**, with every chemical, test paper and piece of kit from the complete set kept by the Science History Institute. You can mix, heat, filter and flame-test as on a real 1950s kitchen table, in complete safety.
 
-Version: **v1.2**
+Version: **v1.3**
 
 ## What's in the box
 
@@ -13,6 +13,17 @@ Version: **v1.2**
 - **Test papers:** red and blue litmus, Congo red, sulphide (lead acetate) paper, luminous calcium sulphide paper
 - **From the kitchen:** water, vinegar, household ammonia, table salt, denatured alcohol, table sugar, glucose syrup, cornstarch, dish soap, aluminum foil, copper wire
 - **Extras** (striped shelf, each tagged *too dangerous* or *too costly*): sodium and potassium metal, silver nitrate, lead nitrate, mercury(II) chloride, barium chloride, potassium permanganate, potassium and ammonium dichromate, sodium hydroxide, concentrated sulphuric, hydrochloric and nitric acids, 30% hydrogen peroxide, calcium carbide, iodine, luminol, uranyl nitrate
+
+## Languages
+
+An **English / Italiano** switch in the header translates the whole app:
+- the interface;
+- all 68 chemicals with their notes and flame tests;
+- every reaction message and equation;
+- the 42 manual experiments and the "About the set" tab;
+- safety warnings and tube descriptions.
+
+The notebook re-translates when you switch, and the choice is remembered.
 
 ## Graphics
 
@@ -75,6 +86,8 @@ To run locally, open `chemistry-outfit-no-7.html` in a browser. Nothing to insta
 - [Gilbert Chemistry Outfit no. 7, Science History Institute](https://digital.sciencehistory.org/works/db78tc833)
 
 ## Changelog
+
+- **v1.3** (2026-12-06): English/Italian language switch with the full app translated
 
 - **v1.2** (2026-12-05): new graphics, covering the bench scene, realistic glass and liquids, crystals with the right colour, shape and size, particle effects, coloured fumes and the operator portrait
 
