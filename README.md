@@ -4,7 +4,7 @@
 
 A browser simulation of the **A. C. Gilbert Chemistry Outfit No. 7 (1954)**, with every chemical, test paper and piece of kit from the complete set kept by the Science History Institute. You can mix, heat, filter and flame-test as on a real 1950s kitchen table, in complete safety.
 
-Version: **v1.1**
+Version: **v1.2**
 
 ## What's in the box
 
@@ -13,6 +13,19 @@ Version: **v1.1**
 - **Test papers:** red and blue litmus, Congo red, sulphide (lead acetate) paper, luminous calcium sulphide paper
 - **From the kitchen:** water, vinegar, household ammonia, table salt, denatured alcohol, table sugar, glucose syrup, cornstarch, dish soap, aluminum foil, copper wire
 - **Extras** (striped shelf, each tagged *too dangerous* or *too costly*): sodium and potassium metal, silver nitrate, lead nitrate, mercury(II) chloride, barium chloride, potassium permanganate, potassium and ammonium dichromate, sodium hydroxide, concentrated sulphuric, hydrochloric and nitric acids, 30% hydrogen peroxide, calcium carbide, iodine, luminol, uranyl nitrate
+
+## Graphics
+
+- The bench is a lit scene: tiled wall, a window that turns to night in dark mode, a shelf of glassware, a wooden bench with grain, and a rack with shadows.
+- The glass has highlights and edge shading. Liquids have a meniscus that wobbles when they fizz.
+- Every solid is drawn as its real crystal habit, colour and grain size:
+  - big blue copper sulphate prisms, pale violet iron-alum octahedra, dark purple permanganate needles, salt cubes, violet-black iodine flakes;
+  - fine powders such as sulphur, charcoal and iron;
+  - jelly-like hydroxides, curdy silver chloride and glittering golden lead iodide;
+  - a sodium chunk, aluminum foil and a copper wire coil.
+- A particle layer adds bubbles, falling precipitate, sparks, the spirit-lamp flame and coloured flame tests.
+- Fumes have their proper colour and behaviour: white steam, grey smoke, black soot, and brown nitrogen dioxide, yellow-green chlorine and violet iodine vapour, which are heavy, tint the air in the tube and spill over the rim.
+- An operator portrait shows the safety gear being worn.
 
 ## Safety gear
 
@@ -62,6 +75,8 @@ To run locally, open `chemistry-outfit-no-7.html` in a browser. Nothing to insta
 - [Gilbert Chemistry Outfit no. 7, Science History Institute](https://digital.sciencehistory.org/works/db78tc833)
 
 ## Changelog
+
+- **v1.2** (2026-12-05): new graphics, covering the bench scene, realistic glass and liquids, crystals with the right colour, shape and size, particle effects, coloured fumes and the operator portrait
 
 - **v1.1** (2026-12-05): Extras shelf (19 chemicals that were too dangerous or too costly), 6 more kitchen items, safety gear required for every operation, 22 extra experiments, lights out / UV lamp
 

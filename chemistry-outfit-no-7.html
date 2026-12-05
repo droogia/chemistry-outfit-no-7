@@ -13,7 +13,7 @@
    PICTURE: the bench itself, six live test tubes, a yellow rack and a spirit lamp, drawn in SVG
    COLOUR and TYPE: case blue, amber glass, cap red, rack yellow; Alfa Slab One, Special Elite labels, Archivo text
    LAYOUT: case | bench + inspector | notebook and manual; stacks below 1400px and 900px */
-:root{color-scheme:light dark;--bg:light-dark(#f2e8d3,#14161b);--ink:light-dark(#221f1a,#ece6da);--mute:light-dark(#5e574b,#aaa395);--panel:light-dark(#fffaf0,#1e2128);--line:light-dark(#d8cab0,#353944);--case:light-dark(#1d4f9c,#173d78);--case2:light-dark(#143d7e,#0e2a55);--rack:#e8bf36;--cap:#c62a1f;--acc:#c62a1f;--wood:light-dark(#b8783f,#5b3b21);--wood2:light-dark(#96602f,#46301b);--wall:light-dark(#efe2c4,#1c1f26);--glass:light-dark(#8aa3b0,#9fb6c2)}
+:root{color-scheme:light dark;--bg:light-dark(#f2e8d3,#14161b);--ink:light-dark(#221f1a,#ece6da);--mute:light-dark(#5e574b,#aaa395);--panel:light-dark(#fffaf0,#1e2128);--line:light-dark(#d8cab0,#353944);--case:light-dark(#1d4f9c,#173d78);--case2:light-dark(#143d7e,#0e2a55);--rack:#e8bf36;--cap:#c62a1f;--acc:#c62a1f;--wood:light-dark(#b8783f,#5b3b21);--wood2:light-dark(#96602f,#46301b);--wall:light-dark(#efe2c4,#1c1f26);--glass:light-dark(#8aa3b0,#9fb6c2);--wall2:light-dark(#e2d1ae,#15181e);--tile:light-dark(#d9c7a2,#262a33);--frame:light-dark(#f6f1e6,#2c313c);--sky1:light-dark(#8ec8ee,#0a1430);--sky2:light-dark(#e4f3fb,#1d2b4c);--sun:light-dark(#fff1a8,#e6eaf2);--hill:light-dark(#7aa866,#16251d);--beam:light-dark(#fff4c8,transparent)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
@@ -102,6 +102,9 @@ h1,h2,h3{font-family:'Alfa Slab One',Georgia,serif;font-weight:400;line-height:1
 .benchwrap{position:relative;border-radius:16px;overflow:hidden;border:2px solid var(--line);background:var(--wall)}
 #bench{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none}
 #bench .hit{cursor:pointer}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#flame,#ftest{display:none}
+.ppe .op{width:84px;height:84px;flex:none;border-radius:12px;background:var(--wall);border:2px solid var(--line)}
 .hint{min-height:30px;font-size:17px;color:var(--mute);padding:0 4px}
 .hint b{color:var(--acc)}
 .tools{display:flex;flex-wrap:wrap;gap:8px}
@@ -143,17 +146,44 @@ h1,h2,h3{font-family:'Alfa Slab One',Georgia,serif;font-weight:400;line-height:1
         <clipPath id="tc"><path d="M3,0 V274 A23,23 0 0 0 49,274 V0 Z"/></clipPath>
         <radialGradient id="glw"><stop offset="0" stop-color="#ff5a12" stop-opacity=".95"/><stop offset="1" stop-color="#ff5a12" stop-opacity="0"/></radialGradient>
         <linearGradient id="flg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2f6bff"/><stop offset=".45" stop-color="#8db4ff" stop-opacity=".85"/><stop offset="1" stop-color="#ffd27a" stop-opacity=".35"/></linearGradient>
+        <pattern id="tiles" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44,0 H0 V44" fill="none" stroke="var(--tile)" stroke-width="2"/></pattern>
+        <linearGradient id="wallg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--wall)"/><stop offset="1" stop-color="var(--wall2)"/></linearGradient>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient>
+        <linearGradient id="woodg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--wood)"/><stop offset="1" stop-color="var(--wood2)"/></linearGradient>
+        <linearGradient id="rackg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d86a"/><stop offset=".5" stop-color="#e8bf36"/><stop offset="1" stop-color="#b48a18"/></linearGradient>
+        <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2e5e8"/><stop offset=".5" stop-color="#9a9ea4"/><stop offset="1" stop-color="#6e7277"/></linearGradient>
+        <linearGradient id="gls" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".12" stop-color="#fff" stop-opacity=".42"/><stop offset=".24" stop-color="#fff" stop-opacity=".04"/><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset=".95" stop-color="#000" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity=".22"/></linearGradient>
+        <linearGradient id="liqv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".12" stop-color="#fff" stop-opacity="0"/><stop offset=".85" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+        <linearGradient id="edge" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset=".18" stop-color="#000" stop-opacity="0"/><stop offset=".82" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
         <linearGradient id="mir" x1="0" x2="1"><stop offset="0" stop-color="#7d848c"/><stop offset=".3" stop-color="#f4f6f8"/><stop offset=".55" stop-color="#a3a9b0"/><stop offset=".8" stop-color="#e6eaee"/><stop offset="1" stop-color="#868c94"/></linearGradient>
         <filter id="blur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9"/></filter>
         <linearGradient id="lmp" x1="0" x2="1"><stop offset="0" stop-color="#cfe2ea" stop-opacity=".5"/><stop offset=".4" stop-color="#ffffff" stop-opacity=".8"/><stop offset="1" stop-color="#9fb8c4" stop-opacity=".5"/></linearGradient>
       </defs>
-      <rect width="900" height="560" fill="var(--wall)"/>
-      <rect y="478" width="900" height="82" fill="var(--wood)"/><rect y="478" width="900" height="7" fill="var(--wood2)"/>
+      <rect width="900" height="560" fill="url(#wallg)"/>
+      <rect width="900" height="478" fill="url(#tiles)" opacity=".55"/>
+      <g pointer-events="none">
+        <rect x="36" y="22" width="190" height="128" rx="4" fill="url(#sky)"/>
+        <circle cx="188" cy="54" r="14" fill="var(--sun)"/>
+        <path d="M36,150 L78,126 L118,138 L168,114 L226,134 V150Z" fill="var(--hill)"/>
+        <rect x="36" y="22" width="190" height="128" rx="4" fill="none" stroke="var(--frame)" stroke-width="9"/>
+        <path d="M131,22 V150 M36,86 H226" stroke="var(--frame)" stroke-width="6"/>
+        <path d="M222,150 L520,478 L300,478 L40,150Z" fill="var(--beam)" opacity=".2"/>
+        <rect x="686" y="44" width="200" height="8" rx="2" fill="var(--wood2)"/>
+        <path d="M706,44 L716,22 V8 H728 V22 L738,44Z" fill="#b8e0c8" fill-opacity=".55" stroke="var(--glass)" stroke-width="2"/>
+        <path d="M710,44 L715,34 H729 L734,44Z" fill="#3fae6a" opacity=".7"/>
+        <circle cx="772" cy="30" r="13" fill="#f0d0e0" fill-opacity=".5" stroke="var(--glass)" stroke-width="2"/><rect x="768" y="4" width="8" height="14" fill="none" stroke="var(--glass)" stroke-width="2"/>
+        <path d="M761,34 A13,13 0 0 0 783,34Z" fill="#c4507a" opacity=".7"/>
+        <rect x="806" y="4" width="16" height="40" rx="2" fill="#ffffff" fill-opacity=".3" stroke="var(--glass)" stroke-width="2"/><rect x="808" y="22" width="12" height="20" fill="#e8d050" opacity=".6"/>
+        <rect x="842" y="16" width="24" height="28" rx="3" fill="#7a3d0c"/><rect x="845" y="10" width="18" height="7" rx="2" fill="var(--cap)"/><rect x="846" y="24" width="16" height="10" fill="#f4ead0"/>
+      </g>
+      <rect y="478" width="900" height="82" fill="url(#woodg)"/><rect y="478" width="900" height="6" fill="var(--wood2)"/>
+      <path d="M0,500 C200,494 400,506 900,498 M0,522 C300,516 600,528 900,520 M0,544 C250,538 520,550 900,542" stroke="var(--wood2)" stroke-width="1.5" fill="none" opacity=".5" pointer-events="none"/>
+      <ellipse cx="340" cy="484" rx="320" ry="7" fill="#000" opacity=".18"/><ellipse cx="770" cy="486" rx="70" ry="6" fill="#000" opacity=".2"/>
       <g class="hit" data-act="heat">
         <ellipse cx="770" cy="452" rx="62" ry="30" fill="url(#lmp)" stroke="var(--glass)" stroke-width="3"/>
         <ellipse cx="770" cy="460" rx="50" ry="16" fill="#d8c8ee" opacity=".55"/>
         <rect x="752" y="398" width="36" height="34" fill="url(#lmp)" stroke="var(--glass)" stroke-width="3"/>
-        <rect x="746" y="386" width="48" height="16" rx="3" fill="#9a9ea4"/>
+        <rect x="746" y="386" width="48" height="16" rx="3" fill="url(#metal)"/>
         <rect x="766" y="371" width="8" height="17" fill="#f0ead8"/>
         <path id="flame" d="M770,374 C748,352 758,322 770,292 C782,322 792,352 770,374 Z" fill="url(#flg)" opacity="0"/>
         <path id="ftest" d="M770,376 C736,348 752,300 770,252 C788,300 804,348 770,376 Z" fill="#fff" opacity="0"/>
@@ -161,6 +191,7 @@ h1,h2,h3{font-family:'Alfa Slab One',Georgia,serif;font-weight:400;line-height:1
       </g>
       <g id="dyn"></g>
     </svg>
+    <canvas id="fx" aria-hidden="true"></canvas>
     <div id="toast" role="status"></div>
     <div id="flash"></div>
     <div id="dark" title="Click to turn the lights back on"><div></div><p>Lights out: the paper glows, then fades. Click to turn the lights on.</p></div>
@@ -749,7 +780,7 @@ function step(t,i){
   if(hot){ if(w) t.T=Math.min(gi(t,'EtOH')>.2?80:100,t.T+7*DT); else t.T=Math.min(380,t.T+28*DT); }
   else t.T+=(20-t.T)*(1-Math.exp(-(w?.035:.12)*DT));
   if(hot&&w&&t.T>=75&&gi(t,'EtOH')>.05){const x=Math.min(gi(t,'EtOH'),.5*DT); add(t,'EtOH',-x); t.v=Math.max(0,t.v-x); t.flameU=NOW+.5; t.flameC='#7fb2ff'; fire(t,'etoh','Alcohol vapour catches fire at the mouth of the tube. A pale blue flame dances there until the alcohol is gone.','C₂H₅OH + 3O₂ → 2CO₂ + 3H₂O')}
-  if(hot&&w&&t.T>=99.5){t.v=Math.max(0,t.v-.22*DT); t.fume={c:'#ffffff',u:NOW+.6}; fire(t,'boil','The liquid boils and steam rises from the tube.',''); if(t.v<=.05) toResidue(t)}
+  if(hot&&w&&t.T>=99.5){t.v=Math.max(0,t.v-.22*DT); t.fume={c:'#ffffff',u:NOW+.6,k:'steam'}; fire(t,'boil','The liquid boils and steam rises from the tube.',''); if(t.v<=.05) toResidue(t)}
   t.s=t.s.filter(s=>s.a>E);
   t.fz*=Math.exp(-1.2*DT); t.bub*=Math.exp(-1.5*DT);
   if(t.v>.05&&(gi(t,'cS')||gi(t,'cN')||gi(t,'cCl'))&&gi(t,'H')/(t.v/5)<8){delete t.d.cS;delete t.d.cN;delete t.d.cCl}
@@ -771,7 +802,23 @@ function ppeOK(req,what){const miss=req.filter(k=>!worn.has(k)); if(!miss.length
   for(const b of document.querySelectorAll('#ppe button')) if(miss.includes(b.dataset.p)){b.classList.remove('need'); void b.offsetWidth; b.classList.add('need')}
   return false}
 function savePPE(){try{localStorage.setItem('chem7-ppe',JSON.stringify([...worn]))}catch(e){}}
-function renderPPE(){$('#ppe').innerHTML='<b>The operator is wearing:</b>'+PPE.map(([k,n])=>`<button data-p="${k}" aria-pressed="${worn.has(k)}">${PIC[k]}${n}</button>`).join('')+'<button data-p="all" class="off">Take everything off</button>'}
+function avatar(){
+  const W=k=>worn.has(k); let o='<svg class="op" viewBox="0 0 100 100" role="img" aria-label="The operator, wearing '+ppeNames([...worn]).toLowerCase()+'">';
+  if(W('H')) o+='<rect x="4" y="4" width="92" height="92" rx="8" fill="#cfe6f2" opacity=".35" stroke="#8a98a4" stroke-width="3"/><rect x="4" y="4" width="92" height="12" fill="#9aa4ac"/>';
+  o+=W('A')?'<path d="M18,100 Q20,70 36,66 L50,80 L64,66 Q80,70 82,100Z" fill="#f8f8f4" stroke="#c8c8c0" stroke-width="1.5"/><path d="M36,66 L44,88 M64,66 L56,88" stroke="#c8c8c0" stroke-width="2"/><circle cx="50" cy="90" r="1.6" fill="#aaa"/>'
+            :'<path d="M18,100 Q20,70 36,66 L64,66 Q80,70 82,100Z" fill="#3d6fb0"/><path d="M26,76 H74 M22,86 H78 M20,96 H80" stroke="#f2c400" stroke-width="2.5" opacity=".8"/>';
+  o+='<rect x="44" y="56" width="12" height="12" fill="#f0c49a"/><circle cx="50" cy="42" r="18" fill="#f3cba2"/><circle cx="32" cy="44" r="3.5" fill="#eab88e"/><circle cx="68" cy="44" r="3.5" fill="#eab88e"/>';
+  o+='<path d="M32,38 Q34,20 50,20 Q66,20 68,38 Q60,28 50,30 Q40,28 32,38Z" fill="#6b4226"/>';
+  o+='<circle cx="43" cy="42" r="2" fill="#2a2a2a"/><circle cx="57" cy="42" r="2" fill="#2a2a2a"/>';
+  if(!W('M')) o+='<path d="M44,51 Q50,56 56,51" fill="none" stroke="#9a5a40" stroke-width="1.8" stroke-linecap="round"/>';
+  if(W('G')) o+='<path d="M31,41 H69" stroke="#2f7d3a" stroke-width="3"/><rect x="36" y="36" width="12" height="11" rx="4" fill="#bfe6ff" fill-opacity=".7" stroke="#2f7d3a" stroke-width="2"/><rect x="52" y="36" width="12" height="11" rx="4" fill="#bfe6ff" fill-opacity=".7" stroke="#2f7d3a" stroke-width="2"/>';
+  if(W('M')) o+='<path d="M38,48 Q50,44 62,48 V54 Q50,62 38,54Z" fill="#f4f6f8" stroke="#b8bec4" stroke-width="1.2"/><path d="M38,50 L32,46 M62,50 L68,46" stroke="#b8bec4" stroke-width="1.2"/>';
+  if(W('F')) o+='<path d="M30,26 H70" stroke="#555" stroke-width="3"/><path d="M30,27 H70 V52 Q50,68 30,52Z" fill="#cfefff" fill-opacity=".35" stroke="#9cc" stroke-width="1.5"/>';
+  const hand=W('L')?'#2f6fd0':'#f3cba2';
+  o+=`<rect x="70" y="64" width="9" height="30" rx="2" fill="#fff" fill-opacity=".6" stroke="#8aa3b0" stroke-width="1.5"/><rect x="71" y="80" width="7" height="13" fill="#3d9be0"/><circle cx="74.5" cy="88" r="6" fill="${hand}"/><circle cx="25" cy="88" r="6" fill="${hand}"/>`;
+  return o+'</svg>';
+}
+function renderPPE(){$('#ppe').innerHTML=avatar()+'<b>The operator is wearing:</b>'+PPE.map(([k,n])=>`<button data-p="${k}" aria-pressed="${worn.has(k)}">${PIC[k]}${n}</button>`).join('')+'<button data-p="all" class="off">Take everything off</button>'}
 /* ---------- actions ---------- */
 function snap(){undoS.push(JSON.stringify({tubes,HOT})); if(undoS.length>40) undoS.shift()}
 function toast(msg,sw){const el=$('#toast'); el.innerHTML=(sw?`<i style="background:${sw}"></i>`:'')+'<span></span>'; el.lastChild.textContent=msg; el.classList.add('on'); clearTimeout(toast.h); toast.h=setTimeout(()=>el.classList.remove('on'),4200)}
@@ -924,52 +971,134 @@ const PX=13.85, BOT=297;
 const slotX=i=>60+i*100;
 const pos=i=>HOT===i?[744,58]:[slotX(i),170];
 function rnd(s){const x=Math.sin(s)*10000; return x-Math.floor(x)}
+/* ---- crystal and powder drawing ---- */
+const CRY={alsul:['plate',3,10],nh4cl:['cube',2.2,16],borax:['prism',3.5,10],cuso4:['prism',5.5,7,'#1f6fd0'],feamm2:['prism',4,9,'#bfe0a6'],feamm3:['octa',4.5,8,'#d8c0e0'],logw:['chip',4.5,10,'#7a2a18'],mnso4:['prism',3.5,10,'#f0c8d2'],niamm:['prism',4,9,'#3f9a5c'],nahco3:['pw',1],na2co3:['prism',3,12],na4fecn:['prism',4,9,'#e8d860'],thio:['prism',5,7,'#eef2f0'],tannic:['pw',1.1,0,'#d0a860'],tart:['prism',3.5,10],cao:['chunk',3.5,10],cocl2:['prism',4,9,'#b0306a'],nahso4:['cube',2.5,14],nahso3:['pw',1],nascn:['prism',3,12],srno3:['octa',3,12],phph:['pw',1],salt:['cube',2.2,16],sugar:['cube',2,18],starch:['pw',.9],agno3:['plate',4,9],pbno3:['octa',3.5,10],hgcl2:['needle',4,12],bacl2:['plate',3.5,10],kmno4:['needle',4,14,'#3a0f4a'],k2cr2o7:['prism',4.5,8,'#e8560c'],nh4cr:['prism',3.5,10,'#e8641a'],naoh:['pellet',3,10],lumin:['pw',1,0,'#f0e6a0'],uo2:['prism',4,9,'#dede30']};
+const XCRY={FeS:['chunk',3],S:['pw',1.2],Smelt:['melt'],C:['pw',1.1],puff:['fluff'],Cr2O3:['fluff'],I2s:['flake',4.5],CaC2:['chunk',5],AgCl:['curd',3],PbI2:['plate',3],PbCl2:['needle',3],gel:['gel']};
+function crySpec(s){
+  if(s.k==='R'){const c=CRY[s.c]; return c?{k:c[0],s:c[0]==='pw'?c[1]:c[1]*1.6,n:c[2]||10,c:c[3]||CH[s.c].pc}:{k:'pw',s:1,c:CH[s.c].pc}}
+  if(s.k==='X'){const c=XCRY[s.x]; return c?{k:c[0],s:(c[1]||1)*(['pw','fluff','melt','gel'].includes(c[0])?1:1.5),n:12,c:XC[s.x]}:{k:'pw',s:1,c:solCol(s)}}
+  if(s.k==='OH'||s.k==='SI') return {k:'gel',c:solCol(s)};
+  if(s.k==='RES') return {k:'prism',s:2.6,n:14,c:solCol(s)};
+  if(s.k==='MET'){if(s.m==='Na'||s.m==='K') return {k:'chunk',s:7,n:2,c:METC[s.m]}; if(s.m==='Al') return {k:'foil',c:METC.Al}; if(s.m==='Cu'&&!s.dep) return {k:'wire',c:'#c0703a'}; if(s.m==='Hg') return {k:'drop',s:2.5,n:8,c:METC.Hg}; if(s.m==='Pb') return {k:'needle',s:3,n:10,c:METC.Pb}; return {k:'pw',s:1.3,c:METC[s.m],met:1}}
+  return {k:'pw',s:1,c:solCol(s)};
+}
+function rgbOf(c){if(c.startsWith('rgb')){const m=c.match(/[\d.]+/g); return [+m[0],+m[1],+m[2]]} return hx(c)}
+function shade(c,f){const [r,g,b]=rgbOf(c); const m=v=>Math.round(f>0?v+(255-v)*f:v*(1+f)); return `rgb(${m(r)},${m(g)},${m(b)})`}
+const SHP={prism:[[-1,0],[-.7,-.45],[.7,-.45],[1,0],[.7,.45],[-.7,.45]],octa:[[0,-1],[.75,0],[0,1],[-.75,0]],cube:[[-.7,-.7],[.7,-.7],[.7,.7],[-.7,.7]],needle:[[-1,-.16],[1,-.16],[1,.16],[-1,.16]],flake:[[-.9,-.2],[-.3,-.6],[.8,-.4],[.9,.3],[-.2,.6]],plate:[[1,0],[.5,-.5],[-.5,-.5],[-1,0],[-.5,.5],[.5,.5]],chunk:[[-.8,-.6],[.7,-.75],[.85,.55],[-.7,.7]],chip:[[-1,-.25],[1,-.35],[.9,.3],[-.95,.25]]};
+const HIL={prism:[0,1,2,3],octa:[0,1],cube:[0,1],needle:[0,1],flake:[0,1,2],plate:[0,1,2,3],chunk:[0,1],chip:[0,1]};
+function crystal(kind,cx,cy,sz,rot,col){
+  const lt=shade(col,.4), dk=shade(col,-.35);
+  if(kind==='pellet') return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(sz*.8).toFixed(1)}" fill="${col}" stroke="${dk}" stroke-width=".6"/><circle cx="${(cx-sz*.25).toFixed(1)}" cy="${(cy-sz*.3).toFixed(1)}" r="${(sz*.25).toFixed(1)}" fill="#fff" opacity=".7"/>`;
+  if(kind==='drop') return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${sz.toFixed(1)}" fill="${col}" stroke="#777" stroke-width=".6"/><circle cx="${(cx-sz*.3).toFixed(1)}" cy="${(cy-sz*.35).toFixed(1)}" r="${(sz*.3).toFixed(1)}" fill="#fff"/>`;
+  if(kind==='curd') return `<g fill="${col}" stroke="${dk}" stroke-width=".5"><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${sz.toFixed(1)}"/><circle cx="${(cx+sz*.8).toFixed(1)}" cy="${(cy+sz*.3).toFixed(1)}" r="${(sz*.7).toFixed(1)}"/><circle cx="${(cx-sz*.7).toFixed(1)}" cy="${(cy+sz*.4).toFixed(1)}" r="${(sz*.6).toFixed(1)}"/></g>`;
+  const P=SHP[kind]||SHP.prism, pt=q=>q.map(([a,b])=>`${(a*sz).toFixed(1)},${(b*sz).toFixed(1)}`).join(' ');
+  return `<g transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${rot.toFixed(0)})"><polygon points="${pt(P)}" fill="${col}" stroke="${dk}" stroke-width=".7" stroke-linejoin="round"/><polygon points="${pt(HIL[kind].map(k=>P[k]).concat([[0,0]]))}" fill="${lt}" opacity=".75"/></g>`;
+}
+function pileSVG(s,seed,yb,h){
+  const sp=crySpec(s), c=sp.c, top=x=>yb-h*.7-h*.55*(1-((x-26)/26)**2);
+  let o=`<path d="M0,${(yb+1).toFixed(1)} V${(yb-h*.7).toFixed(1)} Q26,${(yb-h*1.25).toFixed(1)} 52,${(yb-h*.7).toFixed(1)} V${(yb+1).toFixed(1)}Z" fill="${sp.k==='gel'?c:shade(c,-.1)}" ${sp.k==='gel'?'fill-opacity=".72"':''}/>`;
+  const R=k=>rnd(seed+k*1.618);
+  if(sp.k==='pw'){const n=clamp(h*5,10,60); for(let k=0;k<n;k++){const x=3+R(k)*46, y=yb-R(k+99)*(yb-top(x)); o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(sp.s*(.6+R(k+7)*.8)).toFixed(1)}" fill="${R(k+3)<.5?shade(c,.3):shade(c,-.25)}"${sp.met?' opacity=".9"':''}/>`}}
+  else if(sp.k==='gel'){for(let k=0;k<9;k++){const x=5+R(k)*42, y=yb-R(k+50)*(yb-top(x)); o+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(3+R(k+5)*4).toFixed(1)}" ry="${(1.5+R(k+6)*2).toFixed(1)}" fill="${shade(c,-.2)}" opacity=".45"/>`}}
+  else if(sp.k==='fluff'){for(let k=0;k<26;k++){const x=4+R(k)*44, y=yb-R(k+30)*(yb-top(x)); o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(2+R(k+2)*3).toFixed(1)}" fill="${R(k+4)<.5?shade(c,.25):c}"/>`}}
+  else if(sp.k==='melt'){o+=`<ellipse cx="18" cy="${(yb-h*.9).toFixed(1)}" rx="10" ry="2" fill="#fff" opacity=".45"/>`}
+  else if(sp.k==='foil'){o+=`<path d="M6,${yb-2} L14,${yb-18} L22,${yb-8} L32,${yb-22} L44,${yb-6} L40,${yb-1}Z" fill="${c}" stroke="#8a9096" stroke-width="1"/><path d="M14,${yb-18} L20,${yb-4} M32,${yb-22} L30,${yb-4}" stroke="#fff" stroke-width="1" opacity=".7"/>`}
+  else if(sp.k==='wire'){let d=`M8,${yb-3}`; for(let k=0;k<7;k++) d+=` Q${k%2?44:8},${(yb-6-k*9).toFixed(1)} ${k%2?8:44},${(yb-10-k*9).toFixed(1)}`; o+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#f2b07a" stroke-width="1" opacity=".7"/>`}
+  else {const n=clamp(Math.round(s.a*sp.n),3,30); for(let k=0;k<n;k++){const x=4+R(k)*44, y=yb-1-R(k+40)*Math.max(1,yb-top(x)-1); o+=crystal(sp.k,x,y,sp.s*(.7+R(k+80)*.6),R(k+20)*180,c)}}
+  return o;
+}
+function FK(f){
+  if(f.k==='steam') return {rate:22,rise:45,r:5,gr:1.3,a:.4,life:1.1};
+  const c=f.c;
+  if(c==='#a5501f'||c==='#a0522d') return {rate:16,rise:10,r:8,gr:.8,a:.75,life:3.2,heavy:1,inside:.6};
+  if(c==='#c8e05a') return {rate:14,rise:8,r:8,gr:.8,a:.6,life:3.2,heavy:1,inside:.5};
+  if(c==='#9a5ad8') return {rate:14,rise:6,r:7,gr:.6,a:.7,life:2.6,heavy:1,inside:.65};
+  if(c==='#c89070') return {rate:6,rise:18,r:6,gr:.6,a:.35,life:2,inside:.12};
+  if(c==='#222') return {rate:18,rise:36,r:9,gr:1.5,a:.6,life:2.6};
+  const [r,g,b]=hx(c); if((r+g+b)/3<175) return {rate:14,rise:26,r:9,gr:1.4,a:.5,life:2.6};
+  return {rate:16,rise:30,r:8,gr:1.2,a:.5,life:2.2};
+}
 function tubeSVG(t,i,x,y,now){
   let o=`<g transform="translate(${x},${y})">`;
-  o+=`<path d="M0,0 V274 A26,26 0 0 0 52,274 V0" fill="rgba(255,255,255,.16)"/>`;
+  o+=`<path d="M0,0 V274 A26,26 0 0 0 52,274 V0" fill="rgba(255,255,255,.14)"/>`;
   o+=`<g clip-path="url(#tc)">`;
-  const surf=BOT-t.v*PX;
-  if(t.v>.05){const L=liquid(t); o+=`<rect x="0" y="${surf}" width="52" height="${300-surf}" fill="${L.col}" fill-opacity="${t.gel?Math.min(.95,L.al+.15):L.al}"/>`}
+  const surf=BOT-t.v*PX, w=(t.fz*3+t.bub*2)*Math.sin(now*14);
   let yb=BOT;
-  for(const s of t.s){ if(s.k==='GARD') continue;
-    const h=clamp(s.a*8,3,64)*(1-(s.fresh||0)*.85); if(h<.5) continue; const c=solCol(s);
-    o+=`<rect x="0" y="${yb-h}" width="52" height="${h+1}" fill="${c}"/>`;
-    if(s.k==='MET'||s.k==='R'||s.x==='FeS'||s.x==='S'||s.x==='C'||s.x==='CaCO3'){for(let k=0;k<Math.min(14,h*.8);k++) o+=`<circle cx="${4+rnd(k*3.1+i)*44}" cy="${yb-rnd(k*7.7+i)*h}" r="1.6" fill="#0003"/>`}
+  t.s.forEach((s,si)=>{ if(s.k==='GARD') return;
+    const h=clamp(s.a*(s.k==='R'||s.k==='RES'?12:8),3,70)*(1-(s.fresh||0)*.85); if(h<.5) return;
+    o+=pileSVG(s,i*1000+si*97+(s.sd||0),yb,h);
     if(s.k==='MET'&&s.m==='Ag'){for(let k=0;k<7;k++){const bx=5+k*7, L=Math.min(80,s.a*45)*(.5+.5*rnd(k*3.3)); o+=`<path d="M${bx},${yb-h} l${((rnd(k)-.5)*6).toFixed(1)},${(-L/3).toFixed(1)} l${((rnd(k+1)-.5)*8).toFixed(1)},${(-L/3).toFixed(1)} l${((rnd(k+2)-.5)*6).toFixed(1)},${(-L/3).toFixed(1)}" stroke="#eef1f4" stroke-width="2" fill="none"/>`}}
-    if(s.gl&&s.fresh>.02&&t.v>.05){for(let k=0;k<14;k++) o+=`<rect x="${(4+Math.random()*44).toFixed(1)}" y="${(surf+Math.random()*Math.max(1,yb-h-surf)).toFixed(1)}" width="3" height="3" fill="#ffd84a"/>`}
+    if(s.gl&&s.fresh>.02&&t.v>.05){for(let k=0;k<14;k++){const gx=4+Math.random()*44, gy=surf+Math.random()*Math.max(1,yb-h-surf); o+=crystal('plate',gx,gy,2.2,Math.random()*180,'#ffd84a')}}
     yb-=h;
-  }
+  });
   for(const s of t.s) if(s.k==='GARD'){
     const top=Math.max(surf+4,yb-s.h);
     for(let k=0;k<5;k++){const bx=8+rnd(s.sd+k)*36, hh=(yb-top)*(.45+.55*rnd(s.sd+k*7)); let d=`M${bx},${yb}`, cx=bx; for(let q=1;q<=6;q++){cx+=(rnd(s.sd+k*13+q)-.5)*7; d+=` L${clamp(cx,5,47).toFixed(1)},${(yb-hh*q/6).toFixed(1)}`}
-      o+=`<path d="${d}" fill="none" stroke="${GC[s.m]}" stroke-width="${4+2*rnd(s.sd+k)}" stroke-linecap="round" stroke-linejoin="round"/>`}
+      o+=`<path d="${d}" fill="none" stroke="${GC[s.m]}" stroke-width="${4+2*rnd(s.sd+k)}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${shade(GC[s.m],.4)}" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>`}
   }
-  if(t.v>.05){const cl=cloud(t); if(cl) o+=`<rect x="0" y="${surf}" width="52" height="${300-surf}" fill="${cl.col}" fill-opacity="${cl.al}"/>`;
-    o+=`<rect x="0" y="${surf-1.5}" width="52" height="3" fill="#ffffff" fill-opacity=".45"/>`;
-    for(const p of parts[i]) o+=`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r}" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.2"/>`;
+  if(t.v>.05){
+    const L=liquid(t), ld=`M0,${(surf-2.5).toFixed(1)} Q26,${(surf+3+w).toFixed(1)} 52,${(surf-2.5).toFixed(1)} V300 H0Z`;
+    o+=`<path d="${ld}" fill="${L.col}" fill-opacity="${t.gel?Math.min(.95,L.al+.15):L.al}"/>`;
+    const cl=cloud(t); if(cl) o+=`<path d="${ld}" fill="${cl.col}" fill-opacity="${cl.al}"/>`;
+    o+=`<path d="${ld}" fill="url(#liqv)"/><path d="${ld}" fill="url(#edge)"/>`;
+    o+=`<path d="M1,${(surf-2.5).toFixed(1)} Q26,${(surf+3+w).toFixed(1)} 51,${(surf-2.5).toFixed(1)}" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="1.6"/>`;
   }
   if(t.lum>.02&&t.v>.05) o+=`<rect x="0" y="${surf}" width="52" height="${300-surf}" fill="#6fc4ff" fill-opacity="${(t.lum*.35).toFixed(2)}"/>`;
+  if(t.fume&&now<t.fume.u){const K=FK(t.fume); if(K.inside) o+=`<rect x="0" y="0" width="52" height="${(t.v>.05?surf:yb).toFixed(1)}" fill="${t.fume.c}" opacity="${(K.inside*clamp(t.fume.u-now,0,1)).toFixed(2)}"/>`}
   if(t.foam>.05){const ft=Math.max(0,surf-t.foam*70); o+=`<rect x="0" y="${ft}" width="52" height="${Math.max(0,surf-ft)+4}" fill="#fbfbf6" fill-opacity=".92"/>`; for(let k=0;k<10;k++) o+=`<circle cx="${6+rnd(k*5.3)*40}" cy="${ft+rnd(k*9.1)*(surf-ft)}" r="3" fill="none" stroke="#c8c8c8"/>`}
   if(now<t.ballU&&t.v>.05){const bx=26+Math.sin(now*7)*15; o+=`<circle cx="${bx.toFixed(1)}" cy="${surf-3}" r="5.5" fill="#e4e6ea" stroke="#8a8e94"/>`; if(t.ballK) o+=`<path d="M${bx.toFixed(1)},${surf-7} c-6,-8 -2,-16 0,-22 c2,6 6,14 0,22z" fill="#c58bff" opacity=".85"/>`}
   if(t.mirror>E) o+=`<rect x="0" y="0" width="52" height="300" fill="url(#mir)" opacity="${Math.min(.97,t.mirror*1.6).toFixed(2)}"/>`;
   if(t.ring) o+=`<rect x="0" y="40" width="52" height="8" fill="${t.ringC||'#fff'}" fill-opacity=".85"/>`;
   if(now<t.glowU) o+=`<ellipse cx="26" cy="${BOT-18}" rx="40" ry="34" fill="url(#glw)" opacity="${clamp((t.glowU-now)/2,0,1)}"/>`;
+  o+=`<rect x="0" y="0" width="52" height="300" fill="url(#gls)"/>`;
   o+=`</g>`;
-  o+=`<path d="M0,0 V274 A26,26 0 0 0 52,274 V0" fill="none" stroke="var(--glass)" stroke-width="3"/><path d="M-4,1.5 H56" stroke="var(--glass)" stroke-width="5" stroke-linecap="round"/><path d="M10,16 V268" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>`;
+  o+=`<path d="M0,0 V274 A26,26 0 0 0 52,274 V0" fill="none" stroke="var(--glass)" stroke-width="2.6"/><ellipse cx="26" cy="1" rx="29.5" ry="4" fill="none" stroke="var(--glass)" stroke-width="3.5"/><path d="M9,16 V266" stroke="#fff" stroke-opacity=".6" stroke-width="3.5" stroke-linecap="round"/><path d="M44,30 V250" stroke="#fff" stroke-opacity=".25" stroke-width="1.5" stroke-linecap="round"/>`;
   const sn=t.s.find(q=>q.x==='Csnake'); if(sn){const top=BOT-60-Math.min(sn.h||0,420); o+=`<rect x="8" y="${top}" width="36" height="${BOT-50-top}" rx="12" fill="#161616"/>`; for(let k=0;k<8;k++) o+=`<circle cx="${12+rnd(k*2.7)*28}" cy="${top+rnd(k*4.1)*(BOT-60-top)}" r="3" fill="#2c2c2c"/>`}
   if(t.foam>.9){const H=Math.min(260,(t.foam-.9)*55); o+=`<rect x="4" y="${-H}" width="44" height="${H+6}" rx="18" fill="#fbfbf6"/>`; for(let k=0;k<6;k++) o+=`<circle cx="${4+rnd(k*1.9)*44}" cy="${-H+rnd(k*3.7)*H}" r="${6+rnd(k)*6}" fill="#fbfbf6"/>`}
-  if(now<t.sparkU) for(let k=0;k<12;k++) o+=`<circle cx="${(26+(Math.random()-.5)*70).toFixed(1)}" cy="${(-Math.random()*80).toFixed(1)}" r="1.8" fill="#ffb030"/>`;
-  if(t.fume&&now<t.fume.u){for(let k=0;k<4;k++){const ph=((now*38+k*22)%80); o+=`<circle cx="${26+Math.sin(now*2+k)*9}" cy="${-6-ph}" r="${7+ph*.12}" fill="${t.fume.c}" opacity="${(.55*(1-ph/80)*clamp(t.fume.u-now,0,1)).toFixed(2)}"/>`}}
-  if(now<t.flameU) o+=`<g transform="translate(26 0) scale(${now<t.bigU?2.4:1}) translate(-26 0)"><path d="M26,0 C12,-14 18,-34 26,-48 C34,-34 40,-14 26,0Z" fill="${t.flameC}" opacity=".85"/></g>`;
-  if(t.link>=0) o+=`<rect x="8" y="-12" width="36" height="18" rx="3" fill="#8a5a33"/>`;
+  if(t.link>=0) o+=`<rect x="8" y="-12" width="36" height="18" rx="3" fill="#8a5a33"/><rect x="8" y="-12" width="36" height="5" rx="2" fill="#a8774a"/>`;
   o+=`<rect class="hit" data-i="${i}" x="-6" y="-14" width="64" height="320" fill="transparent"/>`;
   return o+`</g>`;
 }
+/* ---- particle effects (canvas) ---- */
+const FX=$('#fx'), fx=FX.getContext('2d'); let FXs=1; const FXP=[], SPR={};
+function fxSize(){const r=FX.getBoundingClientRect(), d=window.devicePixelRatio||1; FX.width=Math.max(1,Math.round(r.width*d)); FX.height=Math.max(1,Math.round(r.height*d)); FXs=r.width/900*d}
+const fxRO=new ResizeObserver(fxSize); fxRO.observe(FX);
+function spr(col){if(SPR[col]) return SPR[col]; const c=document.createElement('canvas'); c.width=c.height=64; const g=c.getContext('2d'); const [r,gg,b]=rgbOf(col); const gr=g.createRadialGradient(32,32,0,32,32,32); gr.addColorStop(0,`rgba(${r},${gg},${b},1)`); gr.addColorStop(.45,`rgba(${r},${gg},${b},.5)`); gr.addColorStop(1,`rgba(${r},${gg},${b},0)`); g.fillStyle=gr; g.fillRect(0,0,64,64); return SPR[col]=c}
+function spawn(rate,dt,f){let n=rate*dt; while(n>0){if(Math.random()<n&&FXP.length<900) FXP.push(f()); n-=1}}
+function tubePath(x,y){fx.beginPath(); fx.moveTo(x+3,y); fx.lineTo(x+3,y+274); fx.arc(x+26,y+274,23,Math.PI,0,true); fx.lineTo(x+49,y); fx.closePath()}
+function fxFrame(dt,now){
+  const R=Math.random;
+  for(let i=0;i<NT;i++){const t=tubes[i], [x,y]=pos(i), mx=x+26;
+    if(t.fume&&now<t.fume.u){const K=FK(t.fume), c=t.fume.c; spawn(K.rate,dt,()=>({k:'pf',x:mx+(R()-.5)*12,y:y-3,vx:(R()-.5)*12,vy:-K.rise*(.7+R()*.6),r:K.r*(.7+R()*.6),gr:K.gr,a:K.a,l:0,m:K.life*(.7+R()*.6),c,hv:K.heavy}))}
+    if(now<t.flameU){const big=now<t.bigU; spawn(big?190:80,dt,()=>({k:'fl',x:mx+(R()-.5)*(big?22:8),y:y-2,vx:(R()-.5)*14,vy:-(50+R()*45)*(big?1.7:1),r:(5+R()*4)*(big?2.2:1),l:0,m:.3+R()*.25,c:R()<.25?'#fff4c0':t.flameC}))}
+    if(now<t.sparkU) spawn(55,dt,()=>({k:'sp',x:mx,y:y-2,vx:(R()-.5)*170,vy:-(80+R()*140),l:0,m:.5+R()*.6,c:R()<.5?'#ffb030':'#ffe08a'}));
+    if(t.v>.05){const surf=BOT-t.v*PX; for(const s of t.s) if(s.fresh>.05&&s.k!=='MET'&&s.k!=='GARD'){const c=solCol(s); spawn(s.fresh*26,dt,()=>({k:'sk',i,x:x+5+R()*42,y:y+surf+R()*(BOT-surf),vy:6+R()*10,l:0,m:2+R()*2,c,r:.9+R()*1.3}))}}
+  }
+  if(!DARK){const test=now<FL.u; spawn(test?170:60,dt,()=>({k:'fl',x:770+(R()-.5)*(test?12:5),y:373,vx:(R()-.5)*8,vy:-(test?(80+R()*80):(55+R()*35)),r:test?(8+R()*7):(4.5+R()*3),l:0,m:test?(.4+R()*.3):(.35+R()*.25),c:test?(R()<.15?'#ffffff':FL.c):(R()<.18?'#ffd27a':'#4f86ff')}))}
+  for(let k=FXP.length-1;k>=0;k--){const p=FXP[k]; p.l+=dt; if(p.l>=p.m){FXP.splice(k,1); continue}
+    if(p.k==='pf'){p.x+=p.vx*dt; p.y+=p.vy*dt; p.r+=p.gr*dt*10; if(p.hv) p.vy+=16*dt; p.vx*=.99}
+    else if(p.k==='fl'){p.x+=p.vx*dt; p.y+=p.vy*dt; p.r*=1-.9*dt}
+    else if(p.k==='sp'){p.x+=p.vx*dt; p.y+=p.vy*dt; p.vy+=320*dt}
+    else if(p.k==='sk'){p.y+=p.vy*dt}}
+  fx.setTransform(FXs,0,0,FXs,0,0); fx.clearRect(0,0,900,560);
+  for(let i=0;i<NT;i++){const t=tubes[i]; if(t.v<=.05) continue; const [x,y]=pos(i); fx.save(); tubePath(x,y); fx.clip();
+    for(const p of FXP) if(p.k==='sk'&&p.i===i){fx.globalAlpha=Math.min(1,(p.m-p.l)); fx.fillStyle=p.c; fx.fillRect(p.x,p.y,p.r,p.r)}
+    fx.globalAlpha=1; fx.strokeStyle='rgba(255,255,255,.85)'; fx.lineWidth=1.1;
+    for(const b of parts[i]){fx.beginPath(); fx.arc(x+b.x,y+b.y,+b.r,0,7); fx.stroke(); fx.fillStyle='rgba(255,255,255,.7)'; fx.fillRect(x+b.x-b.r*.45,y+b.y-b.r*.5,1.2,1.2)}
+    fx.restore()}
+  fx.globalCompositeOperation='source-over';
+  for(const p of FXP) if(p.k==='pf'){fx.globalAlpha=p.a*(1-p.l/p.m)*(DARK?.3:1); fx.drawImage(spr(p.c),p.x-p.r,p.y-p.r,2*p.r,2*p.r)}
+  fx.globalCompositeOperation='lighter';
+  for(const p of FXP){ if(p.k==='fl'){fx.globalAlpha=.85*(1-p.l/p.m); fx.drawImage(spr(p.c),p.x-p.r,p.y-p.r,2*p.r,2*p.r)}
+    else if(p.k==='sp'){fx.globalAlpha=1-p.l/p.m; fx.strokeStyle=p.c; fx.lineWidth=1.6; fx.beginPath(); fx.moveTo(p.x,p.y); fx.lineTo(p.x-p.vx*.025,p.y-p.vy*.025); fx.stroke()}}
+  if(!DARK){fx.globalAlpha=.22; const c=now<FL.u?FL.c:'#6f9cff'; fx.drawImage(spr(c),730,300,80,90)}
+  fx.globalAlpha=1; fx.globalCompositeOperation='source-over';
+}
 function render(now){
-  let o=`<rect x="40" y="318" width="600" height="22" rx="4" fill="#c99e22"/><rect x="40" y="460" width="600" height="18" rx="4" fill="#c99e22"/>`;
+  let o=`<rect x="40" y="318" width="600" height="22" rx="4" fill="url(#rackg)"/><rect x="40" y="460" width="600" height="18" rx="4" fill="url(#rackg)"/>`;
   for(let i=0;i<NT;i++){o+=`<ellipse cx="${slotX(i)+26}" cy="329" rx="30" ry="6" fill="#7a5d10"/>`}
   for(let i=0;i<NT;i++) if(HOT!==i) o+=tubeSVG(tubes[i],i,slotX(i),170,now);
-  o+=`<rect x="40" y="330" width="600" height="14" rx="3" fill="var(--rack)" pointer-events="none"/><rect x="40" y="340" width="14" height="138" fill="var(--rack)" pointer-events="none"/><rect x="626" y="340" width="14" height="138" fill="var(--rack)" pointer-events="none"/>`;
+  o+=`<rect x="40" y="330" width="600" height="14" rx="3" fill="url(#rackg)" pointer-events="none"/><rect x="40" y="340" width="14" height="138" fill="url(#rackg)" pointer-events="none"/><rect x="626" y="340" width="14" height="138" fill="url(#rackg)" pointer-events="none"/>`;
   if(HOT>=0) o+=tubeSVG(tubes[HOT],HOT,744,58,now);
   for(let i=0;i<NT;i++){const t=tubes[i]; if(t.link<0) continue; const [sx,sy]=pos(i), [tx,ty]=pos(t.link); const top=Math.min(sy,ty)-34;
     const d=`M${sx+26},${sy-10} V${top} H${tx+26} V${ty+175}`; o+=`<path d="${d}" fill="none" stroke="var(--glass)" stroke-width="8" stroke-linejoin="round" opacity=".9" pointer-events="none"/><path d="${d}" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" opacity=".6" pointer-events="none"/>`}
@@ -979,7 +1108,6 @@ function render(now){
     for(let i=0;i<NT;i++){const t=tubes[i],[x,y]=pos(i); const u=gi(t,'UO2')+t.s.filter(q=>q.m==='UO2'||(q.k==='R'&&q.c==='uo2')).reduce((a,q)=>a+q.a,0);
       const surf=t.v>.05?BOT-t.v*PX:BOT-30, mid=y+(surf+BOT)/2;
       for(const [col,f] of [['#59b8ff',t.lum],['#a6ff3a',Math.min(1,u*.7)]]) if(f>.02) o+=`<ellipse cx="${x+26}" cy="${mid}" rx="40" ry="${Math.max(26,(BOT-surf)/2+14)}" fill="${col}" opacity="${(f*.8).toFixed(2)}" filter="url(#blur)" pointer-events="none"/><g transform="translate(${x},${y})" pointer-events="none"><rect clip-path="url(#tc)" x="0" y="${surf}" width="52" height="${300-surf}" fill="${col}" opacity="${Math.min(.9,f).toFixed(2)}"/></g>`;
-      if(now<t.flameU) o+=`<g transform="translate(${x},${y})" pointer-events="none"><path d="M26,0 C12,-14 18,-34 26,-48 C34,-34 40,-14 26,0Z" fill="${t.flameC}"/></g>`;
     }
   }
   for(let i=0;i<NT;i++){const x=slotX(i)+26, on=i===sel; o+=`<g class="hit" data-i="${i}"><circle cx="${x}" cy="520" r="22" fill="${on?'var(--acc)':'var(--panel)'}" stroke="${on?'var(--acc)':'var(--line)'}" stroke-width="3"/><text x="${x}" y="528" text-anchor="middle" font-size="22" font-weight="700" font-family="Archivo" fill="${on?'#fff':'var(--ink)'}">${i+1}</text></g>`;
@@ -1087,6 +1215,7 @@ function frame(ts){
   const dt=Math.min(.1,(ts-last)/1000); last=ts; acc+=dt;
   while(acc>=.1){acc-=.1; NOW+=.1; DT=.1; tubes.forEach((t,i)=>step(t,i)); dirtyInsp=true}
   moveParts(dt);
+  fxFrame(dt,NOW+acc);
   if(ts-lastDraw>32){render(NOW+acc); lastDraw=ts}
   if(dirtyLog){renderLog(); dirtyLog=false}
   if(dirtyInsp&&!(Math.floor(ts/250)%1)){insp(); dirtyInsp=false}
