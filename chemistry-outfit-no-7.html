@@ -39,7 +39,7 @@ h1,h2,h3{font-family:'Alfa Slab One',Georgia,serif;font-weight:400;line-height:1
 <header class="top">
   <div>
     <h1>Chemistry Outfit No. 7</h1>
-    <p>A simulation of the A.&nbsp;C. Gilbert Company's 1954 home chemistry set, with all 32 chemicals, five test papers and a spirit lamp. It is the real stuff, in complete safety: nothing here can burn, stain or poison anyone.</p>
+    <p>A simulation of the A.&nbsp;C. Gilbert Company's 1954 home chemistry set, with all 32 chemicals, five test papers and a spirit lamp, plus a shelf of extras too dangerous or too costly for any toy box. Nothing here can burn, stain or poison anyone, but the operator still has to put on the right safety gear.</p>
   </div>
   <div class="ctl">
     <span class="lbl">Each scoop:</span>
@@ -73,6 +73,11 @@ h1,h2,h3{font-family:'Alfa Slab One',Georgia,serif;font-weight:400;line-height:1
 .tt::before{content:"";position:absolute;top:-6px;left:-3px;right:-3px;height:9px;background:#b07a45;border-radius:3px}
 .pp{width:32px;height:22px;background:var(--pc);border:1px solid #0004;transform:rotate(-7deg)}
 .jar{width:28px;height:36px;border-radius:7px;background:var(--pc);border:2px solid #fff9}
+.xb{width:24px;height:40px;margin-top:9px;border-radius:4px 4px 7px 7px;border:2px solid #e8f0f4;background:linear-gradient(transparent 40%,var(--pc) 40%);position:relative}
+.xb::before{content:"";position:absolute;top:-9px;left:3px;right:3px;height:9px;background:#111;border-radius:3px}
+.xb::after{content:"";position:absolute;left:0;right:0;top:4px;height:7px;background:repeating-linear-gradient(45deg,#111 0 3px,#f2c400 3px 6px)}
+.shelf.x{border-bottom:0;padding-bottom:16px;background:repeating-linear-gradient(45deg,#111 0 12px,#f2c400 12px 24px) bottom/100% 8px no-repeat}
+.tag{display:inline-block;margin-top:3px;font:700 14px/1.2 Archivo,sans-serif;font-style:normal;color:#111;background:#f2c400;border-radius:4px;padding:1px 6px}
 </style>
 <main class="lab">
 <section class="case" aria-label="The chemistry case">
@@ -87,6 +92,9 @@ h1,h2,h3{font-family:'Alfa Slab One',Georgia,serif;font-weight:400;line-height:1
   <h2>From the kitchen</h2>
   <p class="note">Gilbert manuals expected these from home.</p>
   <div class="shelf" id="sh-h"></div>
+  <h2>Extras</h2>
+  <p class="note">Too dangerous or too costly for a 1954 box. In here they can't hurt anyone, but the operator still has to dress for them.</p>
+  <div class="shelf x" id="sh-x"></div>
 </section>
 
 <style>
@@ -118,14 +126,25 @@ h1,h2,h3{font-family:'Alfa Slab One',Georgia,serif;font-weight:400;line-height:1
 .insp dt{color:var(--mute);font-size:16px;padding-top:2px}
 .insp dd{margin:0}
 .sp{font-size:16px;color:var(--mute)}
+.ppe{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:8px 12px}
+.ppe b{font-size:17px;margin-right:4px}
+.ppe button{display:flex;gap:8px;align-items:center;border:2px solid var(--line);background:transparent;border-radius:10px;padding:5px 12px;min-height:46px;font-size:17px}
+.ppe button svg{width:28px;height:28px;flex:none}
+.ppe button[aria-pressed=true]{background:#2f7d3a;border-color:#2f7d3a;color:#fff}
+.ppe button.off{margin-left:auto;font-size:16px;color:var(--mute)}
+.ppe button.need{animation:need .45s 4}
+@keyframes need{50%{border-color:var(--acc);box-shadow:0 0 0 5px #c62a1f66}}
 </style>
 <section class="benchcol" aria-label="Laboratory bench">
+  <div class="ppe" id="ppe"></div>
   <div class="benchwrap">
     <svg id="bench" viewBox="0 0 900 560" role="img" aria-label="Wooden bench with six test tubes in a rack and a spirit lamp">
       <defs>
         <clipPath id="tc"><path d="M3,0 V274 A23,23 0 0 0 49,274 V0 Z"/></clipPath>
         <radialGradient id="glw"><stop offset="0" stop-color="#ff5a12" stop-opacity=".95"/><stop offset="1" stop-color="#ff5a12" stop-opacity="0"/></radialGradient>
         <linearGradient id="flg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2f6bff"/><stop offset=".45" stop-color="#8db4ff" stop-opacity=".85"/><stop offset="1" stop-color="#ffd27a" stop-opacity=".35"/></linearGradient>
+        <linearGradient id="mir" x1="0" x2="1"><stop offset="0" stop-color="#7d848c"/><stop offset=".3" stop-color="#f4f6f8"/><stop offset=".55" stop-color="#a3a9b0"/><stop offset=".8" stop-color="#e6eaee"/><stop offset="1" stop-color="#868c94"/></linearGradient>
+        <filter id="blur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9"/></filter>
         <linearGradient id="lmp" x1="0" x2="1"><stop offset="0" stop-color="#cfe2ea" stop-opacity=".5"/><stop offset=".4" stop-color="#ffffff" stop-opacity=".8"/><stop offset="1" stop-color="#9fb8c4" stop-opacity=".5"/></linearGradient>
       </defs>
       <rect width="900" height="560" fill="var(--wall)"/>
@@ -153,6 +172,7 @@ h1,h2,h3{font-family:'Alfa Slab One',Georgia,serif;font-weight:400;line-height:1
     <button data-act="filter">Filter into…</button>
     <button data-act="link">Delivery tube to…</button>
     <button data-act="loop">Flame test (wire loop)</button>
+    <button data-act="dark" aria-pressed="false">Lights out (UV lamp)</button>
     <button data-act="rinse">Rinse tube</button>
     <button data-act="rinseall" class="warn">Rinse all</button>
   </div>
@@ -178,6 +198,8 @@ h1,h2,h3{font-family:'Alfa Slab One',Georgia,serif;font-weight:400;line-height:1
 .exp details{margin:6px 0 10px}
 .exp details summary{font-weight:600;font-size:17px;color:var(--case)}
 .exp .why{color:var(--mute);font-size:17px}
+.wear{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 6px}
+.mh{font-size:24px;margin:22px 0 4px}
 .hist p,.hist li{max-width:68ch}
 .hist h3{font-size:22px;margin:18px 0 6px}
 .hist a{color:var(--case)}
@@ -205,6 +227,10 @@ h1,h2,h3{font-family:'Alfa Slab One',Georgia,serif;font-weight:400;line-height:1
       <li>Magnesium and zinc powders are flammable solids.</li>
       <li>Phenolphthalein and borax are now restricted in the EU.</li>
     </ul>
+    <h3>The extras</h3>
+    <p>The shelf with the black-and-yellow stripe holds chemicals that never went into a 1954 box. Most were too dangerous: sodium and potassium, the concentrated acids, caustic soda, 30% hydrogen peroxide, permanganate, the dichromates, and salts of lead, mercury, barium and uranium, plus calcium carbide. A few were simply too costly: silver nitrate, iodine and luminol. Six kitchen items (sugar, glucose syrup, cornstarch, dish soap, aluminum foil and copper wire) make their classic reactions possible. Truly explosive demonstrations are deliberately left out.</p>
+    <h3>Safety gear</h3>
+    <p>Every chemical has a minimum kit, chosen from goggles, gloves, lab coat, dust mask, face shield and fume cupboard. Each tube remembers what has gone into it, so pouring, filtering, heating or flame-testing it needs the kit for all of its contents. Heating needs goggles at least, and a fume cupboard for anything that gives off nasty fumes. Gilbert's 1954 box included no protective gear at all.</p>
     <h3>How the simulation works</h3>
     <p>Each chemical dissolves into the ions it really contains. About eighty rules then decide what those ions do together. The rules cover acids and bases, precipitates, complexes, redox reactions, metal displacement, gas evolution, the effect of heat, and colours that depend on pH and temperature. Any mixture behaves plausibly, including ones the manual never mentions. Colours, products and smells are true to life, but amounts and speeds are simplified.</p>
   </div>
@@ -271,7 +297,31 @@ const C=[
 {id:'vin',n:'Vinegar',f:'CH₃COOH (aq)',loc:'h',pc:'#f1e6c2',k:'liq',liq:{v:3,ions:{HA:1}},use:'A weak acid from the kitchen.'},
 {id:'amm',n:'Household ammonia',f:'NH₃ (aq)',loc:'h',pc:'#e5eff4',k:'liq',liq:{v:3,ions:{NH3:2}},use:'An alkali. It gives a deep blue with copper.',today:'Irritating fumes.'},
 {id:'salt',n:'Table salt',f:'NaCl',loc:'h',pc:'#fafafa',k:'salt',ions:{Na:1,Cl:1},use:'Common salt, which gives the classic yellow flame.'},
-{id:'alc',n:'Denatured alcohol',f:'C₂H₅OH',loc:'h',pc:'#d6c6ee',k:'liq',liq:{v:3,ions:{EtOH:3}},use:'Lamp fuel and solvent. Flammable!',today:'Highly flammable.'}
+{id:'alc',n:'Denatured alcohol',f:'C₂H₅OH',loc:'h',pc:'#d6c6ee',k:'liq',liq:{v:3,ions:{EtOH:3}},use:'Lamp fuel and solvent. Flammable!',today:'Highly flammable.'},
+{id:'sugar',n:'Table sugar',f:'C₁₂H₂₂O₁₁',loc:'h',pc:'#fbfbfb',k:'salt',ions:{Suc:1},dry:'caramel',use:'Sucrose. Concentrated sulphuric acid turns it into a black column of carbon.'},
+{id:'glu',n:'Glucose syrup',f:'C₆H₁₂O₆ (aq)',loc:'h',pc:'#f2e8c8',k:'liq',liq:{v:1,ions:{Glu:1}},use:'A reducing sugar, for silver mirrors and the chemical chameleon.'},
+{id:'starch',n:'Cornstarch',f:'(C₆H₁₀O₅)ₙ',loc:'h',pc:'#fbfbf6',k:'salt',ions:{Starch:1},dry:'char',use:'Turns blue-black with the smallest trace of iodine.'},
+{id:'soap',n:'Dish soap',loc:'h',pc:'#9fe08a',k:'liq',liq:{v:1,ions:{Soap:1}},use:'Traps gas bubbles as foam.'},
+{id:'alfoil',n:'Aluminum foil',f:'Al',loc:'h',pc:'#d8dce0',k:'insol',sol:{k:'MET',m:'Al'},use:'Dissolves in caustic soda. In a chloride solution it reacts fiercely once its oxide skin breaks.'},
+{id:'cuwire',n:'Copper wire',f:'Cu',loc:'h',pc:'#c0703a',k:'insol',sol:{k:'MET',m:'Cu'},fl:{c:'#22d4a0',t:'The wire glows and tints the flame green.'},use:'For silver trees, mercury amalgams and nitric acid.'},
+{id:'na',n:'Sodium metal',f:'Na',loc:'x',x:'danger',pc:'#d4d6da',k:'insol',sol:{k:'MET',m:'Na'},fl:{c:'#ffc21a',t:'Burns with an intense yellow flame and clouds of white smoke.'},use:'A metal soft enough to cut with a knife, kept under oil. It reacts violently with water.',why:'It catches fire on water and burns the skin. No toy maker would ship it.',today:'Teachers demonstrate it with grain-sized pieces behind a safety screen.'},
+{id:'k',n:'Potassium metal',f:'K',loc:'x',x:'danger',pc:'#cdcdd6',k:'insol',sol:{k:'MET',m:'K'},fl:{c:'#c58bff',t:'Burns with a lilac flame, spitting violently.'},use:'Even more reactive than sodium.',why:'It ignites on water and can explode. Old pieces grow explosive crusts.',today:'Demonstration only, by trained staff.'},
+{id:'agno3',n:'Silver nitrate',f:'AgNO₃',loc:'x',x:'cost',pc:'#f6f6f4',k:'salt',ions:{Ag:1,NO3:1},dry:'agno3',use:'The chemist\'s test for chloride, the basis of photography and the way mirrors were silvered.',why:'Silver was expensive, and it stains skin black for days. Its old name was "lunar caustic".',today:'Corrosive; stains skin; very toxic to water life.'},
+{id:'pbno3',n:'Lead nitrate',f:'Pb(NO₃)₂',loc:'x',x:'danger',pc:'#f8f8f6',k:'salt',ions:{Pb:1,NO3:2},dry:'pbno3',fl:{c:'#bcd0ff',t:'A faint blue-white flame.'},use:'Gives golden lead iodide ("golden rain") and chrome yellow.',why:'Lead is a cumulative poison.',today:'Toxic to reproduction; restricted.'},
+{id:'hgcl2',n:'Mercury(II) chloride',f:'HgCl₂',loc:'x',x:'danger',pc:'#f8f8f8',k:'salt',ions:{Hg:1,Cl:2},dry:'hgsubl',use:'"Corrosive sublimate". Gives scarlet mercury iodide, and amalgams on copper.',why:'A deadly poison: a fraction of a gram can kill.',today:'Fatal if swallowed; banned from schools.'},
+{id:'bacl2',n:'Barium chloride',f:'BaCl₂·2H₂O',loc:'x',x:'danger',pc:'#f8f8f8',k:'salt',ions:{Ba:1,Cl:2},fl:{c:'#9cff5a',t:'Apple green: barium, the green of fireworks.'},use:'The test for sulphate, and green flames.',why:'Soluble barium salts are poisonous.',today:'Toxic if swallowed.'},
+{id:'kmno4',n:'Potassium permanganate',f:'KMnO₄',loc:'x',x:'danger',pc:'#4a1a5a',k:'salt',ions:{K:1,MnO4:1},dry:'kmno4',fl:{c:'#c58bff',t:'Crackles and sparks with a lilac potassium flame.'},use:'A deep purple oxidiser, used for decolourising tests, the chemical chameleon and the famous glycerine fire.',why:'A strong oxidiser that sets glycerine and other organic matter on fire.',today:'Oxidiser; harmful; stains brown.'},
+{id:'k2cr2o7',n:'Potassium dichromate',f:'K₂Cr₂O₇',loc:'x',x:'danger',pc:'#e8640f',k:'salt',ions:{K:2,Cr6:2},fl:{c:'#c58bff',t:'Lilac potassium flame.'},use:'An orange oxidiser that turns green as it works. It was used in the old breathalyser and for chrome yellow.',why:'Toxic, corrosive and a skin sensitiser.',today:'Carcinogen; banned from most schools.'},
+{id:'nh4cr',n:'Ammonium dichromate',f:'(NH₄)₂Cr₂O₇',loc:'x',x:'danger',pc:'#e8701a',k:'salt',ions:{NH4:2,Cr6:2},dry:'volcano',use:'The "chemical volcano".',why:'Toxic chromium(VI), and once lit it burns on its own.',today:'Carcinogen; can explode when confined.'},
+{id:'naoh',n:'Sodium hydroxide',f:'NaOH',loc:'x',x:'danger',pc:'#f8f8f6',k:'salt',ions:{Na:2,OH:2},dh:6,use:'Caustic soda, the strong alkali. It dissolves aluminum and amphoteric hydroxides.',why:'Sets supplied mild alkalis instead, because caustic soda burns skin and can blind.',today:'Causes severe skin burns and eye damage.'},
+{id:'h2so4',n:'Conc. sulphuric acid',f:'H₂SO₄ (98%)',loc:'x',x:'danger',pc:'#f0f0ea',k:'liq',liq:{v:2,ions:{H:6,SO4:3,cS:2},dh:5},use:'Oil of vitriol. It chars sugar, drives acid gases out of salts and gets very hot with water.',why:'This is why sets used sodium bisulphate: it destroys skin and clothing.',today:'Causes severe burns.'},
+{id:'hcl',n:'Conc. hydrochloric acid',f:'HCl (36%)',loc:'x',x:'danger',pc:'#f2f6e8',k:'liq',liq:{v:2,ions:{H:5,Cl:5,cCl:2},dh:1},use:'Spirits of salt, a fuming acid that makes white smoke with ammonia.',why:'Fuming and corrosive.',today:'Causes severe burns; irritating fumes.'},
+{id:'hno3',n:'Conc. nitric acid',f:'HNO₃ (68%)',loc:'x',x:'danger',pc:'#f6f2dc',k:'liq',liq:{v:2,ions:{H:5,NO3:5,cN:2},dh:1},use:'Aqua fortis. It dissolves copper with brown fumes and makes iron passive.',why:'Corrosive, a strong oxidiser, and its fumes are toxic.',today:'Causes severe burns; oxidiser.'},
+{id:'h2o2',n:'Hydrogen peroxide 30%',f:'H₂O₂',loc:'x',x:'danger',pc:'#eef4f8',k:'liq',liq:{v:2,ions:{H2O2:3}},use:'Releases oxygen with catalysts, for elephant\'s toothpaste, the iodine clock and the luminol glow.',why:'At 30% it burns skin white and makes things burn fiercely. Pharmacies sold 3%.',today:'Corrosive oxidiser.'},
+{id:'cac2',n:'Calcium carbide',f:'CaC₂',loc:'x',x:'danger',pc:'#4c4c52',k:'insol',sol:{k:'X',x:'CaC2'},use:'Gives acetylene with water, as in miners\' and bicycle lamps.',why:'Makes a flammable, explosive gas.',today:'Releases flammable gas with water.'},
+{id:'i2',n:'Iodine crystals',f:'I₂',loc:'x',x:'cost',pc:'#3a3048',k:'insol',sol:{k:'X',x:'I2s'},fl:{c:'#a060e0',t:'Violet vapour rises from the crystals.'},use:'Violet vapour, the starch test and tincture of iodine.',why:'Expensive, and its vapour stains and irritates.',today:'Harmful; irritating vapour.'},
+{id:'lumin',n:'Luminol',f:'C₈H₇N₃O₂',loc:'x',x:'cost',pc:'#f2ecb0',k:'salt',ions:{Lum:1},use:'Glows blue when oxidised. This is the forensic test for blood.',why:'A rare and costly laboratory chemical in the 1950s.',today:'Irritant.'},
+{id:'uo2',n:'Uranyl nitrate',f:'UO₂(NO₃)₂·6H₂O',loc:'x',x:'danger',pc:'#e8e030',k:'salt',ions:{UO2:1,NO3:2},use:'A yellow uranium salt that glows green under UV. Gilbert really did sell a uranium-ore kit, the U-238 Atomic Energy Lab, in the early 1950s.',why:'Radioactive and poisonous to the kidneys.',today:'Radioactive; needs a licence.'}
 ];
 const CH=Object.fromEntries(C.map(c=>[c.id,c]));
 
@@ -299,10 +349,48 @@ const XC={CaCO3:'#f3f0e8',FeS:'#2b2620',S:'#f0d42a',Smelt:'#c8661a',C:'#1c1c1c',
 const OHM={Cu:'A pale blue, jelly-like precipitate: copper hydroxide.',Fe2:'A dirty-green precipitate: iron(II) hydroxide. Where air reaches it, it slowly turns rusty brown.',Fe3:'A rust-brown precipitate: iron(III) hydroxide.',Ni:'An apple-green precipitate: nickel hydroxide.',Co:'A blue precipitate that soon turns pink: cobalt hydroxide.',Mn:'An off-white precipitate that slowly darkens to brown: manganese hydroxide.',Zn:'A white precipitate: zinc hydroxide.',Mg:'A white precipitate: magnesium hydroxide (milk of magnesia).',Al:'A white, jelly-like precipitate: aluminum hydroxide.'};
 const CO3M={Cu:'A blue-green precipitate: basic copper carbonate, the same stuff as malachite and the green on old copper roofs.',Fe2:'A pale greenish precipitate of iron(II) carbonate.',Ni:'A pale green precipitate: nickel carbonate.',Co:'A pink-violet precipitate: cobalt carbonate.',Mn:'A pale pinkish-buff precipitate: manganese carbonate.',Zn:'A white precipitate: zinc carbonate.',Mg:'A white precipitate: magnesium carbonate.',Ca:'A milky white precipitate: calcium carbonate (chalk).',Sr:'A white precipitate: strontium carbonate.'};
 const FCM={Fe2:'A pale bluish-white precipitate that slowly turns blue in the air.',Cu:'A red-brown precipitate: copper ferrocyanide (Hatchett\'s brown).',Zn:'A white precipitate: zinc ferrocyanide.',Ni:'A pale green precipitate: nickel ferrocyanide.',Mn:'An off-white precipitate: manganese ferrocyanide.',Co:'A grey-green precipitate: cobalt ferrocyanide.'};
-const GMET=['Cu','Ni','Co','Fe3','Fe2','Mn','Al','Ca','Mg','Zn','Sr'];
+const GMET=['Cu','Ni','Co','Fe3','Fe2','Mn','Al','Ca','Mg','Zn','Sr','Ag','Pb','Hg','Ba','UO2'];
+MS.push('Cr3','Ag','Pb','Hg','UO2');
+Object.assign(Z,{Cr3:3,Ag:1,Pb:2,Hg:2,Ba:2,UO2:2});
+Object.assign(MF,{Cr3:'Cr',Ag:'Ag',Pb:'Pb',Hg:'Hg',Ba:'Ba',UO2:'UO₂'});
+Object.assign(MN,{Cr3:'chromium(III)',Ag:'silver',Pb:'lead',Hg:'mercury(II)',Ba:'barium',UO2:'uranyl'});
+Object.assign(ION,{Ag:'Ag⁺',Pb:'Pb²⁺',Hg:'Hg²⁺',Ba:'Ba²⁺',K:'K⁺',UO2:'UO₂²⁺',MnO4:'MnO₄⁻',MnO4g:'MnO₄²⁻',Cr6:'Cr₂O₇²⁻ / CrO₄²⁻',Cr3:'Cr³⁺',CrO5:'CrO₅',H2O2:'H₂O₂',Lum:'luminol',Suc:'sucrose',Glu:'glucose',Starch:'starch',Soap:'soap',AgNH3:'[Ag(NH₃)₂]⁺',AgS2O3:'[Ag(S₂O₃)₂]³⁻',HgI4:'[HgI₄]²⁻',PbI2aq:'PbI₂ (dissolved, hot)',ZnO2:'zincate',AlO2:'aluminate',PbO2:'plumbite',CrO2:'chromite',cS:'conc. H₂SO₄',cN:'conc. HNO₃',cCl:'conc. HCl'});
+Object.assign(SPC,{MnO4:['#7a1fa8',5,'purple'],MnO4g:['#2f9a3a',3,'green'],Cr6:['#e8740f',2.2,'orange'],Cr3:['#3f8a4e',1.2,'green'],CrO2:['#3f9a4e',1.2,'green'],CrO5:['#1f2fb0',5,'deep blue'],UO2:['#e6e02a',1,'yellow']});
+Object.assign(OHC,{Cr3:'#6f8a66',Ag:'#5a3a22',Pb:'#f4f4f4',Hg:'#e8c020',UO2:'#ead030'});
+Object.assign(OHM,{Cr3:'A grey-green precipitate: chromium(III) hydroxide.',Ag:'A brown precipitate: silver oxide.',Pb:'A white precipitate: lead hydroxide.',Hg:'A yellow precipitate: mercury(II) oxide.',UO2:'A bright yellow precipitate: a uranate, like the "yellowcake" of uranium mines.'});
+Object.assign(CO3C,{Ag:'#f2ecc0',Pb:'#f6f6f6',Hg:'#b05a2a',Ba:'#f6f6f6',UO2:'#ead030'});
+Object.assign(CO3M,{Ag:'A pale yellow precipitate: silver carbonate.',Pb:'A white precipitate: lead carbonate, the old paint pigment "white lead".',Hg:'A red-brown precipitate: basic mercury carbonate.',Ba:'A white precipitate: barium carbonate.',UO2:'A yellow precipitate of uranyl carbonate.'});
+Object.assign(SIC,{Cr3:'#5f8a5a',Ag:'#e8e0b0',Pb:'#f2f2f2',Hg:'#e8d070',Ba:'#f2f2f2',UO2:'#e8d040'});
+Object.assign(GC,{Cr3:'#5f8a5a',Ag:'#e8e0b0',Pb:'#f2f2ee',Hg:'#e8d070',Ba:'#f2f2ee',UO2:'#e8d040'});
+Object.assign(GDESC,{Cr3:'grey-green',Ag:'pale yellow',Pb:'white',Hg:'yellow',Ba:'white',UO2:'yellow'});
+Object.assign(S2C,{Pb:'#1a1a1a',Hg:'#141414',Ag:'#151515'});
+Object.assign(FCC,{UO2:'#7a3a1a'}); Object.assign(FCM,{UO2:'A brown precipitate: uranyl ferrocyanide.'});
+Object.assign(METC,{Ag:'#dfe3e8',Hg:'#c8ccd2',Na:'#d0d2d6',K:'#c8c8d0',Al:'#c8ccd0',Pb:'#6f7378'});
+Object.assign(METN,{Ag:'silver',Hg:'mercury',Na:'sodium',K:'potassium',Al:'aluminum',Pb:'lead'});
+Object.assign(MI,{Ag:'Ag',Hg:'Hg',Na:'Na',K:'K',Al:'Al',Pb:'Pb'});
+Object.assign(ACT,{K:6,Na:5.5,Al:4,Pb:1.2,Hg:-.5,Ag:-1});
+Object.assign(XN,{AgCl:'silver chloride',AgI:'silver iodide',Ag2CrO4:'silver chromate (brick red)',PbI2:'lead iodide (golden)',PbCl2:'lead chloride',PbCrO4:'lead chromate (chrome yellow)',BaCrO4:'barium chromate',HgI2:'mercury(II) iodide (scarlet)',HgNH2Cl:'mercury amidochloride',MnO2:'manganese dioxide',Csnake:'carbon (from the sugar)',Cr2O3:'chromium(III) oxide (green)',I2s:'iodine crystals',CaC2:'calcium carbide',PbO:'lead oxide (yellow)'});
+Object.assign(XC,{AgCl:'#f8f8f8',AgI:'#f2e27a',Ag2CrO4:'#a8321e',PbI2:'#f2c41a',PbCl2:'#f6f6f6',PbCrO4:'#f2c400',BaCrO4:'#f0d840',HgI2:'#e8341c',HgNH2Cl:'#f6f6f6',MnO2:'#3a2a1e',Csnake:'#141414',Cr2O3:'#4f7a3a',I2s:'#3a3048',CaC2:'#4c4c52',PbO:'#e8c040'});
+const MR={Mg:[.35,.12],Zn:[.08,.015],Fe:[.03,.004],Ni:[.004,0],Cu:[0,0],Pb:[.01,0]};
+const DEPM={Ag:m=>`Glittering needles of silver grow on the ${METN[m]} like a tiny tree, and the liquid slowly turns ${m==='Cu'?'blue':'cloudy'}.`,Hg:m=>`The ${METN[m]} turns silvery: mercury forms an amalgam on its surface.`,Pb:m=>`Feathery grey crystals of lead sprout from the ${METN[m]}: a "lead tree".`};
+/* safety gear */
+const PPE=[['G','Goggles'],['L','Gloves'],['A','Lab coat'],['M','Dust mask'],['F','Face shield'],['H','Fume cupboard']];
+const PPEMAP={water:[],salt:[],sugar:[],glu:[],starch:[],soap:[],alfoil:[],cuwire:[],vin:[],glyc:[],nahco3:[],caco3:['G'],alc:['G'],amm:['G','L','H'],
+ alsul:['G'],nh4cl:['G'],borax:['G','L'],cuso4:['G','L'],feamm2:['G'],feamm3:['G','L'],logw:['G','L'],mnso4:['G','L','M'],niamm:['G','L','M'],charc:['M'],fes:['G','L','H'],fe:['G','M'],na2co3:['G'],na4fecn:['G','L'],thio:['G'],sulf:['G','M'],tannic:['G','L'],tart:['G'],mg:['G','M'],
+ cao:['G','L','M'],cocl2:['G','L','M'],nahso4:['G','L'],nahso3:['G','L','H'],nascn:['G','L'],srno3:['G','L'],phph:['G','L','M'],nai:['G'],zn:['G','M'],nasil:['G','L'],
+ na:['G','L','A','F'],k:['G','L','A','F'],agno3:['G','L'],pbno3:['G','L','A','M'],hgcl2:['G','L','A','M','H'],bacl2:['G','L','M'],kmno4:['G','L','A'],k2cr2o7:['G','L','A','M'],nh4cr:['G','L','A','M','H'],naoh:['G','L','A','F'],h2so4:['G','L','A','F','H'],hcl:['G','L','A','F','H'],hno3:['G','L','A','F','H'],h2o2:['G','L','A'],cac2:['G','L','H'],i2:['G','L','H'],lumin:['G','L'],uo2:['G','L','A','M']};
+C.forEach(c=>c.ppe=PPEMAP[c.id]||[]);
+const HEATH=['sulf','nh4cl','feamm2','feamm3','nahso3','kmno4','agno3','pbno3','hgcl2','i2','nh4cr','fes'];
+const PIC={G:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M2 15h28"/><rect x="4" y="11" width="10" height="9" rx="4"/><rect x="18" y="11" width="10" height="9" rx="4"/></svg>',
+L:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M10 29v-9l-4-6 2-2 4 3V6a1.6 1.6 0 013.2 0v8V4a1.6 1.6 0 013.2 0v10V5a1.6 1.6 0 013.2 0v10V8a1.6 1.6 0 013.2 0v12c0 5-3 9-8 9z"/></svg>',
+A:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M11 4l5 4 5-4 7 5-3 6-3-2v16H10V13l-3 2-3-6z"/><path d="M16 8v21"/></svg>',
+M:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 12q9-6 18 0v6q-9 9-18 0z"/><path d="M7 13L2 10M25 13l5-3M7 17l-5 3M25 17l5 3"/></svg>',
+F:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 5h22v13a11 10 0 01-22 0z"/><path d="M8 9h16"/></svg>',
+H:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 13h24v16H4z"/><path d="M7 13l5-9h8l5 9"/><path d="M16 26V17m-3.5 3.5L16 17l3.5 3.5"/></svg>'};
 
-const newTube=()=>({v:0,T:20,d:{},s:[],ind:0,gel:0,hist:[],lf:{},gas:{},link:-1,fz:0,bub:0,fume:null,flameU:0,flameC:'#7fb2ff',glowU:0,ring:0});
+const newTube=()=>({v:0,T:20,d:{},s:[],ind:0,gel:0,hist:[],lf:{},gas:{},link:-1,fz:0,bub:0,fume:null,flameU:0,flameC:'#7fb2ff',glowU:0,ring:0,ringC:'#fff',mirror:0,foam:0,lum:0,ballU:0,ballK:false,sparkU:0,kfire:0,bigU:0,ppe:[]});
 let tubes=[...Array(NT)].map(newTube), parts=[...Array(NT)].map(()=>[]);
+let DARK=false, worn=new Set(); try{JSON.parse(localStorage.getItem('chem7-ppe')||'[]').forEach(k=>worn.add(k))}catch(e){}
 let sel=0, mode=null, amt=1, chemView=true, NOW=0, DT=0, HOT=-1, logs=[], undoS=[], FL={c:'#fff',u:-9}, dirtyLog=true, dirtyInsp=true;
 try{const v=localStorage.getItem('chem7-view'); if(v==='0') chemView=false}catch(e){}
 
@@ -332,9 +420,10 @@ function rx(t,re,rate,pr,key,msg,eq,fx){
 }
 function emit(t,g,a,quiet){
   if(!quiet) t.fz=Math.min(1,t.fz+a*1.4);
+  if(!quiet&&gi(t,'Soap')>E) t.foam=Math.min(8,t.foam+a*1.5);
   t.gas[g]=NOW;
   if(t.link>=0){const tt=tubes[t.link]; if(tt&&tt.v>.05){
-    if(g==='CO2') add(tt,'CO2aq',a); else if(g==='H2S') add(tt,'H2Saq',a); else if(g==='NH3') add(tt,'NH3',a); else if(g==='SO2'){add(tt,'HSO3',a);add(tt,'H',a)}
+    if(g==='CO2') add(tt,'CO2aq',a); else if(g==='H2S') add(tt,'H2Saq',a); else if(g==='NH3') add(tt,'NH3',a); else if(g==='SO2'){add(tt,'HSO3',a);add(tt,'H',a)} else if(g==='HCl'){add(tt,'H',a);add(tt,'Cl',a)} else if(g==='NO2'){add(tt,'H',a);add(tt,'NO3',a)}
     tt.bub=Math.min(1,tt.bub+a*2); tt.gas[g]=NOW;
   }}
 }
@@ -360,11 +449,11 @@ function wet(t){
     if(!acidic(t)){
       for(const m of MS){const z=Z[m];
         rx(t,{[m]:1,OH:z},Infinity,null,'oh'+m,OHM[m],`${ION[m]} + ${z}OH⁻ → ${MF[m]}(OH)${SUB[z]}↓`,x=>ppt(t,'OH',m,x));
-        rx(t,{[m]:1,NH3:z},Infinity,{NH4:z},'oh'+m,OHM[m],`${ION[m]} + ${z}NH₃ + ${z}H₂O → ${MF[m]}(OH)${SUB[z]}↓ + ${z}NH₄⁺`,x=>ppt(t,'OH',m,x));
+        if(m!=='Hg') rx(t,{[m]:1,NH3:z},Infinity,{NH4:z},'oh'+m,OHM[m],`${ION[m]} + ${z}NH₃ + ${z}H₂O → ${MF[m]}(OH)${SUB[z]}↓ + ${z}NH₄⁺`,x=>ppt(t,'OH',m,x));
       }
-      for(const [m,n,sp,msg,eq] of [['Cu',2,'CuNH3','The precipitate dissolves into a deep royal-blue solution: the copper–ammonia complex.','Cu(OH)₂ + 4NH₃ → [Cu(NH₃)₄]²⁺ + 2OH⁻'],['Ni',4,'NiNH3','The green precipitate dissolves into a lavender-blue solution: the nickel–ammonia complex.','Ni(OH)₂ + 6NH₃ → [Ni(NH₃)₆]²⁺ + 2OH⁻'],['Zn',2,'ZnNH3','The white precipitate dissolves again: zinc forms a colourless ammonia complex.','Zn(OH)₂ + 4NH₃ → [Zn(NH₃)₄]²⁺ + 2OH⁻']])
+      for(const [m,n,sp,msg,eq] of [['Cu',2,'CuNH3','The precipitate dissolves into a deep royal-blue solution: the copper–ammonia complex.','Cu(OH)₂ + 4NH₃ → [Cu(NH₃)₄]²⁺ + 2OH⁻'],['Ni',4,'NiNH3','The green precipitate dissolves into a lavender-blue solution: the nickel–ammonia complex.','Ni(OH)₂ + 6NH₃ → [Ni(NH₃)₆]²⁺ + 2OH⁻'],['Ag',1,'AgNH3','The brown precipitate dissolves again: the silver–ammonia complex (Tollens\' reagent).','Ag₂O + 4NH₃ + H₂O → 2[Ag(NH₃)₂]⁺ + 2OH⁻'],['Zn',2,'ZnNH3','The white precipitate dissolves again: zinc forms a colourless ammonia complex.','Zn(OH)₂ + 4NH₃ → [Zn(NH₃)₄]²⁺ + 2OH⁻']])
         for(const s of t.s) if(s.k==='OH'&&s.m===m){const x=Math.min(s.a,gi(t,'NH3')/n); if(x>E){s.a-=x;add(t,'NH3',-n*x);add(t,sp,x);fire(t,'cx'+m,msg,eq)}}
-      for(const m of MS.concat(['Ca','Sr'])){
+      for(const m of MS.concat(['Ca','Sr','Ba'])){
         if(Z[m]===3){
           rx(t,{[m]:1,CO3:1.5},Infinity,null,'co3'+m,OHM[m]+' It fizzes as carbon dioxide escapes.',`2${ION[m]} + 3CO₃²⁻ + 3H₂O → 2${MF[m]}(OH)₃↓ + 3CO₂↑`,x=>{ppt(t,'OH',m,x);emit(t,'CO2',1.5*x)});
           rx(t,{[m]:1,HCO3:3},Infinity,null,'co3'+m,OHM[m]+' It fizzes as carbon dioxide escapes.',`${ION[m]} + 3HCO₃⁻ → ${MF[m]}(OH)₃↓ + 3CO₂↑`,x=>{ppt(t,'OH',m,x);emit(t,'CO2',3*x)});
@@ -377,7 +466,7 @@ function wet(t){
       }
     }
     rx(t,{Fe3:1,FeCN:.75},Infinity,null,'pb','Intense dark blue: Prussian blue, the pigment of blueprints and old army coats.','4Fe³⁺ + 3[Fe(CN)₆]⁴⁻ → Fe₄[Fe(CN)₆]₃↓',x=>ppt(t,'FC','Fe3',x,.05));
-    for(const m of ['Fe2','Cu','Zn','Ni','Mn','Co']) rx(t,{[m]:2,FeCN:1},Infinity,null,'fc'+m,FCM[m],`2${ION[m]} + [Fe(CN)₆]⁴⁻ → ${MF[m]}₂[Fe(CN)₆]↓`,x=>ppt(t,'FC',m,2*x));
+    for(const m of ['Fe2','Cu','Zn','Ni','Mn','Co','UO2']) rx(t,{[m]:2,FeCN:1},Infinity,null,'fc'+m,FCM[m],`2${ION[m]} + [Fe(CN)₆]⁴⁻ → ${MF[m]}₂[Fe(CN)₆]↓`,x=>ppt(t,'FC',m,2*x));
     rx(t,{Fe3:1,SCN:1},Infinity,{FeSCN:1},'scn','Blood red! The iron–thiocyanate complex.','Fe³⁺ + SCN⁻ → [Fe(SCN)]²⁺');
     if(gi(t,'SCN')>=4*gi(t,'Co')||gi(t,'EtOH')>.5) rx(t,{Co:1,SCN:2},Infinity,{CoSCN:1},'coscn','Deep blue: the cobalt–thiocyanate complex (an old test for cobalt).','Co²⁺ + 4SCN⁻ ⇌ [Co(SCN)₄]²⁻');
     rx(t,{Cu:1,SCN:2},Infinity,null,'cuscn','A black precipitate: copper(II) thiocyanate.','Cu²⁺ + 2SCN⁻ → Cu(SCN)₂↓',x=>ppt(t,'X','CuSCN2',x));
@@ -395,6 +484,47 @@ function wet(t){
     rx(t,{Cu:1,H2Saq:1},Infinity,null,'cus','A black precipitate: copper sulphide.','Cu²⁺ + H₂S → CuS↓ + 2H⁺',x=>{ppt(t,'S2-','Cu',x);add(t,'H',2*x)});
     rx(t,{Fe3:2,H2Saq:1},Infinity,{Fe2:2,Scol:1},'fe3h2s','The iron(III) colour fades and the liquid turns milky with sulphur.','2Fe³⁺ + H₂S → 2Fe²⁺ + S + 2H⁺');
     if(!acidic(t)) for(const m of ['Zn','Fe2','Ni','Co','Mn']) rx(t,{[m]:1,H2Saq:1},Infinity,null,'s'+m,`A ${m==='Zn'?'white':m==='Mn'?'flesh-pink':'black'} precipitate: ${MN[m]} sulphide.`,`${ION[m]} + H₂S → ${MF[m]}S↓ + 2H⁺`,x=>ppt(t,'S2-',m,x));
+    rx(t,{Hg:1,NH3:2},Infinity,{NH4:1},'hgnh3','A white precipitate: mercury amidochloride.','HgCl₂ + 2NH₃ → HgNH₂Cl↓ + NH₄Cl',x=>ppt(t,'X','HgNH2Cl',x));
+    rx(t,{Ag:1,Cl:1},Infinity,null,'agcl','A thick, curdy white precipitate: silver chloride, the classic test for chloride. Left in the light it slowly turns violet-grey.','Ag⁺ + Cl⁻ → AgCl↓',x=>ppt(t,'X','AgCl',x,.15));
+    rx(t,{Ag:1,I:1},Infinity,null,'agi','A pale yellow precipitate: silver iodide, used for seeding clouds.','Ag⁺ + I⁻ → AgI↓',x=>ppt(t,'X','AgI',x));
+    rx(t,{Ag:2,H2Saq:1},Infinity,null,'ag2s','A black precipitate: silver sulphide, the tarnish on silverware.','2Ag⁺ + H₂S → Ag₂S↓ + 2H⁺',x=>{ppt(t,'S2-','Ag',x);add(t,'H',2*x)});
+    for(const m of ['Pb','Hg']) rx(t,{[m]:1,H2Saq:1},Infinity,null,'s'+m,`A black precipitate: ${MN[m]} sulphide.`,`${ION[m]} + H₂S → ${MF[m]}S↓ + 2H⁺`,x=>{ppt(t,'S2-',m,x);add(t,'H',2*x)});
+    rx(t,{Pb:1,I:2},Infinity,null,'pbi2','A brilliant golden-yellow precipitate: lead iodide.','Pb²⁺ + 2I⁻ → PbI₂↓',x=>ppt(t,'X','PbI2',x));
+    {const v5=t.v/5, x=Math.min(gi(t,'Pb'),gi(t,'Cl')/2)-.3*v5; if(x>E&&gi(t,'Cl')/v5>1){add(t,'Pb',-x);add(t,'Cl',-2*x);ppt(t,'X','PbCl2',x);fire(t,'pbcl2','White needles of lead chloride separate out.','Pb²⁺ + 2Cl⁻ → PbCl₂↓')}}
+    rx(t,{Pb:1,SO4:1},Infinity,null,'pbso4','A white precipitate: lead sulphate.','Pb²⁺ + SO₄²⁻ → PbSO₄↓',x=>ppt(t,'SO4','Pb',x));
+    rx(t,{Ba:1,SO4:1},Infinity,null,'baso4','A dense white precipitate that won\'t dissolve even in acid: barium sulphate. This is the test for sulphate, and the "barium meal" of X-rays.','Ba²⁺ + SO₄²⁻ → BaSO₄↓',x=>ppt(t,'SO4','Ba',x));
+    rx(t,{Hg:1,I:2},Infinity,null,'hgi2','A scarlet precipitate: mercury(II) iodide.','Hg²⁺ + 2I⁻ → HgI₂↓',x=>ppt(t,'X','HgI2',x));
+    if(gi(t,'H')<E){
+      rx(t,{Pb:1,Cr6:1},Infinity,null,'pbcro4','A vivid yellow precipitate: lead chromate, the "chrome yellow" of old paints and school buses.','Pb²⁺ + CrO₄²⁻ → PbCrO₄↓',x=>ppt(t,'X','PbCrO4',x));
+      rx(t,{Ag:2,Cr6:1},Infinity,null,'agcro4','A brick-red precipitate: silver chromate.','2Ag⁺ + CrO₄²⁻ → Ag₂CrO₄↓',x=>ppt(t,'X','Ag2CrO4',x));
+      rx(t,{Ba:1,Cr6:1},Infinity,null,'bacro4','A pale yellow precipitate: barium chromate.','Ba²⁺ + CrO₄²⁻ → BaCrO₄↓',x=>ppt(t,'X','BaCrO4',x));
+    }
+    for(const s of t.s){
+      if(s.k==='X'&&s.x==='AgCl'){let x=Math.min(s.a,gi(t,'NH3')/2); if(x>E){s.a-=x;add(t,'NH3',-2*x);add(t,'AgNH3',x);add(t,'Cl',x);fire(t,'agclnh3','The silver chloride dissolves in the ammonia.','AgCl + 2NH₃ → [Ag(NH₃)₂]⁺ + Cl⁻')}
+        x=Math.min(s.a,gi(t,'S2O3')/2); if(x>E){s.a-=x;add(t,'S2O3',-2*x);add(t,'AgS2O3',x);add(t,'Cl',x);fire(t,'fixer','The silver chloride dissolves in the "hypo", exactly as a photographic fixer clears a film.','AgCl + 2S₂O₃²⁻ → [Ag(S₂O₃)₂]³⁻ + Cl⁻')}}
+      if(s.k==='X'&&s.x==='HgI2'){const x=Math.min(s.a,gi(t,'I')/2); if(x>E){s.a-=x;add(t,'I',-2*x);add(t,'HgI4',x);fire(t,'hgi4','In excess iodide the scarlet precipitate dissolves completely. Made alkaline, this solution is Nessler\'s reagent.','HgI₂ + 2I⁻ → [HgI₄]²⁻')}}
+      if(s.k==='X'&&s.x==='I2s'){const x=Math.min(s.a,gi(t,'I')); if(x>E){s.a-=x;add(t,'I2',x);fire(t,'i2i','The iodine dissolves in the iodide solution, giving a deep brown liquid.','I₂ + I⁻ → I₃⁻')}}
+      if(s.k==='OH'&&['Zn','Al','Pb','Cr3'].includes(s.m)){const x=Math.min(s.a,gi(t,'OH')/2); if(x>E){s.a-=x;add(t,'OH',-2*x);add(t,s.m+'O2',x);fire(t,'amph'+s.m,`In excess alkali the precipitate dissolves again: ${MN[s.m]} hydroxide is amphoteric.`,`${MF[s.m]}(OH)${SUB[Z[s.m]]} + OH⁻ → soluble ${s.m==='Al'?'aluminate':s.m==='Zn'?'zincate':s.m==='Pb'?'plumbite':'chromite'}`)}}
+    }
+    for(const m of ['Zn','Al','Pb','Cr3']) rx(t,{[m+'O2']:1,H:2},Infinity,{[m]:1});
+    if(gi(t,'H')>E){
+      rx(t,{MnO4:1,Fe2:5},Infinity,{Mn:1,Fe3:5},'mnfe','The purple vanishes the moment it goes in: permanganate oxidises iron(II). Chemists titrated with exactly this.','MnO₄⁻ + 5Fe²⁺ + 8H⁺ → Mn²⁺ + 5Fe³⁺ + 4H₂O');
+      rx(t,{MnO4:1,HSO3:2.5},Infinity,{Mn:1,SO4:2.5},'mnso3','The purple colour is bleached at once.','2MnO₄⁻ + 5HSO₃⁻ + H⁺ → 2Mn²⁺ + 5SO₄²⁻ + 3H₂O');
+      rx(t,{MnO4:1,S2O3:1},Infinity,{Mn:1},'mnthio','The purple colour is bleached.','MnO₄⁻ + S₂O₃²⁻ + H⁺ → Mn²⁺ + SO₄²⁻ + …');
+      rx(t,{MnO4:1,I:5},Infinity,{Mn:1,I2:2.5},'mni','The purple turns brown as permanganate frees iodine.','2MnO₄⁻ + 10I⁻ + 16H⁺ → 2Mn²⁺ + 5I₂ + 8H₂O');
+      rx(t,{Cr6:1,Fe2:3},Infinity,{Cr3:1,Fe3:3},'crfe','Orange turns green: dichromate is reduced to chromium(III).','Cr₂O₇²⁻ + 6Fe²⁺ + 14H⁺ → 2Cr³⁺ + 6Fe³⁺ + 7H₂O');
+      rx(t,{Cr6:1,HSO3:1.5},Infinity,{Cr3:1,SO4:1.5},'crso3','Orange turns green: dichromate is reduced to chromium(III).','Cr₂O₇²⁻ + 3HSO₃⁻ + 5H⁺ → 2Cr³⁺ + 3SO₄²⁻ + 4H₂O');
+      rx(t,{Cr6:1,I:3},Infinity,{Cr3:1,I2:1.5},'cri','The orange darkens to brown as iodine is set free.','Cr₂O₇²⁻ + 6I⁻ + 14H⁺ → 2Cr³⁺ + 3I₂ + 7H₂O');
+      rx(t,{Cr6:1,S2O3:1},Infinity,{Cr3:1},'crthio','Orange turns green.','dichromate + thiosulphate → Cr³⁺');
+      rx(t,{Cr6:1,H2O2:2},Infinity,{CrO5:1},'cro5','A fleeting, intense blue (chromium peroxide) that soon turns green with fizzing.','Cr₂O₇²⁻ + 4H₂O₂ + 2H⁺ → 2CrO₅ + 5H₂O');
+    } else {
+      rx(t,{MnO4:1,Fe2:3},Infinity,{Fe3:3},'mn2o','The purple disappears and a brown precipitate of manganese dioxide forms.','MnO₄⁻ + 3Fe²⁺ + … → MnO₂↓ + 3Fe³⁺',x=>ppt(t,'X','MnO2',x));
+      rx(t,{MnO4:1,HSO3:1.5},Infinity,{SO4:1.5},'mn2o','The purple disappears and a brown precipitate of manganese dioxide forms.','2MnO₄⁻ + 3HSO₃⁻ → 2MnO₂↓ + 3SO₄²⁻ + …',x=>ppt(t,'X','MnO2',x));
+      rx(t,{MnO4:1,S2O3:.5},Infinity,null,'mn2o','The purple disappears and a brown precipitate of manganese dioxide forms.','permanganate + thiosulphate → MnO₂↓',x=>ppt(t,'X','MnO2',x));
+      rx(t,{MnO4:1,I:3},Infinity,{I2:1.5},'mn2oi','A brown precipitate of manganese dioxide forms and iodine colours the liquid.','2MnO₄⁻ + 6I⁻ + 4H₂O → 2MnO₂↓ + 3I₂ + 8OH⁻',x=>ppt(t,'X','MnO2',x));
+    }
+    if(gi(t,'Starch')>E&&gi(t,'I2')>E&&t.T<70) fire(t,'starch','The liquid turns deep blue-black: starch and iodine. With thiosulphate present, this is the iodine clock, which waits and then snaps.','I₃⁻ + starch → blue-black complex');
+    rx(t,{H2O2:1,Fe2:2},Infinity,{Fe3:2},'h2o2fe','Pale green turns yellow-brown as the peroxide oxidises the iron(II).','H₂O₂ + 2Fe²⁺ + 2H⁺ → 2Fe³⁺ + 2H₂O');
   }
   const kT=1+Math.max(0,T-20)/12;
   rx(t,{H:1,HCO3:1},1.2,null,'fz','Brisk fizzing: carbon dioxide.','HCO₃⁻ + H⁺ → H₂O + CO₂↑',x=>emit(t,'CO2',x));
@@ -408,6 +538,41 @@ function wet(t){
   rx(t,{Fe3:1,HSO3:.5},.3,{Fe2:1,SO4:.5,H:1.5},'fe3so3','The yellow-brown colour of iron(III) fades.','2Fe³⁺ + HSO₃⁻ + H₂O → 2Fe²⁺ + SO₄²⁻ + 3H⁺');
   rx(t,{Fe2:1,Tan:1},.03,{FeTan:1},'fe2tan','The liquid slowly darkens to blue-black as the air oxidises the iron: iron gall ink.','4Fe²⁺ + O₂ + tannic acid → iron(III) tannate');
   rx(t,{CO2aq:1},.05,null); rx(t,{H2Saq:1},.08,null,null,null,null,()=>{t.gas.H2S=NOW});
+  if(gi(t,'H')>E){
+    rx(t,{MnO4:1,H2O2:2.5},.6,{Mn:1},'mnh2o2','The purple fades with brisk fizzing: oxygen.','2MnO₄⁻ + 5H₂O₂ + 6H⁺ → 2Mn²⁺ + 5O₂↑ + 8H₂O',x=>emit(t,'O2',x));
+    for(const r of ['Tan','HA','Glu','Suc','EtOH','Gly','Starch','Log']) rx(t,{MnO4:1,[r]:1},.03*kT,{Mn:1},'mnorg','The purple slowly fades as the permanganate oxidises the organic matter.','MnO₄⁻ + organic matter + H⁺ → Mn²⁺ + CO₂ + H₂O');
+    if(gi(t,'cCl')>E) rx(t,{MnO4:1,Cl:5},.5,{Mn:1},'cl2','Yellow-green chlorine gas comes off, with a choking, swimming-pool smell.','2MnO₄⁻ + 10Cl⁻ + 16H⁺ → 2Mn²⁺ + 5Cl₂↑ + 8H₂O',x=>{t.fume={c:'#c8e05a',u:NOW+4};t.gas.Cl2=NOW});
+    rx(t,{Cr6:1,EtOH:1},.08*kT,{Cr3:1},'breath','The orange slowly turns green as the alcohol is oxidised: the principle of the old breathalyser tubes.','Cr₂O₇²⁻ + 3C₂H₅OH + 8H⁺ → 2Cr³⁺ + 3CH₃CHO + 7H₂O');
+    for(const r of ['Glu','Suc','Tan','Gly']) rx(t,{Cr6:1,[r]:1},.01*kT,{Cr3:1},'crorg','The orange slowly turns green.','dichromate + organic matter → Cr³⁺');
+    rx(t,{H2O2:1,I:2,H:2},.025*kT,{I2:1});
+  }
+  rx(t,{H2O2:1,I:2,HA:2},.02*kT,{I2:1});
+  rx(t,{CrO5:1},.3,{Cr3:1},'cro5g','The blue fades to green with fizzing oxygen.','4CrO₅ + 12H⁺ → 4Cr³⁺ + 7O₂↑ + 6H₂O',x=>emit(t,'O2',x));
+  if(gi(t,'H')<E){
+    rx(t,{MnO4:1,H2O2:1.5},.6,null,'mnh2o2n','Fizzing oxygen, and the purple turns into a brown cloud of manganese dioxide.','2MnO₄⁻ + 3H₂O₂ → 2MnO₂↓ + 3O₂↑ + 2OH⁻ + 2H₂O',x=>{ppt(t,'X','MnO2',x);emit(t,'O2',x)});
+    rx(t,{MnO4:1,Mn:1.5},.05,null,'guyard','A brown precipitate of manganese dioxide slowly forms.','2MnO₄⁻ + 3Mn²⁺ + 2H₂O → 5MnO₂↓ + 4H⁺',x=>ppt(t,'X','MnO2',2.5*x));
+    if(gi(t,'OH')>E) for(const r of ['Glu','Suc']){
+      rx(t,{MnO4:1,[r]:.2},.05*kT,{MnO4g:1},'cham','Chemical chameleon: the purple shifts to violet, then blue, then green.','MnO₄⁻ (purple) + e⁻ → MnO₄²⁻ (green)');
+      rx(t,{MnO4g:1,[r]:.2},.025*kT,null,'cham2','Finally the green turns orange-brown as manganese dioxide forms.','MnO₄²⁻ (green) → MnO₂ (brown)',x=>ppt(t,'X','MnO2',x));
+    }
+  }
+  if(T>80) for(const s of t.s) if(s.k==='X'&&s.x==='PbI2'){const x=Math.min(s.a,lim(.15)); if(x>E){s.a-=x;add(t,'PbI2aq',x);fire(t,'pbhot','The yellow lead iodide dissolves in the hot water.','PbI₂ (solid) ⇌ Pb²⁺ + 2I⁻ (hot)')}}
+  if(T<55) rx(t,{PbI2aq:1},.08,null,'rain','As it cools, glittering golden flakes drift down through the liquid. This is "golden rain", one of the loveliest sights in chemistry.','Pb²⁺ + 2I⁻ → PbI₂ (crystals)',x=>{const s=addSol(t,{k:'X',x:'PbI2',a:x,fresh:1,st:.06}); s.gl=1});
+  rx(t,{AgNH3:2,Glu:1},T>45?.12:.01,null,'mirror','A brilliant silver mirror coats the inside of the tube! This is Tollens\' test for sugars, and how mirrors were silvered in the 1800s.','2[Ag(NH₃)₂]⁺ + RCHO + 3OH⁻ → 2Ag (mirror) + RCOO⁻ + 4NH₃ + 2H₂O',x=>{t.mirror+=x;add(t,'NH3',4*x)});
+  if(gi(t,'cS')>E){
+    for(const r of ['Suc','Glu','Starch']) rx(t,{cS:.3,[r]:1},.25,null,'snake','The sugar blackens and swells, and a steaming black column of carbon climbs out of the tube, smelling of burnt caramel and sulphur dioxide.','C₁₂H₂₂O₁₁ → 12C + 11H₂O (the acid tears the water out)',x=>{let q=t.s.find(o=>o.x==='Csnake'); if(!q) q=addSol(t,{k:'X',x:'Csnake',a:x,h:0}); else q.a+=x; q.h=(q.h||0)+x*150; warm(t,6*x); t.fume={c:'#f0f0f0',u:NOW+3}; emit(t,'SO2',x*.3,true)});
+    rx(t,{Cl:1,H:1},.3,null,'hclgas','Steamy, choking fumes of hydrogen chloride come off.','NaCl + H₂SO₄ → NaHSO₄ + HCl↑',x=>{emit(t,'HCl',x,true);t.fume={c:'#f4f4f4',u:NOW+2}});
+  }
+  if(gi(t,'H2O2')>E){
+    if(gi(t,'Lum')>E&&phOf(t)>8.5){const cat=gi(t,'Fe3')+gi(t,'Cu')+gi(t,'Co')+gi(t,'CuNH3')+t.s.filter(q=>(q.k==='OH'&&['Fe3','Cu','Co'].includes(q.m))||(q.k==='FC'&&q.m==='Fe3')).reduce((a,q)=>a+q.a,0);
+      rx(t,{Lum:1,H2O2:.5},cat>E?.03:.003,null,'lumin','A ghostly blue glow: chemiluminescence. Switch the lights off to see it properly.','luminol + H₂O₂ + OH⁻ (catalyst) → excited 3-aminophthalate → light',x=>{t.lum=Math.min(1,t.lum+x*(cat>E?26:30))})}
+    let cat=.002+gi(t,'Fe3')*.15+gi(t,'Cu')*.03+gi(t,'CuNH3')*.05;
+    if(gi(t,'H')<E&&gi(t,'HA')<E) cat+=gi(t,'I')*.5;
+    for(const q of t.s){ if(q.k==='X'&&(q.x==='MnO2'||q.x==='MnOOH')) cat+=1.4*Math.min(1,q.a); if(q.k==='MET'&&q.m==='Ag') cat+=.2; if(q.k==='OH'&&q.m==='Fe3') cat+=.1; }
+    if(gi(t,'OH')>E) cat*=1.5;
+    const soap=gi(t,'Soap')>E, big=cat>.05;
+    rx(t,{H2O2:1},cat,null,big?(soap?'tooth':'o2'):null,big?(soap?'Elephant\'s toothpaste! A thick, steaming column of oxygen-filled foam surges out of the tube.':'Rapid fizzing: oxygen. A glowing splint held at the mouth would burst into flame.'):null,'2H₂O₂ → 2H₂O + O₂↑ (catalysed)',x=>{emit(t,'O2',x*.6);warm(t,2.5*x);if(soap) t.foam=Math.min(8,t.foam+x*5)});
+  }
   if(T>60){
     rx(t,{NH3:1},.15,null,'nh3hot','Pungent ammonia gas comes off the hot liquid. Moist red litmus held at the mouth would turn blue.','NH₃(aq) → NH₃↑',x=>emit(t,'NH3',x,true));
     rx(t,{NH4:1,CO3:1},.1,{HCO3:1},'nh3hot','Pungent ammonia gas comes off the hot liquid.','NH₄⁺ + CO₃²⁻ → NH₃↑ + HCO₃⁻',x=>emit(t,'NH3',x,true));
@@ -415,17 +580,30 @@ function wet(t){
   for(const s of t.s.slice()){
     if(s.a<E) continue;
     const ac=gi(t,'H')>E?'H':gi(t,'HA')>E?'HA':null, strong=ac==='H';
+    if(s.k==='MET'&&(s.m==='Na'||s.m==='K')){const x=Math.min(s.a,lim(.5)); if(x>E){s.a-=x;add(t,s.m,x);add(t,'OH',x);emit(t,'H2',x);warm(t,5*x);t.ballU=NOW+.4;t.ballK=s.m==='K'; if(s.m==='K'){t.flameU=NOW+.4;t.flameC='#c58bff'}
+      fire(t,'alk'+s.m,s.m==='Na'?'The sodium fizzes furiously, melts into a shiny silver ball and skates hissing over the surface: hydrogen and sodium hydroxide form.':'The potassium bursts into a lilac flame as it races across the water, then finishes with a pop.',`2${s.m} + 2H₂O → 2${s.m}OH + H₂↑`)} continue}
+    if(s.k==='X'&&s.x==='CaC2'){const x=Math.min(s.a,lim(.25)); if(x>E){s.a-=x;add(t,'Ca',x);add(t,'OH',2*x);emit(t,'C2H2',x); if(HOT===tubes.indexOf(t)){t.flameU=NOW+.5;t.flameC='#ffb030';t.fume={c:'#222',u:NOW+2}}
+      fire(t,'cac2','Vigorous bubbling of acetylene gas with a garlicky smell. Carbide lamps in mines and on old bicycles worked this way: lit, it burns with a bright, sooty flame.','CaC₂ + 2H₂O → Ca(OH)₂ + C₂H₂↑')} continue}
+    if(s.k==='X'&&s.x==='I2s'){const x=Math.min(s.a,lim(gi(t,'EtOH')>E?.3:.01)); if(x>E){s.a-=x;add(t,'I2',x); if(gi(t,'EtOH')>E) fire(t,'tinct','The iodine dissolves in the alcohol, giving a dark brown "tincture of iodine".','I₂ (solid) → I₂ (in alcohol)')}}
+    if(s.k==='MET'&&s.m==='Al'){
+      let x=Math.min(s.a,gi(t,'OH'),lim(.15)); if(x>E){s.a-=x;add(t,'OH',-x);add(t,'AlO2',x);emit(t,'H2',x);warm(t,4*x);fire(t,'aloh','The aluminum fizzes vigorously in the alkali and the tube gets hot: hydrogen.','2Al + 2OH⁻ + 6H₂O → 2[Al(OH)₄]⁻ + 3H₂↑')}
+      x=gi(t,'Cl')>E?Math.min(s.a,gi(t,'H')/3,lim(.1)):0; if(x>E){s.a-=x;add(t,'H',-3*x);add(t,'Al',x);emit(t,'H2',x);warm(t,3*x);fire(t,'alh','After a pause the aluminum starts fizzing hard, once the chloride breaks through its protective oxide skin.','2Al + 6H⁺ → 2Al³⁺ + 3H₂↑')}
+    }
+    if(s.k==='MET'&&s.m==='Fe'&&gi(t,'cN')>E) fire(t,'passive','Nothing happens: concentrated nitric acid makes iron "passive" by coating it with oxide.','');
+    if(s.k==='MET'&&(s.m==='Cu'||s.m==='Ag')&&gi(t,'NO3')>E&&gi(t,'H')>E){const conc=gi(t,'cN')>E, x=Math.min(s.a,gi(t,'H')/4,lim(conc?.3:.03)); if(x>E){s.a-=x;add(t,'H',-4*x);add(t,'NO3',-.67*x);add(t,MI[s.m],x);emit(t,'NO2',x*.5,true);t.fume={c:conc?'#a5501f':'#c89070',u:NOW+2.5};
+      fire(t,'nitric'+s.m,conc?`Choking brown fumes of nitrogen dioxide pour out and the ${METN[s.m]} dissolves${s.m==='Cu'?'; the liquid turns green, then blue':''}.`:`Slow bubbles of colourless nitric oxide turn brown at the mouth as they meet the air; the ${METN[s.m]} slowly dissolves.`,s.m==='Cu'?(conc?'Cu + 4HNO₃ → Cu(NO₃)₂ + 2NO₂↑ + 2H₂O':'3Cu + 8HNO₃ → 3Cu(NO₃)₂ + 2NO↑ + 4H₂O'):'Ag + 2HNO₃ → AgNO₃ + NO₂↑ + H₂O')}}
+    if(s.k==='MET'&&s.m==='Cu'&&gi(t,'cS')>E&&T>100){const x=Math.min(s.a,lim(.1)); if(x>E){s.a-=x;add(t,'Cu',x);emit(t,'SO2',x,true);t.fume={c:'#eee',u:NOW+2};fire(t,'cuh2so4','The copper dissolves in the hot concentrated acid, giving off choking sulphur dioxide.','Cu + 2H₂SO₄ → CuSO₄ + SO₂↑ + 2H₂O')}}
     if(ac){
       if(s.k==='CO3'||(s.k==='X'&&s.x==='CaCO3')){const m=s.k==='CO3'?s.m:'Ca'; const x=Math.min(s.a,gi(t,ac)/2,lim(strong?.8:.3)); if(x>E){s.a-=x;add(t,ac,-2*x);add(t,m,x);emit(t,'CO2',x);fire(t,'dco3','It fizzes and the solid dissolves, giving carbon dioxide.',`${MF[m]}CO₃ + 2H⁺ → ${ION[m]} + H₂O + CO₂↑`)}}
       else if(s.k==='OH'||s.k==='SI'||s.k==='GARD'||(s.k==='X'&&s.x==='MgO')){const m=s.m||'Mg', z=Z[m]||2; const x=Math.min(s.a,gi(t,ac)/z,lim(strong?3:.4)); if(x>E){s.a-=x;add(t,ac,-z*x);add(t,m,x);if(s.k==='SI'||s.k==='GARD')t.gel+=x*.5;fire(t,'doh','The precipitate dissolves in the acid.',`${MF[m]}(OH)${SUB[z]} + ${z}H⁺ → ${ION[m]} + ${z}H₂O`)}}
       else if((s.k==='X'&&s.x==='FeS')||(s.k==='S2-'&&strong&&['Zn','Fe2','Mn','Mg'].includes(s.m))){const m=s.k==='X'?'Fe2':s.m; const x=Math.min(s.a,gi(t,ac)/2,lim(strong?.3:.04)); if(x>E){s.a-=x;add(t,ac,-2*x);add(t,m,x);emit(t,'H2S',x);fire(t,'h2s','Bubbles of a gas that smells of rotten eggs: hydrogen sulphide.',`${MF[m]}S + 2H⁺ → ${ION[m]} + H₂S↑`)}}
-      else if(s.k==='MET'){const r={Mg:[.35,.12],Zn:[.08,.015],Fe:[.03,.004],Ni:[.004,0],Cu:[0,0]}[s.m][strong?0:1]; const x=Math.min(s.a,gi(t,ac)/2,lim(r*Math.min(1,s.a+.3))); if(x>E){s.a-=x;add(t,ac,-2*x);add(t,MI[s.m],x);emit(t,'H2',x);if(s.m==='Mg')warm(t,3*x);
+      else if(s.k==='MET'){const r=(MR[s.m]||[0,0])[strong?0:1]*(s.m==='Fe'&&gi(t,'cN')>E?0:1); const x=Math.min(s.a,gi(t,ac)/2,lim(r*Math.min(1,s.a+.3))); if(x>E){s.a-=x;add(t,ac,-2*x);add(t,MI[s.m],x);emit(t,'H2',x);if(s.m==='Mg')warm(t,3*x);
         fire(t,'h2'+s.m,s.m==='Mg'?'Vigorous fizzing: hydrogen. The magnesium dissolves and the tube gets warm.':s.m==='Zn'?'Steady bubbles of hydrogen rise from the zinc.':'Slow bubbles of hydrogen from the iron; the liquid turns pale green.',`${s.m} + 2H⁺ → ${ION[MI[s.m]]} + H₂↑`)}}
     }
     if(s.k==='MET'){
-      for(const ion of ['Cu','Ni','Fe2','Zn']){const N={Cu:'Cu',Ni:'Ni',Fe2:'Fe',Zn:'Zn'}[ion]; if(ACT[s.m]>ACT[N]){const x=Math.min(s.a,gi(t,ion),lim(.05*Math.min(1,s.a+.2))); if(x>E){s.a-=x;add(t,ion,-x);add(t,MI[s.m],x);addSol(t,{k:'MET',m:N,a:x,dep:1});
-        fire(t,'dep'+ion,N==='Cu'?`A reddish-brown coat of copper forms on the ${METN[s.m]} and the blue colour fades.`:`${METN[N][0].toUpperCase()+METN[N].slice(1)} is deposited as a dark film on the ${METN[s.m]}.`,`${s.m} + ${ION[ion]} → ${ION[MI[s.m]]} + ${N}`)}}}
-      {const x=Math.min(s.a,gi(t,'Fe3')/2,lim(.06)); if(x>E){s.a-=x;add(t,'Fe3',-2*x);add(t,'Fe2',2*x);add(t,MI[s.m],x);fire(t,'fe3red',`The yellow-brown iron(III) colour fades to pale green as the ${METN[s.m]} reduces it.`,`${s.m} + 2Fe³⁺ → ${ION[MI[s.m]]} + 2Fe²⁺`)}}
+      for(const ion of ['Ag','Hg','Cu','Pb','Ni','Fe2','Zn']){const N={Ag:'Ag',Hg:'Hg',Cu:'Cu',Pb:'Pb',Ni:'Ni',Fe2:'Fe',Zn:'Zn'}[ion]; if(ACT[s.m]>ACT[N]&&s.m!=='Na'&&s.m!=='K'&&(s.m!=='Al'||gi(t,'Cl')>E)){const x=Math.min(s.a,gi(t,ion),lim(.05*Math.min(1,s.a+.2))); if(x>E){s.a-=x;add(t,ion,-x);add(t,MI[s.m],x);addSol(t,{k:'MET',m:N,a:x,dep:1});
+        fire(t,'dep'+ion,DEPM[N]?DEPM[N](s.m):N==='Cu'?`A reddish-brown coat of copper forms on the ${METN[s.m]} and the blue colour fades.`:`${METN[N][0].toUpperCase()+METN[N].slice(1)} is deposited as a dark film on the ${METN[s.m]}.`,`${s.m} + ${ION[ion]} → ${ION[MI[s.m]]} + ${N}`)}}}
+      if(ACT[s.m]>=0&&s.m!=='Na'&&s.m!=='K'){const x=Math.min(s.a,gi(t,'Fe3')/2,lim(.06)); if(x>E){s.a-=x;add(t,'Fe3',-2*x);add(t,'Fe2',2*x);add(t,MI[s.m],x);fire(t,'fe3red',`The yellow-brown iron(III) colour fades to pale green as the ${METN[s.m]} reduces it.`,`${s.m} + 2Fe³⁺ → ${ION[MI[s.m]]} + 2Fe²⁺`)}}
       if(s.m==='Mg'&&T>60&&!ac){const x=Math.min(s.a,lim(.012)); if(x>E){s.a-=x;add(t,'Mg',x);add(t,'OH',2*x);emit(t,'H2',x);fire(t,'mgw','Slow bubbles of hydrogen from the hot water; the water turns alkaline.','Mg + 2H₂O → Mg(OH)₂ + H₂↑')}}
     }
     if(((s.k==='CO3'&&['Ca','Mg','Sr'].includes(s.m))||(s.k==='X'&&s.x==='CaCO3'))&&gi(t,'CO2aq')>E){const m=s.m||'Ca'; const x=Math.min(s.a,gi(t,'CO2aq'),lim(.15)); if(x>E){s.a-=x;add(t,'CO2aq',-x);add(t,m,x);add(t,'HCO3',2*x);fire(t,'clear','The milkiness clears: extra carbon dioxide turns the chalk into soluble calcium bicarbonate.','CaCO₃ + CO₂ + H₂O → Ca²⁺ + 2HCO₃⁻')}}
@@ -453,16 +631,24 @@ const DRY={
   so2:{at:150,to:s=>({k:'X',x:'anhW',from:'na2co3'}),msg:'It gives off sulphur dioxide, with a sharp, choking smell.',gas:'SO2',fume:'#eeeeee'},
   none:{at:220,keep:1,msg:'No visible change at spirit-lamp temperature.'}
 };
+Object.assign(DRY,{
+  volcano:{at:180,to:()=>({k:'X',x:'Cr2O3'}),grow:5,spark:1,msg:'It flares and sparks like a miniature volcano, throwing up a fluffy heap of green chromium oxide many times its own volume.',eq:'(NH₄)₂Cr₂O₇ → Cr₂O₃ + N₂ + 4H₂O',fume:'#9aa08a'},
+  kmno4:{at:230,to:()=>({k:'X',x:'MnO2'}),msg:'It crackles and spits, giving off oxygen (a glowing splint would relight) and leaving a dark residue.',eq:'2KMnO₄ → K₂MnO₄ + MnO₂ + O₂↑',fume:'#cccccc',gas:'O2'},
+  agno3:{at:300,to:()=>({k:'MET',m:'Ag'}),msg:'It melts, then decomposes with brown fumes, leaving grey metallic silver.',eq:'2AgNO₃ → 2Ag + 2NO₂ + O₂',fume:'#a0522d'},
+  pbno3:{at:250,to:()=>({k:'X',x:'PbO'}),msg:'It crackles loudly (decrepitates), giving off brown nitrogen dioxide; yellow lead oxide remains.',eq:'2Pb(NO₃)₂ → 2PbO + 4NO₂ + O₂',fume:'#a0522d'},
+  hgsubl:{at:280,to:null,msg:'It sublimes into white, extremely poisonous fumes. In a real kitchen, this is where the story would end.',fume:'#ffffff',ring:1}
+});
 function dry(t){
   if(t.T<45) return;
   for(const s of t.s.slice()){
     if(s.k==='R'){const c=CH[s.c], d=DRY[c.dry||'none']; if(t.T>=d.at&&!s.done){
       fire(t,'dry'+c.id,`${c.n}: ${d.msg}`,d.eq||'');
-      if(d.fume) t.fume={c:d.fume,u:NOW+4}; if(d.ring) t.ring=1; if(d.gas) emit(t,d.gas,s.a);
-      if(d.keep) s.done=1; else {t.s.splice(t.s.indexOf(s),1); if(d.to) addSol(t,Object.assign(d.to(s),{a:s.a}));}
+      if(d.fume) t.fume={c:d.fume,u:NOW+4}; if(d.ring) t.ring=1; if(d.gas) emit(t,d.gas,s.a); if(d.spark) t.sparkU=NOW+5;
+      if(d.keep) s.done=1; else {t.s.splice(t.s.indexOf(s),1); if(d.to) addSol(t,Object.assign(d.to(s),{a:s.a*(d.grow||1)}));}
     }}
     else if(s.k==='X'&&s.x==='S'&&t.T>115){s.x='Smelt';fire(t,'smelt','The sulphur melts into an amber liquid; hotter, it turns dark red and thick.','S₈ (solid) → S₈ (liquid)')}
     else if(s.k==='X'&&s.x==='Smelt'&&t.T>250){const x=Math.min(s.a,DT*.12); s.a-=x; t.flameU=NOW+.4; t.flameC='#4f6dff'; t.fume={c:'#e8e8e8',u:NOW+2}; t.gas.SO2=NOW; if(t.link>=0) emit(t,'SO2',x,true); fire(t,'sburn','The sulphur catches fire at the mouth of the tube with a small blue flame and a choking smell.','S + O₂ → SO₂')}
+    else if(s.k==='X'&&s.x==='I2s'&&t.T>90){t.fume={c:'#9a5ad8',u:NOW+1.5};t.ring=1;t.ringC='#4a3a6a';fire(t,'i2sub','Beautiful violet vapour fills the tube, and dark crystals grow again near the cool mouth: iodine sublimes.','I₂ (solid) → I₂ (violet gas)')}
     else if(s.k==='X'&&s.x==='C'&&t.T>340) fire(t,'cglow','The charcoal glows dull red.','');
     else if(s.k==='X'&&s.x==='CaCO3'&&t.T>300) fire(t,'caco3h','No change: chalk needs about 800 °C to turn into quicklime.','');
   }
@@ -484,7 +670,7 @@ function toResidue(t){
 }
 function wetUp(t){
   for(const s of t.s.slice()){
-    if(s.k==='R'){t.s.splice(t.s.indexOf(s),1); dissolve(t,CH[s.c],s.a)}
+    if(s.k==='R'){if(s.c==='kmno4'&&t.kfire) continue; t.s.splice(t.s.indexOf(s),1); dissolve(t,CH[s.c],s.a)}
     else if(s.k==='RES'){t.s.splice(t.s.indexOf(s),1); for(const k in s.ions) add(t,k,s.ions[k])}
     else if(s.k==='X'&&s.x==='CuSO4anh'){t.s.splice(t.s.indexOf(s),1); add(t,'Cu',s.a); add(t,'SO4',s.a); warm(t,8*s.a); fire(t,'cuanh','The white powder turns blue again and the tube gets hot.','CuSO₄ + 5H₂O → CuSO₄·5H₂O + heat')}
     else if(s.k==='X'&&s.x==='CoAnh'){t.s.splice(t.s.indexOf(s),1); add(t,'Co',s.a); add(t,'Cl',2*s.a); fire(t,'coanh','The blue crystals dissolve into a pink solution.','CoCl₂ + 6H₂O → [Co(H₂O)₆]²⁺ + 2Cl⁻')}
@@ -511,9 +697,9 @@ function dissolve(t,c,a){
 
 function phOf(t){
   const v=Math.max(t.v,.5)/5, c=k=>gi(t,k)/v;
-  if(c('H')>.01) return clamp(1-Math.log10(c('H')),.8,2.6);
+  if(c('H')>.01) return clamp(1-Math.log10(c('H')),0,2.6);
   if(c('CuNH3')+c('NiNH3')+c('ZnNH3')>.01&&c('OH')<=.01) return 10.4;
-  if(c('OH')>.01) return clamp(13+Math.log10(c('OH')),11.6,13);
+  if(c('OH')>.01) return clamp(13+Math.log10(c('OH')),11.6,14);
   if(c('SiO3')>.01) return 11.6; if(c('CO3')>.01) return 11.2; if(c('NH3')>.01) return 11;
   if(c('B')>.01) return 9.2; if(c('HCO3')>.01) return 8.3;
   if(c('HA')>.01) return 2.9; if(c('HSO3')>.01) return 4.3; if(c('Tan')>.01) return 4; if(c('BGly')>.01) return 5; if(c('CO2aq')>.01) return 5.6; if(c('H2Saq')>.01) return 5;
@@ -530,13 +716,16 @@ function liquid(t){
     if(k==='Cu'&&gi(t,'Cl')>=3*gi(t,'Cu')){col='#35b09a';wd='green-blue'}
     if(k==='Co'&&t.T>65&&gi(t,'Cl')>=2*gi(t,'Co')){col='#3a4fc6';wd='blue'}
     if(k==='Log'){[col,wd]=pH<4.6?['#e09a1c','orange-yellow']:pH<7.6?['#b3261e','red']:['#6a1e7c','violet']}
+    if(k==='Cr6'){[col,wd]=pH<6.5?['#e8740f','orange']:['#e8c400','yellow']}
+    if(k==='Co'&&gi(t,'Cl')>=8*gi(t,'Co')){col='#3a4fc6';wd='blue'}
     ac(col,sp[1]*gi(t,k)/v,wd)}
   if(t.ind&&pH>=8.6) ac('#e01f88',3*Math.min(1,(pH-8.4)/1.4),pH>9.6?'magenta':'pink');
+  if(gi(t,'Starch')>E&&gi(t,'I2')>E&&t.T<70) ac('#141a52',9*gi(t,'I2')/v,'blue-black');
   const al=Math.min(.93,1-Math.exp(-.75*A));
   return {col:A>0?`rgb(${r/A|0},${g/A|0},${b/A|0})`:'rgb(205,228,242)',al:Math.max(al,.22),word:A>.05?word:'colourless',pH};
 }
 function solCol(s){
-  switch(s.k){case 'R':return CH[s.c].pc; case 'OH':return s.m==='Co'&&s.age>4?'#e8a0b4':OHC[s.m]; case 'CO3':return CO3C[s.m]; case 'SI':return SIC[s.m]; case 'FC':return FCC[s.m]; case 'S2-':return S2C[s.m]; case 'SO4':return '#f4f4f4'; case 'MET':return METC[s.m]; case 'GARD':return GC[s.m]; case 'X':return XC[s.x]; case 'RES':return resCol(s);}
+  switch(s.k){case 'R':return CH[s.c].pc; case 'OH':return s.m==='Co'&&s.age>4?'#e8a0b4':OHC[s.m]; case 'CO3':return CO3C[s.m]; case 'SI':return SIC[s.m]; case 'FC':return FCC[s.m]; case 'S2-':return S2C[s.m]; case 'SO4':return '#f4f4f4'; case 'MET':return METC[s.m]; case 'GARD':return GC[s.m]; case 'X':return s.x==='AgCl'&&s.age>8?'#8a7f96':XC[s.x]; case 'RES':return resCol(s);}
   return '#ddd';
 }
 function resCol(s){let A=0,r=0,g=0,b=0; for(const k in s.ions){const sp=SPC[k]; if(!sp)continue; const w=sp[1]*s.ions[k]; const [R,G,B]=hx(sp[0]); r+=R*w;g+=G*w;b+=B*w;A+=w} return A>.05?`rgb(${r/A|0},${g/A|0},${b/A|0})`:'#f1efe8'}
@@ -563,9 +752,26 @@ function step(t,i){
   if(hot&&w&&t.T>=99.5){t.v=Math.max(0,t.v-.22*DT); t.fume={c:'#ffffff',u:NOW+.6}; fire(t,'boil','The liquid boils and steam rises from the tube.',''); if(t.v<=.05) toResidue(t)}
   t.s=t.s.filter(s=>s.a>E);
   t.fz*=Math.exp(-1.2*DT); t.bub*=Math.exp(-1.5*DT);
+  if(t.v>.05&&(gi(t,'cS')||gi(t,'cN')||gi(t,'cCl'))&&gi(t,'H')/(t.v/5)<8){delete t.d.cS;delete t.d.cN;delete t.d.cCl}
+  if(gi(t,'cCl')>E){t.fume={c:'#f4f4f4',u:NOW+.8}; t.gas.HCl=NOW; if(t.link>=0) emit(t,'HCl',.03*DT,true);
+    const j=tubes.findIndex(u=>u!==t&&gi(u,'NH3')>E); if(j>=0){t.fume={c:'#ffffff',u:NOW+2}; tubes[j].fume={c:'#ffffff',u:NOW+2}; fire(t,'smoke',`Dense white smoke appears where the hydrogen chloride fumes meet ammonia from tube ${j+1}: solid ammonium chloride forms in mid-air.`,'NH₃ + HCl → NH₄Cl (white smoke)')}}
+  if(t.kfire&&NOW>=t.kfire){t.kfire=0; const k=t.s.find(q=>q.k==='R'&&q.c==='kmno4'); if(k){t.s.splice(t.s.indexOf(k),1); addSol(t,{k:'X',x:'MnO2',a:k.a})} delete t.d.Gly; t.v=0; t.flameU=NOW+4; t.bigU=NOW+4; t.flameC='#e070ff'; t.fume={c:'#888',u:NOW+6}; t.sparkU=NOW+3; warm(t,60);
+    fire(t,'kfire','After a few silent seconds it starts to smoke… then bursts into a fierce lilac-pink flame! Permanganate oxidises glycerine so quickly that the mixture sets itself alight.','14KMnO₄ + 4C₃H₅(OH)₃ → 7K₂CO₃ + 7Mn₂O₃ + 5CO₂ + 16H₂O')}
+  else if(t.kfire&&NOW>=t.kfire-1.5) t.fume={c:'#bbbbbb',u:NOW+.5};
+  t.foam*=Math.exp(-.04*DT); t.lum*=Math.exp(-1.2*DT);
 }
 function stepNow(t){const d=DT; DT=0; step(t,tubes.indexOf(t)); DT=d; dirtyInsp=true}
 
+/* ---------- safety gear ---------- */
+function need(...l){return [...new Set(l.flat())]}
+function ppeNames(l){return l.length?PPE.filter(([k])=>l.includes(k)).map(p=>p[1]).join(', '):'nothing special'}
+function heatNeed(t){return need(['G'],t.ppe,t.s.some(q=>(q.k==='R'&&HEATH.includes(q.c))||q.x==='S'||q.x==='Smelt'||q.x==='I2s')?['H']:[])}
+function ppeOK(req,what){const miss=req.filter(k=>!worn.has(k)); if(!miss.length) return true;
+  toast(`Safety first: put on ${ppeNames(miss).toLowerCase()} to ${what}.`);
+  for(const b of document.querySelectorAll('#ppe button')) if(miss.includes(b.dataset.p)){b.classList.remove('need'); void b.offsetWidth; b.classList.add('need')}
+  return false}
+function savePPE(){try{localStorage.setItem('chem7-ppe',JSON.stringify([...worn]))}catch(e){}}
+function renderPPE(){$('#ppe').innerHTML='<b>The operator is wearing:</b>'+PPE.map(([k,n])=>`<button data-p="${k}" aria-pressed="${worn.has(k)}">${PIC[k]}${n}</button>`).join('')+'<button data-p="all" class="off">Take everything off</button>'}
 /* ---------- actions ---------- */
 function snap(){undoS.push(JSON.stringify({tubes,HOT})); if(undoS.length>40) undoS.shift()}
 function toast(msg,sw){const el=$('#toast'); el.innerHTML=(sw?`<i style="background:${sw}"></i>`:'')+'<span></span>'; el.lastChild.textContent=msg; el.classList.add('on'); clearTimeout(toast.h); toast.h=setTimeout(()=>el.classList.remove('on'),4200)}
@@ -573,10 +779,16 @@ const tn=i=>'Tube '+(i+1);
 function addChem(c){
   if(c.k==='paper') return paper(c);
   const t=tubes[sel];
+  if(!ppeOK(need(c.ppe,t.ppe),'handle '+c.n.toLowerCase())) return;
   if(c.k==='liq'){
     const vol=c.liq.v*amt;
     if(t.v+vol>20.01) return toast(`${tn(sel)} is full. Pour some out or rinse it.`);
-    snap(); t.v+=vol; for(const k in c.liq.ions) add(t,k,c.liq.ions[k]*amt);
+    snap();
+    const wasDry=t.v<.05, hadCS=gi(t,'cS')>E;
+    t.v+=vol; for(const k in c.liq.ions) add(t,k,c.liq.ions[k]*amt);
+    if(c.liq.dh) warm(t,c.liq.dh*amt);
+    if(c.id==='glyc'&&wasDry&&t.s.some(q=>q.k==='R'&&q.c==='kmno4')&&!t.kfire) t.kfire=NOW+3+Math.random()*3;
+    if(hadCS&&!c.liq.ions.cS&&!c.liq.ions.cN&&!c.liq.ions.cCl&&!c.liq.ions.Gly){warm(t,14);t.fume={c:'#ffffff',u:NOW+3};t.bub=1;fire(t,'spit','The water hits the concentrated acid, boils instantly and spits out of the tube! Always add acid to water, never water to acid.','')}
     wetUp(t);
   } else {
     snap();
@@ -585,21 +797,24 @@ function addChem(c){
     else if(c.k==='ind') t.ind=1;
     else addSol(t,{k:'R',c:c.id,a:amt});
   }
+  t.ppe=need(t.ppe,c.ppe);
   const h=t.hist; const lab=c.n; if(h.length&&h[h.length-1][0]===lab) h[h.length-1][1]++; else h.push([lab,1]);
   stepNow(t);
 }
-function setMode(m){mode=mode===m?null:m; hint(); for(const b of document.querySelectorAll('#tools button')) b.setAttribute('aria-pressed',b.dataset.act===mode||(b.dataset.act==='heat'&&HOT===sel)?'true':'false')}
+function setMode(m){mode=mode===m?null:m; hint(); for(const b of document.querySelectorAll('#tools button')) b.setAttribute('aria-pressed',b.dataset.act===mode||(b.dataset.act==='heat'&&HOT===sel)||(b.dataset.act==='dark'&&DARK)?'true':'false')}
 function hint(){const h=$('#hint'); const M={pour:'pour tube '+(sel+1)+' into',filter:'filter tube '+(sel+1)+' into',link:'run a delivery tube from tube '+(sel+1)+' to'};
   h.innerHTML=mode?`<b>Click the tube to ${M[mode]}</b>, or click the button again to cancel.`:`Selected: <b>${tn(sel)}</b>. Keys 1–6 choose a tube; W adds water; H heats.`}
 function act(a){
   const t=tubes[sel];
-  if(a==='heat'){snap(); if(HOT===sel){HOT=-1; log(sel+1,'Taken off the lamp to cool.','')} else {HOT=sel; log(sel+1,'Placed over the spirit lamp.','')} setMode(null); return}
+  if(a==='dark'){DARK=!DARK; setMode(null); toast(DARK?'Lights out. The spirit lamp is swapped for a UV lamp.':'Lights on.'); return}
+  if(a==='heat'){if(HOT!==sel&&!ppeOK(heatNeed(t),'heat this tube')) return; snap(); if(HOT===sel){HOT=-1; log(sel+1,'Taken off the lamp to cool.','')} else {HOT=sel; log(sel+1,'Placed over the spirit lamp.','')} setMode(null); return}
   if(['pour','filter','link'].includes(a)){
+    if(mode!==a&&!ppeOK(need(t.ppe),'handle tube '+(sel+1))) return;
     if(a!=='link'&&t.v<=.05&&!t.s.length) return toast(`${tn(sel)} is empty.`);
     if(a==='link'&&t.link>=0&&mode!=='link'){snap(); log(sel+1,'Delivery tube removed.',''); t.link=-1; return}
     return setMode(a);
   }
-  if(a==='loop') return flameTube(t);
+  if(a==='loop'){if(!ppeOK(need(['G'],t.ppe),'do a flame test')) return; return flameTube(t)}
   if(a==='rinse'){snap(); rinse(sel); log(sel+1,'Rinsed clean.',''); return}
   if(a==='rinseall'){snap(); for(let i=0;i<NT;i++) rinse(i); HOT=-1; log(0,'All tubes rinsed.',''); return}
 }
@@ -610,7 +825,7 @@ function target(j){
   if(m==='link'){snap(); t.link=j; log(sel+1,`Delivery tube fitted: any gas from tube ${sel+1} now bubbles through tube ${j+1}.`,''); return}
   if(m==='pour'){
     if(u.v+t.v>20.01) return toast(`Tube ${j+1} can't hold that much.`);
-    snap(); u.v+=t.v; for(const k in t.d) add(u,k,t.d[k]); u.ind|=t.ind; u.gel+=t.gel;
+    snap(); u.v+=t.v; for(const k in t.d) add(u,k,t.d[k]); u.ind|=t.ind; u.gel+=t.gel; u.ppe=need(u.ppe,t.ppe); u.mirror=Math.max(u.mirror,0);
     for(const s of t.s){ if(s.k==='GARD') addSol(u,{k:'SI',m:s.m,a:s.a,fresh:.6}); else {const o=JSON.parse(JSON.stringify(s)); if(u.v>.05&&o.k!=='MET') o.fresh=Math.max(o.fresh||0,.5); u.s.push(o)} }
     u.hist.push(['Tube '+(sel+1)+' poured in',1]);
     if(t.s.some(s=>s.k==='GARD')) log(j+1,'The chemical garden breaks up into a heap of coloured precipitate.','');
@@ -620,7 +835,7 @@ function target(j){
     if(t.v<=.05) return toast(`There is no liquid in tube ${sel+1} to filter.`);
     if(t.gel>.3) return toast('A jelly will not go through filter paper.');
     if(u.v+t.v>20.01) return toast(`Tube ${j+1} can't hold that much.`);
-    snap(); u.v+=t.v; for(const k in t.d) if(k!=='Scol') add(u,k,t.d[k]); u.ind|=t.ind;
+    snap(); u.v+=t.v; for(const k in t.d) if(k!=='Scol') add(u,k,t.d[k]); u.ind|=t.ind; u.ppe=need(u.ppe,t.ppe);
     const kept=t.s.map(solName); t.v=0; t.d={}; t.fz=0; parts[sel]=[];
     for(const s of t.s) s.fresh=0;
     u.hist.push(['Filtrate from tube '+(sel+1),1]); wetUp(u); stepNow(u);
@@ -638,9 +853,12 @@ function flameTube(t){
   const P=presence(t), na=P.Na?' (seen through the sodium yellow)':'';
   let r;
   if(P.Sr) r=['#ff1f3a','Brilliant crimson flame: strontium'+na+'.'];
+  else if(P.Ba) r=['#9cff5a','Apple-green flame: barium'+na+'.'];
   else if(P.Cu) r=['#22d4a0','Blue-green flame: copper'+na+'.'];
   else if((P.B||P.Bor||P.BGly)&&(P.H||P.HA||P.EtOH||P.Bor||P.BGly)) r=['#5cff5a','A green flash at the edge: borate'+na+'.'];
   else if(P.Ca) r=['#ff6a2a','Brick-orange flame: calcium'+na+'.'];
+  else if(P.K&&!P.Na) r=['#c58bff','Pale lilac flame: potassium.'];
+  else if(P.K) r=['#ffc21a','Yellow sodium flame. Through cobalt-blue glass, a lilac tinge of potassium shows.'];
   else if(P.Na) r=['#ffc21a','Strong yellow flame: sodium.'];
   else return toast('Flame test: no distinctive colour.'), log(sel+1,'Flame test: no distinctive colour.','');
   showFlame(r[0],'Flame test: '+r[1],sel+1);
@@ -648,6 +866,7 @@ function flameTube(t){
 function flameChem(c){
   const f=c.fl||(c.ions&&c.ions.Na?SODIUM:null);
   closeModal();
+  if(!ppeOK(need(['G'],c.ppe),'hold '+c.n.toLowerCase()+' in the flame')) return;
   if(!f){const txt=`${c.n} in the flame: it melts, chars or crackles, but gives no special colour.`; toast(txt); log(0,txt,''); return}
   showFlame(f.c,`${c.n} in the flame: ${f.t}`,0,f.flash);
 }
@@ -665,11 +884,11 @@ function paper(c){
 }
 
 /* ---------- case UI ---------- */
-const icon=c=>c.loc==='b'?`<span class="ico bot" style="--pc:${c.pc}"></span>`:c.loc==='t'?`<span class="ico tt" style="--pc:${c.pc}"></span>`:c.loc==='p'?`<span class="ico pp" style="--pc:${c.pc}"></span>`:`<span class="ico jar" style="--pc:${c.pc}"></span>`;
-for(const loc of ['b','t','p','h']) $('#sh-'+loc).innerHTML=C.filter(c=>c.loc===loc).map(c=>`<div class="it"><button class="add" data-c="${c.id}" title="${c.k==='paper'?'Test the selected tube':'Add to the selected tube'}">${icon(c)}<span class="nm">${c.n}${c.f?`<small>${c.f}</small>`:''}</span></button><button class="inf" data-i="${c.id}" aria-label="About ${c.n}">i</button></div>`).join('');
+const icon=c=>c.loc==='x'?`<span class="ico xb" style="--pc:${c.pc}"></span>`:c.loc==='b'?`<span class="ico bot" style="--pc:${c.pc}"></span>`:c.loc==='t'?`<span class="ico tt" style="--pc:${c.pc}"></span>`:c.loc==='p'?`<span class="ico pp" style="--pc:${c.pc}"></span>`:`<span class="ico jar" style="--pc:${c.pc}"></span>`;
+for(const loc of ['b','t','p','h','x']) $('#sh-'+loc).innerHTML=C.filter(c=>c.loc===loc).map(c=>`<div class="it"><button class="add" data-c="${c.id}" title="${c.k==='paper'?'Test the selected tube':'Add to the selected tube'}">${icon(c)}<span class="nm">${c.n}${c.f?`<small>${c.f}</small>`:''}${c.x?`<em class="tag">${c.x==='danger'?'too dangerous':'too costly'}</em>`:''}</span></button><button class="inf" data-i="${c.id}" aria-label="About ${c.n}">i</button></div>`).join('');
 $('.case').addEventListener('click',e=>{const a=e.target.closest('.add'), i=e.target.closest('.inf'); if(i) return info(CH[i.dataset.i]); if(a) addChem(CH[a.dataset.c])});
 function info(c){
-  $('#card').innerHTML=`<h3>${c.n}</h3><div class="f">${c.f||''}</div><p><span class="sw" style="background:${c.pc}"></span>${c.use||''}</p>${c.today?`<p><b>Today:</b> ${c.today}</p>`:''}<div class="row"><button id="m-add">${c.k==='paper'?'Test tube '+(sel+1):'Add to tube '+(sel+1)}</button>${['paper','liq'].includes(c.k)&&c.id!=='nai'&&c.id!=='nasil'?'':'<button id="m-fl">Hold in the flame (tongs)</button>'}<button class="alt" id="m-x">Close</button></div>`;
+  $('#card').innerHTML=`<h3>${c.n}</h3><div class="f">${c.f||''}</div><p><span class="sw" style="background:${c.pc}"></span>${c.use||''}</p>${c.why?`<p><b>Why it wasn't in the box:</b> ${c.why}</p>`:''}${c.today?`<p><b>Today:</b> ${c.today}</p>`:''}<p><b>Safety gear:</b> ${ppeNames(c.ppe)}</p><div class="row"><button id="m-add">${c.k==='paper'?'Test tube '+(sel+1):'Add to tube '+(sel+1)}</button>${['paper','liq'].includes(c.k)&&c.id!=='nai'&&c.id!=='nasil'?'':'<button id="m-fl">Hold in the flame (tongs)</button>'}<button class="alt" id="m-x">Close</button></div>`;
   $('#modal').classList.add('on'); $('#m-x').focus();
   $('#m-add').onclick=()=>{closeModal(); addChem(c)}; $('#m-x').onclick=closeModal; const f=$('#m-fl'); if(f) f.onclick=()=>flameChem(c);
 }
@@ -716,6 +935,8 @@ function tubeSVG(t,i,x,y,now){
     const h=clamp(s.a*8,3,64)*(1-(s.fresh||0)*.85); if(h<.5) continue; const c=solCol(s);
     o+=`<rect x="0" y="${yb-h}" width="52" height="${h+1}" fill="${c}"/>`;
     if(s.k==='MET'||s.k==='R'||s.x==='FeS'||s.x==='S'||s.x==='C'||s.x==='CaCO3'){for(let k=0;k<Math.min(14,h*.8);k++) o+=`<circle cx="${4+rnd(k*3.1+i)*44}" cy="${yb-rnd(k*7.7+i)*h}" r="1.6" fill="#0003"/>`}
+    if(s.k==='MET'&&s.m==='Ag'){for(let k=0;k<7;k++){const bx=5+k*7, L=Math.min(80,s.a*45)*(.5+.5*rnd(k*3.3)); o+=`<path d="M${bx},${yb-h} l${((rnd(k)-.5)*6).toFixed(1)},${(-L/3).toFixed(1)} l${((rnd(k+1)-.5)*8).toFixed(1)},${(-L/3).toFixed(1)} l${((rnd(k+2)-.5)*6).toFixed(1)},${(-L/3).toFixed(1)}" stroke="#eef1f4" stroke-width="2" fill="none"/>`}}
+    if(s.gl&&s.fresh>.02&&t.v>.05){for(let k=0;k<14;k++) o+=`<rect x="${(4+Math.random()*44).toFixed(1)}" y="${(surf+Math.random()*Math.max(1,yb-h-surf)).toFixed(1)}" width="3" height="3" fill="#ffd84a"/>`}
     yb-=h;
   }
   for(const s of t.s) if(s.k==='GARD'){
@@ -727,12 +948,19 @@ function tubeSVG(t,i,x,y,now){
     o+=`<rect x="0" y="${surf-1.5}" width="52" height="3" fill="#ffffff" fill-opacity=".45"/>`;
     for(const p of parts[i]) o+=`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r}" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.2"/>`;
   }
-  if(t.ring) o+=`<rect x="0" y="40" width="52" height="8" fill="#ffffff" fill-opacity=".85"/>`;
+  if(t.lum>.02&&t.v>.05) o+=`<rect x="0" y="${surf}" width="52" height="${300-surf}" fill="#6fc4ff" fill-opacity="${(t.lum*.35).toFixed(2)}"/>`;
+  if(t.foam>.05){const ft=Math.max(0,surf-t.foam*70); o+=`<rect x="0" y="${ft}" width="52" height="${Math.max(0,surf-ft)+4}" fill="#fbfbf6" fill-opacity=".92"/>`; for(let k=0;k<10;k++) o+=`<circle cx="${6+rnd(k*5.3)*40}" cy="${ft+rnd(k*9.1)*(surf-ft)}" r="3" fill="none" stroke="#c8c8c8"/>`}
+  if(now<t.ballU&&t.v>.05){const bx=26+Math.sin(now*7)*15; o+=`<circle cx="${bx.toFixed(1)}" cy="${surf-3}" r="5.5" fill="#e4e6ea" stroke="#8a8e94"/>`; if(t.ballK) o+=`<path d="M${bx.toFixed(1)},${surf-7} c-6,-8 -2,-16 0,-22 c2,6 6,14 0,22z" fill="#c58bff" opacity=".85"/>`}
+  if(t.mirror>E) o+=`<rect x="0" y="0" width="52" height="300" fill="url(#mir)" opacity="${Math.min(.97,t.mirror*1.6).toFixed(2)}"/>`;
+  if(t.ring) o+=`<rect x="0" y="40" width="52" height="8" fill="${t.ringC||'#fff'}" fill-opacity=".85"/>`;
   if(now<t.glowU) o+=`<ellipse cx="26" cy="${BOT-18}" rx="40" ry="34" fill="url(#glw)" opacity="${clamp((t.glowU-now)/2,0,1)}"/>`;
   o+=`</g>`;
   o+=`<path d="M0,0 V274 A26,26 0 0 0 52,274 V0" fill="none" stroke="var(--glass)" stroke-width="3"/><path d="M-4,1.5 H56" stroke="var(--glass)" stroke-width="5" stroke-linecap="round"/><path d="M10,16 V268" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>`;
+  const sn=t.s.find(q=>q.x==='Csnake'); if(sn){const top=BOT-60-Math.min(sn.h||0,420); o+=`<rect x="8" y="${top}" width="36" height="${BOT-50-top}" rx="12" fill="#161616"/>`; for(let k=0;k<8;k++) o+=`<circle cx="${12+rnd(k*2.7)*28}" cy="${top+rnd(k*4.1)*(BOT-60-top)}" r="3" fill="#2c2c2c"/>`}
+  if(t.foam>.9){const H=Math.min(260,(t.foam-.9)*55); o+=`<rect x="4" y="${-H}" width="44" height="${H+6}" rx="18" fill="#fbfbf6"/>`; for(let k=0;k<6;k++) o+=`<circle cx="${4+rnd(k*1.9)*44}" cy="${-H+rnd(k*3.7)*H}" r="${6+rnd(k)*6}" fill="#fbfbf6"/>`}
+  if(now<t.sparkU) for(let k=0;k<12;k++) o+=`<circle cx="${(26+(Math.random()-.5)*70).toFixed(1)}" cy="${(-Math.random()*80).toFixed(1)}" r="1.8" fill="#ffb030"/>`;
   if(t.fume&&now<t.fume.u){for(let k=0;k<4;k++){const ph=((now*38+k*22)%80); o+=`<circle cx="${26+Math.sin(now*2+k)*9}" cy="${-6-ph}" r="${7+ph*.12}" fill="${t.fume.c}" opacity="${(.55*(1-ph/80)*clamp(t.fume.u-now,0,1)).toFixed(2)}"/>`}}
-  if(now<t.flameU) o+=`<path d="M26,0 C12,-14 18,-34 26,-48 C34,-34 40,-14 26,0Z" fill="${t.flameC}" opacity=".85"/>`;
+  if(now<t.flameU) o+=`<g transform="translate(26 0) scale(${now<t.bigU?2.4:1}) translate(-26 0)"><path d="M26,0 C12,-14 18,-34 26,-48 C34,-34 40,-14 26,0Z" fill="${t.flameC}" opacity=".85"/></g>`;
   if(t.link>=0) o+=`<rect x="8" y="-12" width="36" height="18" rx="3" fill="#8a5a33"/>`;
   o+=`<rect class="hit" data-i="${i}" x="-6" y="-14" width="64" height="320" fill="transparent"/>`;
   return o+`</g>`;
@@ -745,6 +973,15 @@ function render(now){
   if(HOT>=0) o+=tubeSVG(tubes[HOT],HOT,744,58,now);
   for(let i=0;i<NT;i++){const t=tubes[i]; if(t.link<0) continue; const [sx,sy]=pos(i), [tx,ty]=pos(t.link); const top=Math.min(sy,ty)-34;
     const d=`M${sx+26},${sy-10} V${top} H${tx+26} V${ty+175}`; o+=`<path d="${d}" fill="none" stroke="var(--glass)" stroke-width="8" stroke-linejoin="round" opacity=".9" pointer-events="none"/><path d="${d}" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" opacity=".6" pointer-events="none"/>`}
+  if(worn.has('H')) o+=`<g pointer-events="none"><rect x="22" y="6" width="656" height="34" rx="4" fill="#9aa4ac" opacity=".9"/><rect x="22" y="40" width="656" height="104" fill="#d8ecf8" opacity=".14" stroke="#9aa4ac" stroke-width="3"/><text x="40" y="29" font-size="18" fill="#fff" font-family="Archivo">fume cupboard: extraction on</text></g>`;
+  if(DARK){
+    o+=`<rect width="900" height="560" fill="#03040a" opacity=".88" pointer-events="none"/><ellipse cx="770" cy="330" rx="60" ry="60" fill="#7a3cff" opacity=".45" filter="url(#blur)" pointer-events="none"/><text x="770" y="548" text-anchor="middle" font-size="19" fill="#b9a0ff" font-family="Archivo" pointer-events="none">UV lamp</text>`;
+    for(let i=0;i<NT;i++){const t=tubes[i],[x,y]=pos(i); const u=gi(t,'UO2')+t.s.filter(q=>q.m==='UO2'||(q.k==='R'&&q.c==='uo2')).reduce((a,q)=>a+q.a,0);
+      const surf=t.v>.05?BOT-t.v*PX:BOT-30, mid=y+(surf+BOT)/2;
+      for(const [col,f] of [['#59b8ff',t.lum],['#a6ff3a',Math.min(1,u*.7)]]) if(f>.02) o+=`<ellipse cx="${x+26}" cy="${mid}" rx="40" ry="${Math.max(26,(BOT-surf)/2+14)}" fill="${col}" opacity="${(f*.8).toFixed(2)}" filter="url(#blur)" pointer-events="none"/><g transform="translate(${x},${y})" pointer-events="none"><rect clip-path="url(#tc)" x="0" y="${surf}" width="52" height="${300-surf}" fill="${col}" opacity="${Math.min(.9,f).toFixed(2)}"/></g>`;
+      if(now<t.flameU) o+=`<g transform="translate(${x},${y})" pointer-events="none"><path d="M26,0 C12,-14 18,-34 26,-48 C34,-34 40,-14 26,0Z" fill="${t.flameC}"/></g>`;
+    }
+  }
   for(let i=0;i<NT;i++){const x=slotX(i)+26, on=i===sel; o+=`<g class="hit" data-i="${i}"><circle cx="${x}" cy="520" r="22" fill="${on?'var(--acc)':'var(--panel)'}" stroke="${on?'var(--acc)':'var(--line)'}" stroke-width="3"/><text x="${x}" y="528" text-anchor="middle" font-size="22" font-weight="700" font-family="Archivo" fill="${on?'#fff':'var(--ink)'}">${i+1}</text></g>`;
     if(HOT===i) o+=`<text x="${x}" y="300" text-anchor="middle" font-size="17" fill="var(--mute)" font-family="Archivo">on the lamp</text>`}
   if(HOT===sel){const [x,y]=pos(sel); o+=`<rect x="${x-9}" y="${y-18}" width="70" height="328" rx="12" fill="none" stroke="var(--acc)" stroke-width="3" stroke-dasharray="8 6" pointer-events="none"/>`}
@@ -778,6 +1015,7 @@ function insp(){
     else parts2.push('No liquid');
     const sols=[...new Set(t.s.map(solName))]; if(sols.length) parts2.push((w?'with ':'containing ')+sols.join(', '));
     if(t.fz>.15) parts2.push('fizzing');
+    if(t.mirror>E) parts2.push('the glass is coated with a silver mirror'); if(t.foam>.5) parts2.push('foaming'); if(t.lum>.05) parts2.push('glowing faint blue');
     see=parts2.join('; ')+'.';
   }
   const hist=t.hist.length?t.hist.map(([n,c])=>esc(n)+(c>1?' ×'+c:'')).join(', '):'Nothing yet.';
@@ -810,9 +1048,37 @@ const EXP=[
 ['Flame colours',['Put Strontium nitrate, Copper sulphate or Table salt in a tube with a little water, then use Flame test (wire loop).','Use the i button on Powdered magnesium or Powdered iron, then Hold in the flame.'],'Crimson, blue-green and yellow; a dazzling white flash; golden sparks.','Heated atoms give out light of exact colours. Fireworks use the same chemistry.'],
 ['Iron and sulphur',['Empty tube: Powdered iron and Sulphur (dry).','Heat it over the lamp.'],'The mixture glows red on its own and becomes black iron sulphide.','Once started, the reaction gives out enough heat to keep itself going.'],
 ['The borax and glycerine trick',['Tube 1: Water, Borax and Phenolphthalein (pale pink).','Add Glycerine.'],'The pink disappears.','Glycerine binds the borate into a much stronger acid, which neutralises the solution.'],
-['Luminous paper',['Click Calcium sulphide paper in the case.'],'It glows in the dark and slowly fades.','Calcium sulphide stores energy from light and releases it slowly. This is called phosphorescence.']
+['Luminous paper',['Click Calcium sulphide paper in the case.'],'It glows in the dark and slowly fades.','Calcium sulphide stores energy from light and releases it slowly. This is called phosphorescence.'],
+['Sodium on water',['Tube 1: Water and Phenolphthalein.','Choose Pinch, then add Sodium metal.','In tube 2, try Potassium metal on Water.'],'The sodium fizzes and skates about as a molten ball, and the water turns pink. Potassium burns with a lilac flame.','Alkali metals drive hydrogen out of water and leave a strong alkali behind.',1],
+['The silver tree',['Tube 1: Water and Silver nitrate.','Add Copper wire and wait.'],'Glittering silver needles grow, and the liquid turns blue.','Copper is more reactive than silver, so it hands its electrons to the silver ions.',1],
+['Silver chloride and the photographer\'s fixer',['Tube 1: Water and Silver nitrate.','Add Table salt, wait a little, then add Sodium thiosulphate.'],'A curdy white precipitate turns violet-grey, then dissolves.','Thiosulphate ("hypo") dissolves silver halides. That is how film was fixed.',1],
+['Silver mirror',['Tube 1: Water and Silver nitrate.','Add Household ammonia (the brown precipitate dissolves).','Add Glucose syrup, then heat over the lamp.'],'The inside of the tube becomes a mirror.','Glucose reduces the silver–ammonia complex to metallic silver, which plates the glass.',1],
+['Golden rain',['Tube 1: Water and Lead nitrate.','Add Sodium iodide solution: a yellow precipitate forms.','Heat it until it dissolves, then take it off the lamp and watch it cool.'],'Shimmering golden flakes settle as it cools.','Lead iodide is much more soluble hot than cold, so it recrystallises as thin plates.',1],
+['Chemical chameleon',['Tube 1: Water, Sodium hydroxide and Glucose syrup.','Choose Pinch, then add Potassium permanganate.'],'Over about a minute it goes purple, violet, blue, green and finally orange-brown.','Manganese passes through several oxidation states, each with its own colour.',1],
+['Elephant\'s toothpaste',['Tube 1: Hydrogen peroxide 30% and Dish soap.','Add Sodium iodide solution.'],'Foam erupts from the tube.','Iodide speeds up the breakdown of peroxide, and the soap traps the oxygen as foam.',1],
+['Iodine clock',['Tube 1: Water, Sodium iodide solution, Cornstarch and Vinegar.','Choose Pinch, then add Sodium thiosulphate.','Add Hydrogen peroxide 30% and wait.'],'Nothing happens… nothing… then suddenly it turns blue-black.','Iodine forms slowly, but thiosulphate destroys it until none is left. Then the starch shows it at once.',1],
+['Luminol glow',['Tube 1: Water, then Sodium hydroxide (choose Heap), then Luminol.','Choose Pinch, add Copper sulphate as the catalyst, then add Hydrogen peroxide 30%.','Press Lights out (UV lamp).'],'A blue glow.','The oxidised luminol releases its energy as light. Forensic teams use the same chemistry to find blood.',1],
+['Breathalyser',['Tube 1: Water, Potassium dichromate and Sodium bisulphate.','Add Denatured alcohol.'],'The orange slowly turns green.','Alcohol reduces chromium(VI) to green chromium(III). Police breath tubes once worked this way.',1],
+['Black snake from sugar',['Empty tube: Table sugar (choose Heap).','Add Conc. sulphuric acid.'],'A steaming black column of carbon rises out of the tube.','The acid tears the water out of the sugar, leaving carbon puffed up by steam.',1],
+['Copper and nitric acid',['Tube 1: Copper wire, then Conc. nitric acid.','In tube 2, try Powdered iron with Conc. nitric acid.'],'Brown fumes and a green-blue solution. The iron does nothing at all.','Nitric acid oxidises copper even though copper can\'t displace hydrogen. Strong nitric acid makes iron passive.',1],
+['Glycerine fire',['Empty tube: Potassium permanganate (choose Heap, dry).','Add Glycerine and wait.'],'Silence, then smoke, then a lilac-pink flame.','The reaction starts slowly, warms itself and speeds up until it ignites.',1],
+['Chemical volcano',['Empty tube: Ammonium dichromate (dry).','Heat it over the lamp.'],'Sparks, and a fluffy green heap far bigger than what you started with.','The salt carries both its own fuel (ammonium) and its own oxidiser (dichromate).',1],
+['The sulphate test',['Tube 1: Water and Copper sulphate.','Add Barium chloride, then Sodium bisulphate.'],'A white precipitate that stays even in acid.','Barium sulphate is one of the least soluble salts there is.',1],
+['Scarlet mercury iodide',['Tube 1: Water and Mercury(II) chloride.','Add Sodium iodide solution once, then twice more.'],'A scarlet precipitate, which then dissolves to a colourless liquid.','Excess iodide forms the soluble [HgI₄]²⁻ ion.',1],
+['Smoke from two fumes',['Tube 1: Household ammonia.','Tube 2: Conc. hydrochloric acid.'],'White smoke appears at the mouths of the tubes.','Two gases combine directly into a solid: ammonium chloride.',1],
+['Now you see it…',['Tube 1: Water, Sodium bisulphate and Powdered zinc. Wait for the fizzing to stop.','Choose Pinch, then add Sodium hydroxide; then add a Spoon more.'],'A white precipitate appears, then dissolves again.','Zinc hydroxide is amphoteric: it dissolves in excess alkali as well as in acid.',1],
+['Aluminum in caustic soda',['Tube 1: Water and Sodium hydroxide.','Add Aluminum foil.'],'Vigorous fizzing, and the tube gets hot.','The alkali strips aluminum\'s oxide skin, and hydrogen comes off.',1],
+['Acetylene',['Tube 1: Water, then Calcium carbide.','Try it again in a tube over the lamp.'],'Bubbling gas; over the lamp it burns with a sooty flame.','Carbide plus water gives acetylene, the gas of old miners\' lamps.',1],
+['Violet vapour',['Empty tube: Iodine crystals.','Heat it over the lamp.'],'Violet vapour, and crystals growing near the mouth.','Iodine passes straight from solid to gas.',1],
+['Uranium glow',['Tube 1: Water and Uranyl nitrate.','Press Lights out (UV lamp).'],'The yellow solution glows green.','Uranyl ions fluoresce under UV light, like the uranium glass of old.',1]
 ];
-$('#p-man').innerHTML='<p class="sp">Experiments in the spirit of "Fun with Gilbert Chemistry". Tube numbers are suggestions.</p>'+EXP.map(([t,s,x,w],i)=>`<div class="exp"><details${i===0?' open':''}><summary>${i+1}. ${t}</summary><ol>${s.map(z=>`<li>${z}</li>`).join('')}</ol><details><summary>What should happen?</summary><p>${x}</p><p class="why">${w}</p></details></details></div>`).join('');
+function expPPE(st){const txt=st.join(' ').toLowerCase(); const hit=C.filter(c=>c.k!=='paper'&&txt.includes(c.n.toLowerCase())); let req=hit.flatMap(c=>c.ppe); if(/heat|lamp|flame/.test(txt)){req.push('G'); if(hit.some(c=>HEATH.includes(c.id))) req.push('H')} return need(req)}
+const manHTML=(list,off)=>list.map(([t,st,x,w],i)=>{const req=expPPE(st); return `<div class="exp"><details${i+off===0?' open':''}><summary>${i+off+1}. ${t}</summary><div class="wear"><span>Wear: <b>${ppeNames(req)}</b></span>${req.length?`<button class="btn" data-set="${req.join(',')}">Put on this set</button>`:''}</div><ol>${st.map(z=>`<li>${z}</li>`).join('')}</ol><details><summary>What should happen?</summary><p>${x}</p><p class="why">${w}</p></details></details></div>`}).join('');
+{const base=EXP.filter(e=>!e[4]), ext=EXP.filter(e=>e[4]);
+$('#p-man').innerHTML='<p class="sp">Experiments in the spirit of "Fun with Gilbert Chemistry". Tube numbers are only suggestions. Each one lists the minimum safety gear; the simulator won\'t start an operation until the operator is wearing it.</p>'+manHTML(base,0)+'<h3 class="mh">Extras</h3><p class="sp">These use the striped shelf. Never try them outside a simulator.</p>'+manHTML(ext,base.length);}
+$('#p-man').addEventListener('click',e=>{const b=e.target.closest('[data-set]'); if(!b) return; worn=new Set(b.dataset.set.split(',')); savePPE(); renderPPE(); toast('Safety gear on: '+ppeNames([...worn]).toLowerCase()+'.')});
+$('#ppe').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; const k=b.dataset.p; if(k==='all') worn.clear(); else if(worn.has(k)) worn.delete(k); else worn.add(k); savePPE(); renderPPE()});
+renderPPE();
 
 /* ---------- loop ---------- */
 setCv(); hint();
